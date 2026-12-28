@@ -43,6 +43,8 @@ type PosProduct = Omit<CatalogProduct, 'stock' | 'status'> & {
 };
 type CartLine = { product: PosProduct; quantity: number };
 
+const toCentavos = (amount: number) => Math.round(amount * 100) / 100;
+
 /** Ends the code of a "(per piece)" row, so it is its own line in the sale. */
 const PIECE_CODE = '#piece';
 type PieceRow = CatalogProduct & Pick<PosProduct, 'byPiece' | 'packUnit' | 'batchId' | 'batchNote'>;
@@ -402,7 +404,10 @@ export function CashierPosPage() {
   const amountOf = (product: PosProduct, quantity: number) =>
     lineAmount(product, quantity, batches, unitsInSale(product));
   const unitPriceOf = (product: PosProduct) => nextUnitPrice(product, batches);
-  const subtotal = cart.reduce((total, line) => total + amountOf(line.product, line.quantity), 0);
+  // Rounded, or 50.72 + 60.27 is 110.99000000000001 and the exact cash of 110.99 looks short.
+  const subtotal = toCentavos(
+    cart.reduce((total, line) => total + amountOf(line.product, line.quantity), 0),
+  );
   const totalItems = countItems(
     cart.map((line) => ({ quantity: line.quantity, unit: line.product.unit })),
   );
@@ -410,7 +415,7 @@ export function CashierPosPage() {
   const discountTyped = Math.max(0, Math.round((Number(discountInput) || 0) * 100) / 100);
   const discount = Math.min(discountTyped, subtotal);
   const discountTooBig = discountTyped > subtotal && subtotal > 0;
-  const totalDue = subtotal - discount;
+  const totalDue = toCentavos(subtotal - discount);
 
   // The list follows a step behind fast typing, so letters never wait for the search of
   // 1000+ products (on a slow counter computer).
