@@ -1,3 +1,4 @@
+import { batchLabel } from '../../data/batchCode';
 import { useState, type FormEvent } from 'react';
 import { receivedNote, type InventoryBatch } from '../../data/operationsStore';
 import { setLotPrices } from '../../services/storeApi';
@@ -10,8 +11,6 @@ const shortDate = (date: string) =>
   date
     ? new Intl.DateTimeFormat('en-PH', { dateStyle: 'medium' }).format(new Date(`${date}T12:00:00`))
     : 'No expiry';
-
-const lotName = (lot: string) => (lot === 'NO-BATCH' ? 'No batch no.' : lot);
 
 /**
  * The batches of one product, under its row in the product list: how many units each has,
@@ -57,7 +56,10 @@ export function ProductBatches({
       await setLotPrices(Number(batch.id), { unitCost: costValue, sellingPrice: priceValue });
       await onSaved();
       setEditing(null);
-      showSuccess({ title: 'Batch saved', message: `Batch ${lotName(batch.lot)} is updated.` });
+      showSuccess({
+        title: 'Batch saved',
+        message: `${batchLabel(batch.lot)}: the changes are saved.`,
+      });
     } catch (caught) {
       showToast(caught instanceof Error ? caught.message : 'Could not save the batch.', 'error');
     } finally {
@@ -73,7 +75,7 @@ export function ProductBatches({
           <li key={batch.id} className="product-batches__item">
             {editing === batch.id ? (
               <form className="product-batches__edit" onSubmit={(event) => void save(event, batch)}>
-                <strong>{lotName(batch.lot)}</strong>
+                <strong>{batchLabel(batch.lot)}</strong>
                 <label>
                   Cost / unit
                   <input
@@ -109,7 +111,7 @@ export function ProductBatches({
             ) : (
               <>
                 <span className="product-batches__lot">
-                  <strong>{lotName(batch.lot)}</strong>
+                  <strong>{batchLabel(batch.lot)}</strong>
                   <small>
                     {batch.stock} on hand · {shortDate(batch.expiry)}
                     {receivedNote(batch)}

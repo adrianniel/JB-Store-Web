@@ -1,6 +1,7 @@
 import { FormEvent, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { getInventory } from '../../data/inventoryStore';
+import { batchLabel } from '../../data/batchCode';
 import { readQuantity } from '../../data/quantity';
 import { receivedNote, type InventoryBatch, type StockMovement } from '../../data/operationsStore';
 import { syncAfterStockChange } from '../../data/serverSync';
@@ -255,11 +256,11 @@ export function ReturnStock({
                         type="checkbox"
                         checked={on}
                         onChange={() => toggle(batch)}
-                        aria-label={`Return batch ${batch.lot} of ${batch.product}`}
+                        aria-label={`Return ${batch.product} (${batchLabel(batch.lot)})`}
                       />
                     </td>
                     <td className="stock-index__mono">
-                      <strong>{batch.lot}</strong>
+                      <strong>{batchLabel(batch.lot)}</strong>
                       <small>{receivedNote(batch).replace(' · ', ' ')}</small>
                     </td>
                     <td>
@@ -280,7 +281,7 @@ export function ReturnStock({
                         onChange={(event) =>
                           setPicked((current) => ({ ...current, [batch.id]: event.target.value }))
                         }
-                        aria-label={`Units of batch ${batch.lot} going back`}
+                        aria-label={`Units of ${batch.product} going back`}
                       />
                     </td>
                   </tr>
@@ -316,7 +317,8 @@ export function ReturnStock({
                   <option value="">Any (expiring first)</option>
                   {productBatches.map((batch) => (
                     <option key={batch.id} value={batch.id}>
-                      {batch.lot} · exp {shortDate(batch.expiry)}
+                      {batchLabel(batch.lot)}
+                      {batch.expiry ? ` · expires ${shortDate(batch.expiry)}` : ''}
                       {receivedNote(batch)} · {batch.stock} on shelf
                     </option>
                   ))}

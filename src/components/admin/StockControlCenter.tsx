@@ -30,7 +30,7 @@ import {
   type PieceSetting,
 } from './PieceSaleFields';
 import { useToast } from '../toast';
-import { cleanBatch } from '../../data/batchCode';
+import { batchLabel, cleanBatch, NO_BATCH } from '../../data/batchCode';
 import { lastLotCost } from '../../data/lotCost';
 import { RestockOrder } from './RestockOrder';
 import { ReturnStock } from './ReturnStock';
@@ -51,7 +51,7 @@ type Received = { product: string; units: string; notes: string[] };
 
 /** Food and drinks on the shelf with no expiry date yet. Nails and paint are never asked for. */
 const needsExpiry = (batch: InventoryBatch, category?: string) =>
-  batch.stock > 0 && !batch.expiry && batch.lot === 'NO-BATCH' && canExpire(category);
+  batch.stock > 0 && !batch.expiry && batch.lot === NO_BATCH && canExpire(category);
 
 type StockControlCenterProps = {
   products: InventoryProduct[];
@@ -573,7 +573,7 @@ export function StockControlCenter({
                           <strong>{lot.product}</strong>
                         </td>
                         <td className="stock-index__mono">
-                          {lot.lot}
+                          {batchLabel(lot.lot)}
                           <small>{receivedNote(lot).replace(' · ', ' ')}</small>
                         </td>
                         <td>{shortDate(lot.expiry)}</td>
@@ -656,7 +656,7 @@ export function StockControlCenter({
                       return (
                         <tr key={lot.id}>
                           <td className="stock-index__mono">
-                            <strong>{lot.lot}</strong>
+                            <strong>{batchLabel(lot.lot)}</strong>
                             <small>{receivedNote(lot).replace(' · ', ' ')}</small>
                           </td>
                           <td>
@@ -1544,8 +1544,9 @@ export function StockWriteOffForm({
             </option>
             {productBatches.map((item) => (
               <option value={item.id} key={item.id}>
-                {item.lot} · expires {shortDate(item.expiry)}
-                {receivedNote(item)} · {item.stock} in lot
+                {batchLabel(item.lot)}
+                {item.expiry ? ` · expires ${shortDate(item.expiry)}` : ''}
+                {receivedNote(item)} · {item.stock} left
               </option>
             ))}
           </select>
@@ -1587,11 +1588,11 @@ export function StockWriteOffForm({
           />
         </label>
       </div>
-      {isReturn && batch && (
+      {isReturn && batch?.expiry && (
         <p className={daysUntil(batch.expiry) < 0 ? 'stock-index__note' : 'stock-index__warn'}>
           {daysUntil(batch.expiry) < 0
-            ? `Batch ${batch.lot} expired on ${shortDate(batch.expiry)}, so it can go back to the supplier.`
-            : `Batch ${batch.lot} is still good until ${shortDate(batch.expiry)}. Make sure the supplier accepts the return.`}
+            ? `${batchLabel(batch.lot)} expired on ${shortDate(batch.expiry)}, so it can go back to the supplier.`
+            : `${batchLabel(batch.lot)} is still good until ${shortDate(batch.expiry)}. Make sure the supplier accepts the return.`}
         </p>
       )}
       <div className="stock-index__actions">

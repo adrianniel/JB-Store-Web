@@ -1,4 +1,5 @@
-import { clearBest, rankProducts } from '../../data/productSearch';
+import { batchLabel, NO_BATCH } from '../../data/batchCode';
+import { clearBest, exactName, rankProducts } from '../../data/productSearch';
 import { FormEvent, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import { useToast } from '../../components/toast';
 import { isSoundEnabled, playSound, setSoundEnabled } from '../../lib/sound';
@@ -81,16 +82,20 @@ function batchRow(product: CatalogProduct, batch: InventoryBatch): PieceRow {
         day: 'numeric',
         year: 'numeric',
       })
-    : 'no expiry';
+    : '';
   return {
     ...product,
     barcode: `${product.barcode}${BATCH_CODE}${batch.id}`,
-    product: `${product.product} (batch ${batch.lot})`,
+    // Without a batch number the price is what tells the two deliveries apart.
+    product:
+      batch.lot === NO_BATCH
+        ? `${product.product} (₱${(price ?? 0).toFixed(2)})`
+        : `${product.product} (batch ${batch.lot})`,
     price: `₱${(price ?? 0).toFixed(2)}`,
     needsPrice: price === undefined || undefined,
     stock: batch.stock,
     batchId: Number(batch.id),
-    batchNote: `Batch ${batch.lot} · expires ${expiry}${receivedNote(batch)}`,
+    batchNote: `${batchLabel(batch.lot)}${expiry ? ` · expires ${expiry}` : ''}${receivedNote(batch)}`,
   };
 }
 
@@ -440,7 +445,7 @@ export function CashierPosPage() {
     if (!code) return;
     const exact = products.find((product) => product.barcode === code);
     // Ranked again from what was typed: the shown list may still be a step behind.
-    const pick = exact ?? clearBest(rankProducts(products, code));
+    const pick = exact ?? exactName(products, code) ?? clearBest(rankProducts(products, code));
     if (!pick) {
       if (!filteredProducts.length && !priceCheck && /^\d{8,14}$/.test(code)) {
         setQuery('');
