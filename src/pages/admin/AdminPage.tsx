@@ -1570,7 +1570,7 @@ function InventoryForm({
               />
               <span>
                 <strong>This item has no barcode</strong>
-                <small>Cotton, bandages, loose items… Only the name and prices are needed.</small>
+                <small>Nails, rope, loose items… Only the name and prices are needed.</small>
               </span>
             </label>
           )}
