@@ -1,6 +1,7 @@
 import { FormEvent, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { getInventory } from '../../data/inventoryStore';
+import { readQuantity } from '../../data/quantity';
 import { receivedNote, type InventoryBatch, type StockMovement } from '../../data/operationsStore';
 import { syncAfterStockChange } from '../../data/serverSync';
 import { readStore } from '../../data/storeInfo';
@@ -71,6 +72,7 @@ export function ReturnStock({
   const pdfCopy = useRef<HTMLDivElement>(null);
   const nextKey = useRef(1);
 
+  const unitOf = (barcode: string) => live.find((item) => item.barcode === barcode)?.unit;
   const productIdOf = (barcode: string) => live.find((item) => item.barcode === barcode)?.id;
   const allExpiredPicked = expired.length > 0 && expired.every((batch) => batch.id in picked);
 
@@ -101,9 +103,9 @@ export function ReturnStock({
     for (const [batchId, units] of Object.entries(picked)) {
       const batch = batches.find((item) => item.id === batchId);
       const productId = batch && productIdOf(batch.barcode);
-      const quantity = Number(units);
+      const quantity = readQuantity(units, batch && unitOf(batch.barcode));
       if (!batch || !productId) continue;
-      if (!Number.isInteger(quantity) || quantity <= 0) {
+      if (quantity === null) {
         problems.push(`${batch.product}: enter the units going back.`);
         continue;
       }
@@ -119,12 +121,12 @@ export function ReturnStock({
     for (const row of rows) {
       if (!row.barcode && !row.units) continue;
       const productId = productIdOf(row.barcode);
-      const quantity = Number(row.units);
+      const quantity = readQuantity(row.units, unitOf(row.barcode));
       if (!productId) {
         problems.push('Pick the product on every added row (or remove the row).');
         continue;
       }
-      if (!Number.isInteger(quantity) || quantity <= 0) {
+      if (quantity === null) {
         problems.push('Enter the units going back on every added row.');
         continue;
       }
@@ -150,10 +152,9 @@ export function ReturnStock({
     } finally {
       setSaving(false);
     }
-    const units = items.reduce((sum, item) => sum + item.quantity, 0);
     showSuccess({
       title: 'Return saved',
-      message: `${items.length} item(s), ${units} unit(s) returned to the supplier.`,
+      message: `${items.length} item${items.length === 1 ? '' : 's'} returned to the supplier.`,
     });
     setPicked({});
     setRows([]);
@@ -270,7 +271,8 @@ export function ReturnStock({
                       <input
                         className="restock-pick__qty"
                         type="number"
-                        min="1"
+                        min="0"
+                        step="any"
                         max={batch.stock}
                         value={on ? picked[batch.id] : ''}
                         placeholder={String(batch.stock)}
@@ -324,7 +326,8 @@ export function ReturnStock({
                 Units going back
                 <input
                   type="number"
-                  min="1"
+                  min="0"
+                  step="any"
                   value={row.units}
                   onChange={(event) => setRow(row.key, { units: event.target.value })}
                   placeholder="Units"

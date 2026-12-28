@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { getCurrentAccount } from '../../data/accountStore';
 import type { InventoryProduct } from '../../data/inventoryStore';
+import { isMeasured, plural, readQuantity } from '../../data/quantity';
 import type { InventoryBatch } from '../../data/operationsStore';
 import { lastLotCost, newestLot, suggestedOrder } from '../../data/lotCost';
 import { downloadPdf } from '../../lib/pdf';
@@ -54,7 +55,9 @@ export function RestockOrder({
     unitCost: lastLotCost(batches, product.barcode) ?? product.cost,
     supplier: newestLot(batches, product.barcode, (batch) => Boolean(batch.supplier))?.supplier,
   }));
-  const quantityOf = (barcode: string) => Math.max(0, Math.floor(Number(picked[barcode]) || 0));
+  const unitOf = new Map(products.map((product) => [product.barcode, product.unit]));
+  const quantityOf = (barcode: string) =>
+    readQuantity(picked[barcode] ?? '', unitOf.get(barcode)) ?? 0;
   const chosen = lines.filter((line) => line.product.barcode in picked);
   const ready = chosen.filter((line) => quantityOf(line.product.barcode) > 0);
   const estimate = ready.reduce(
@@ -207,9 +210,9 @@ export function RestockOrder({
                   <input
                     className="restock-pick__qty"
                     type="number"
-                    min="1"
-                    step="1"
-                    inputMode="numeric"
+                    min="0"
+                    step={isMeasured(line.product.unit) ? '0.001' : '1'}
+                    inputMode="decimal"
                     value={on ? picked[barcode] : ''}
                     placeholder={String(line.suggested)}
                     disabled={!on}
@@ -218,7 +221,7 @@ export function RestockOrder({
                     }
                     aria-label={`Quantity of ${line.product.product}`}
                   />{' '}
-                  <small>{line.product.unit.toLowerCase()}s</small>
+                  <small>{plural(line.product.unit.toLowerCase())}</small>
                 </td>
                 <td>{line.unitCost !== undefined ? peso(line.unitCost) : '—'}</td>
                 <td>

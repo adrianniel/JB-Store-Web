@@ -1,3 +1,4 @@
+import { unitCount } from '../data/quantity';
 import { rankProducts } from '../data/productSearch';
 import { useId, useRef, useState, type InputHTMLAttributes, type KeyboardEvent } from 'react';
 import type { InventoryProduct } from '../data/inventoryStore';
@@ -161,7 +162,7 @@ export function ProductPicker({
       )}
       {picked && (
         <small className="product-picker__picked">
-          {picked.barcode} · {picked.stock} {picked.unit.toLowerCase()}(s) on hand
+          {picked.barcode} · {unitCount(picked.stock, picked.unit)} on hand
         </small>
       )}
       {notFound && (
