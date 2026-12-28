@@ -171,7 +171,6 @@ export function cacheSettings(settings: ApiSettings) {
       gcashQrUrl: settings.gcashQrUrl,
     }),
   );
-  window.dispatchEvent(new Event('pharmacy-settings-changed'));
 }
 
 export async function syncSettings() {
