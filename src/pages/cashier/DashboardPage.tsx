@@ -121,7 +121,7 @@ export function CashierDashboardPage() {
       return acc;
     }, {}),
   ).sort((a, b) => b[1] - a[1]);
-  const mixColors = ['#176246', '#4caa7a', '#c98a2c', '#96bf8a'];
+  const mixColors = ['#0b4da2', '#5fa0ea', '#c98a2c', '#a9bdd6'];
 
   /* ---- Best sellers ---- */
   const bestSellers = Object.entries(
