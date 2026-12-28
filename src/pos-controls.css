@@ -4240,8 +4240,8 @@
 .profit-table__total td {
   font-weight: 800;
   font-size: 1rem;
-  color: #176246;
-  border-top: 2px solid #13322a;
+  color: #0b4da2;
+  border-top: 2px solid #082f5e;
 }
 
 /* Top bar Wi-Fi sign: how fast the server answers. */
@@ -4304,10 +4304,10 @@
 .subscription__plan,
 .subscription__pay,
 .subscription__history {
-  border: 1px solid #e3e8dc;
+  border: 1px solid #dfe7f1;
   border-radius: 14px;
   background: #fff;
-  box-shadow: 0 1px 2px rgba(19, 50, 42, 0.05);
+  box-shadow: 0 1px 2px rgba(8, 47, 94, 0.05);
 }
 
 .subscription__plan {
@@ -4337,33 +4337,33 @@
   margin: 0;
   font-size: 0.82rem;
   font-weight: 700;
-  color: #6a7b71;
+  color: #6d7785;
 }
 
 .subscription__plan strong {
   display: block;
   margin: 2px 0 2px;
   font-size: 1.6rem;
-  color: #13322a;
+  color: #082f5e;
 }
 
 .subscription__plan strong small {
   font-size: 0.82rem;
   font-weight: 600;
-  color: #6a7b71;
+  color: #6d7785;
 }
 
 .subscription__plan span {
   font-size: 0.86rem;
-  color: #3d4f45;
+  color: #414b5a;
 }
 
 .subscription__plan em,
 .subscription__chip {
   padding: 4px 12px;
   border-radius: 999px;
-  background: color-mix(in srgb, var(--tone, #1a7f55) 12%, #fff);
-  color: var(--tone, #1a7f55);
+  background: color-mix(in srgb, var(--tone, #1a68cb) 12%, #fff);
+  color: var(--tone, #1a68cb);
   font-size: 0.78rem;
   font-style: normal;
   font-weight: 800;
@@ -4395,7 +4395,7 @@
   margin: 0;
   padding: 14px;
   border-radius: 12px;
-  background: #f3f6ef;
+  background: #f1f5fb;
 }
 
 .subscription__qr img {
@@ -4412,7 +4412,7 @@
   width: 100%;
   min-height: 240px;
   margin: 0;
-  color: #6a7b71;
+  color: #6d7785;
   font-size: 0.86rem;
   text-align: center;
 }
@@ -4420,7 +4420,7 @@
 .subscription__qr figcaption {
   font-size: 0.82rem;
   font-weight: 700;
-  color: #3d4f45;
+  color: #414b5a;
 }
 
 .subscription__pay form {
@@ -4435,19 +4435,19 @@
   gap: 2px;
   margin: 0;
   font-size: 0.9rem;
-  color: #6a7b71;
+  color: #6d7785;
 }
 
 .subscription__due b {
   font-size: 2rem;
   line-height: 1.1;
-  color: #13322a;
+  color: #082f5e;
 }
 
 .subscription__due small {
   font-size: 0.86rem;
   font-weight: 700;
-  color: #1a7f55;
+  color: #1a68cb;
 }
 
 .subscription__pay ol {
@@ -4456,7 +4456,7 @@
   margin: 0;
   padding-left: 1.2rem;
   font-size: 0.9rem;
-  color: #3d4f45;
+  color: #414b5a;
 }
 
 .subscription__pay label {
@@ -4465,13 +4465,13 @@
   gap: 6px;
   font-size: 0.86rem;
   font-weight: 700;
-  color: #13322a;
+  color: #082f5e;
 }
 
 .subscription__pay input {
   max-width: 340px;
   padding: 11px 12px;
-  border: 1px solid #c9d2c2;
+  border: 1px solid #c5cfde;
   border-radius: 8px;
   font: inherit;
   font-size: 1rem;
@@ -4493,7 +4493,7 @@
 .subscription__history h4 {
   margin: 0;
   font-size: 1rem;
-  color: #13322a;
+  color: #082f5e;
 }
 
 .subscription__history .register-empty {
@@ -4502,17 +4502,17 @@
 
 /* What the subscription covers: four short lines, read at a glance. */
 .subscription__about {
-  border: 1px solid #e3e8dc;
+  border: 1px solid #dfe7f1;
   border-radius: 14px;
   background: #fff;
-  box-shadow: 0 1px 2px rgba(19, 50, 42, 0.05);
+  box-shadow: 0 1px 2px rgba(8, 47, 94, 0.05);
   padding: 14px 20px;
 }
 
 .subscription__about h4 {
   margin: 0 0 8px;
   font-size: 1rem;
-  color: #13322a;
+  color: #082f5e;
 }
 
 .subscription__about ul {
@@ -4526,7 +4526,7 @@
 .subscription__about li {
   position: relative;
   padding-left: 20px;
-  color: #3c5148;
+  color: #3d4d62;
   font-size: 0.9rem;
   line-height: 1.45;
   text-align: left;
@@ -4539,12 +4539,12 @@
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  background: var(--dot, #9aa9a1);
+  background: var(--dot, #9da6b2);
   content: '';
 }
 
 .subscription__about b {
-  color: #13322a;
+  color: #082f5e;
 }
 
 .subscription__about .is-free {
@@ -4560,12 +4560,12 @@
 }
 
 .subscription__about a {
-  color: #1a7f55;
+  color: #1a68cb;
   font-weight: 600;
 }
 
 .subscription-notice {
-  --notice: #2f6fb0;
+  --notice: #6553b5;
   display: flex;
   align-items: center;
   gap: 14px;
@@ -4575,7 +4575,7 @@
   border-left: 6px solid var(--notice);
   border-radius: 12px;
   background: color-mix(in srgb, var(--notice) 9%, #fff);
-  color: #13322a;
+  color: #082f5e;
 }
 
 .subscription-notice.is-due {
@@ -4613,7 +4613,7 @@
 .subscription-notice p span {
   font-size: 0.86rem;
   line-height: 1.4;
-  color: #3d4f45;
+  color: #414b5a;
 }
 
 .subscription-notice a {
@@ -4766,7 +4766,7 @@
 }
 
 .subscription__muted {
-  color: #8a9a90;
+  color: #8c96a4;
   font-size: 0.8rem;
 }
 
@@ -4778,9 +4778,9 @@
 .subscription-receipt {
   margin: 40px;
   padding: 36px 40px;
-  border: 2px solid #13322a;
+  border: 2px solid #082f5e;
   border-radius: 12px;
-  color: #13322a;
+  color: #082f5e;
   font-family: inherit;
 }
 
@@ -4790,7 +4790,7 @@
   justify-content: space-between;
   gap: 24px;
   padding-bottom: 18px;
-  border-bottom: 1px solid #cfd8d2;
+  border-bottom: 1px solid #d0d6de;
 }
 
 .subscription-receipt h1 {
@@ -4800,7 +4800,7 @@
 
 .subscription-receipt header p {
   margin: 4px 0 0;
-  color: #5d7367;
+  color: #5d6e86;
 }
 
 .subscription-receipt__number {
@@ -4809,7 +4809,7 @@
 
 .subscription-receipt__number span {
   display: block;
-  color: #5d7367;
+  color: #5d6e86;
   font-size: 0.8rem;
 }
 
@@ -4853,7 +4853,7 @@
 }
 
 .subscription-receipt dt {
-  color: #5d7367;
+  color: #5d6e86;
 }
 
 .subscription-receipt dd {
@@ -4864,7 +4864,7 @@
 .subscription-receipt footer {
   margin-top: 28px;
   padding-top: 16px;
-  border-top: 1px solid #cfd8d2;
+  border-top: 1px solid #d0d6de;
 }
 
 .subscription-receipt footer p {
@@ -4873,7 +4873,7 @@
 }
 
 .subscription-receipt footer small {
-  color: #5d7367;
+  color: #5d6e86;
 }
 
 .subscription-page {
@@ -4893,7 +4893,7 @@
   width: 24px;
   height: 24px;
   margin: 0 auto;
-  border: 2px solid #9aab9f;
+  border: 2px solid #9ca7b6;
   border-radius: 6px;
   background: #fff center / 16px 16px no-repeat;
   cursor: pointer;
@@ -4906,8 +4906,8 @@
 }
 
 .restock-pick__table input[type='checkbox']:hover {
-  border-color: #1b6b4c;
-  box-shadow: 0 0 0 4px rgba(27, 107, 76, 0.12);
+  border-color: #1158b0;
+  box-shadow: 0 0 0 4px rgba(17, 88, 176, 0.12);
 }
 
 /* A white tick drawn in the middle of the green box. */
