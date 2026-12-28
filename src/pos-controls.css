@@ -741,22 +741,22 @@
    ------------------------------------------------------------------ */
 
 .cashier-pos-page .pos-order-panel.pos-ticket {
-  --ticket-ink: #13322a;
-  --ticket-green: #176246;
-  --ticket-muted: #6a7b71;
-  --ticket-rule: #e2e5d5;
-  --ticket-paper: #fffef9;
+  --ticket-ink: #082f5e;
+  --ticket-green: #0b4da2;
+  --ticket-muted: #6d7785;
+  --ticket-rule: #dee4e9;
+  --ticket-paper: #ffffff;
   display: flex;
   flex-direction: column;
   padding: 0;
   overflow: visible;
-  border: 1px solid #d8ddcc;
+  border: 1px solid #d1dbea;
   border-top: 4px solid var(--ticket-green);
   border-radius: 6px 6px 14px 14px;
   background: var(--ticket-paper);
   box-shadow:
-    0 1px 0 #e9ecdd,
-    0 10px 24px rgb(19 50 42 / 7%);
+    0 1px 0 #e6ebf0,
+    0 10px 24px rgb(8 47 94 / 7%);
   font-variant-numeric: tabular-nums;
 }
 
@@ -787,7 +787,7 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #c3c9bc;
+  background: #bfc7d3;
 }
 
 .pos-ticket__state.is-open {
@@ -811,19 +811,19 @@
 .cashier-pos-page .pos-ticket__scan {
   margin: 0;
   padding: 0.9rem 1.5rem;
-  border-bottom: 1px dashed #d3d8c6;
+  border-bottom: 1px dashed #cbd6e6;
 }
 
 .cashier-pos-page .pos-ticket__scan .pos-scan-field {
   padding: 0.5rem 0.85rem;
-  border: 1px solid #cfd6c4;
+  border: 1px solid #c8d4e4;
   border-radius: 8px;
   background: #fff;
 }
 
 .cashier-pos-page .pos-ticket__scan .pos-scan-field:focus-within {
   border-color: var(--ticket-green);
-  box-shadow: 0 0 0 3px rgb(23 98 70 / 12%);
+  box-shadow: 0 0 0 3px rgb(11 77 162 / 12%);
 }
 
 .cashier-pos-page .pos-ticket__scan .pos-scan-results {
@@ -866,7 +866,7 @@
   max-height: clamp(15rem, 44vh, 34rem);
   overflow-y: auto;
   scrollbar-width: thin;
-  scrollbar-color: #c4cfbf transparent;
+  scrollbar-color: #c1ccdc transparent;
 }
 
 .pos-ticket-line {
@@ -874,16 +874,16 @@
   min-height: 3.9rem;
   padding-top: 0.6rem;
   padding-bottom: 0.6rem;
-  border-bottom: 1px solid #eef0e4;
+  border-bottom: 1px solid #ebeff3;
   cursor: pointer;
 }
 
 .pos-ticket-line:hover {
-  background: #f7f8ef;
+  background: #f4f7fb;
 }
 
 .pos-ticket-line.is-selected {
-  background: #eef4ea;
+  background: #ecf2fc;
 }
 
 .pos-ticket-line.is-selected::before {
@@ -899,7 +899,7 @@
 .pos-ticket-line__no {
   font-size: 0.8rem;
   font-weight: 600;
-  color: #9aa79f;
+  color: #9ca4af;
 }
 
 .pos-ticket-line__name {
@@ -928,7 +928,7 @@
   grid-template-columns: 2rem 3rem 2rem;
   align-items: center;
   height: 2.1rem;
-  border: 1px solid #d5dccb;
+  border: 1px solid #cfdae9;
   border-radius: 7px;
   background: #fff;
   overflow: hidden;
@@ -945,14 +945,14 @@
 }
 
 .pos-ticket-qty button:hover {
-  background: #edf3ea;
+  background: #ebf1fa;
 }
 
 .pos-ticket-qty span {
   height: 100%;
   display: grid;
   place-items: center;
-  border-inline: 1px solid #e3e8dc;
+  border-inline: 1px solid #dfe7f1;
   font-size: 0.92rem;
   font-weight: 700;
   color: var(--ticket-ink);
@@ -978,8 +978,8 @@
     to bottom,
     transparent 0,
     transparent calc(3.9rem - 1px),
-    #f0f2e7 calc(3.9rem - 1px),
-    #f0f2e7 3.9rem
+    #edf1f5 calc(3.9rem - 1px),
+    #edf1f5 3.9rem
   );
 }
 
@@ -999,7 +999,7 @@
 /* Totals: dotted leaders between label and amount, a double rule above the total. */
 .pos-ticket__totals {
   padding: 0.85rem 1.5rem 0.2rem;
-  border-top: 1px dashed #d3d8c6;
+  border-top: 1px dashed #cbd6e6;
 }
 
 .pos-ticket__row {
@@ -1008,14 +1008,14 @@
   gap: 0.6rem;
   min-height: 2.3rem;
   font-size: 0.92rem;
-  color: #4f6258;
+  color: #535e6d;
 }
 
 .pos-ticket__row::after {
   content: '';
   order: 1;
   flex: 1;
-  border-bottom: 1.5px dotted #c9cfbe;
+  border-bottom: 1.5px dotted #c2cddc;
   transform: translateY(-0.25rem);
 }
 
@@ -1040,7 +1040,7 @@
   width: 6.5rem;
   height: 2rem;
   padding: 0 0.5rem;
-  border: 1px solid #cfd6c4;
+  border: 1px solid #c8d4e4;
   border-radius: 6px;
   background: #fff;
   color: var(--ticket-ink);
@@ -1052,7 +1052,7 @@
 .pos-ticket__discount input:focus {
   outline: none;
   border-color: var(--ticket-green);
-  box-shadow: 0 0 0 3px rgb(23 98 70 / 12%);
+  box-shadow: 0 0 0 3px rgb(11 77 162 / 12%);
 }
 
 .pos-ticket__due {
@@ -1061,7 +1061,7 @@
   justify-content: space-between;
   margin-top: 0.55rem;
   padding: 0.8rem 0 0.7rem;
-  border-top: 3px double #c9cfbe;
+  border-top: 3px double #c2cddc;
 }
 
 .pos-ticket__due span {
@@ -1095,7 +1095,7 @@
   border: 0;
   border-radius: 9px;
   background: var(--ticket-green);
-  color: #fffdf1;
+  color: #fbfdff;
   font: inherit;
   font-size: 1rem;
   font-weight: 700;
@@ -1109,19 +1109,19 @@
 }
 
 .pos-ticket__pay:hover:not(:disabled) {
-  background: #11513a;
+  background: #0c4286;
 }
 
 .pos-ticket__pay:disabled {
-  background: #e3e8de;
-  color: #8e9c93;
+  background: #e0e7f0;
+  color: #9099a5;
   cursor: not-allowed;
 }
 
 .pos-ticket__note {
   margin: 0.6rem 0 0;
   font-size: 0.72rem;
-  color: #8a978f;
+  color: #8c949f;
 }
 
 @media (max-width: 700px) {
@@ -1195,8 +1195,8 @@
   padding: 0.4rem 0;
   overflow-y: auto;
   list-style: none;
-  border-top: 1px dashed #d3d8c6;
-  border-bottom: 1px dashed #d3d8c6;
+  border-top: 1px dashed #cbd6e6;
+  border-bottom: 1px dashed #cbd6e6;
 }
 
 .pos-pay__lines li {
@@ -1205,11 +1205,11 @@
   gap: 1rem;
   padding: 0.4rem 0;
   font-size: 0.92rem;
-  color: #2b4238;
+  color: #2d3d54;
 }
 
 .pos-pay__lines li b {
-  color: #176246;
+  color: #0b4da2;
 }
 
 .pos-pay__lines li span:last-child {
@@ -1226,7 +1226,7 @@
   justify-content: space-between;
   padding: 0.2rem 0;
   font-size: 0.88rem;
-  color: #5d7268;
+  color: #626d7e;
 }
 
 .pos-pay__due {
@@ -1235,7 +1235,7 @@
   justify-content: space-between;
   margin-top: 0.5rem;
   padding-top: 0.75rem;
-  border-top: 3px double #c9cfbe;
+  border-top: 3px double #c2cddc;
 }
 
 .pos-pay__due span {
@@ -1243,7 +1243,7 @@
   font-weight: 800;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #13322a;
+  color: #082f5e;
 }
 
 .pos-pay__due strong {
@@ -1251,7 +1251,7 @@
   font-weight: 800;
   line-height: 1;
   letter-spacing: -0.02em;
-  color: #13322a;
+  color: #082f5e;
 }
 
 .pos-pay__collect {
@@ -1261,7 +1261,7 @@
   min-width: 0;
   padding: 1.1rem;
   border-radius: 14px;
-  background: #f4f5ec;
+  background: #f1f4f8;
 }
 
 /* Method switch */
@@ -1271,7 +1271,7 @@
   gap: 0.4rem;
   padding: 0.3rem;
   border-radius: 11px;
-  background: #e6e9dc;
+  background: #e3e8ec;
 }
 
 .pos-pay__method {
@@ -1285,7 +1285,7 @@
   background: transparent;
   font: inherit;
   text-align: left;
-  color: #4f6258;
+  color: #535e6d;
   cursor: pointer;
 }
 
@@ -1316,13 +1316,13 @@
 }
 
 .pos-pay__method:hover {
-  background: #eef0e6;
+  background: #eceff3;
 }
 
 .pos-pay__method.is-selected {
   background: #fff;
-  color: #176246;
-  box-shadow: 0 1px 3px rgba(19, 50, 42, 0.12);
+  color: #0b4da2;
+  box-shadow: 0 1px 3px rgba(8, 47, 94, 0.12);
 }
 
 .pos-pay__panel {
@@ -1342,7 +1342,7 @@
   font-weight: 800;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #5d7268;
+  color: #626d7e;
 }
 
 /* Big money box with the peso sign inside. */
@@ -1351,21 +1351,21 @@
   align-items: center;
   gap: 0.4rem;
   padding: 0 1rem;
-  border: 1px solid #cfd6c4;
+  border: 1px solid #c8d4e4;
   border-radius: 10px;
   background: #fff;
 }
 
 .pos-pay__money:focus-within {
-  border-color: #176246;
-  box-shadow: 0 0 0 3px rgba(23, 98, 70, 0.14);
+  border-color: #0b4da2;
+  box-shadow: 0 0 0 3px rgba(11, 77, 162, 0.14);
 }
 
 .pos-pay__money i {
   font-style: normal;
   font-size: 1.6rem;
   font-weight: 700;
-  color: #8a978f;
+  color: #8c949f;
 }
 
 .cashier-shell .pos-payment-modal .pos-pay__money input,
@@ -1380,7 +1380,7 @@
   box-shadow: none;
   font-size: 1.9rem;
   font-weight: 800;
-  color: #13322a;
+  color: #082f5e;
 }
 
 .cashier-shell .pos-payment-modal .pos-pay__money input:focus {
@@ -1396,24 +1396,24 @@
 .pos-pay__quick button {
   min-height: 2.6rem;
   padding: 0 0.3rem;
-  border: 1px solid #d5dccb;
+  border: 1px solid #cfdae9;
   border-radius: 8px;
   background: #fff;
   font: inherit;
   font-size: 0.9rem;
   font-weight: 700;
-  color: #2b4238;
+  color: #2d3d54;
   cursor: pointer;
 }
 
 .pos-pay__quick button:hover {
-  border-color: #9fb6a0;
+  border-color: #99b1d1;
 }
 
 .pos-pay__quick button.is-picked {
-  border-color: #176246;
-  background: #e8f1e9;
-  color: #176246;
+  border-color: #0b4da2;
+  background: #e8eff8;
+  color: #0b4da2;
 }
 
 .pos-pay__result {
@@ -1422,8 +1422,8 @@
   justify-content: space-between;
   padding: 0.8rem 1rem;
   border-radius: 10px;
-  background: #e5f0e8;
-  color: #176246;
+  background: #e6edf8;
+  color: #0b4da2;
 }
 
 .pos-pay__result span {
