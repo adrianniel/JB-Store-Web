@@ -15,7 +15,7 @@ export function CashierProfilePage() {
             <span className="cashier-avatar cashier-avatar--large">{profile.initials}</span>
             <div>
               <h3>{profile.name}</h3>
-              <p>{profile.roleLabel} · Dagohoy Pharmacy</p>
+              <p>{profile.roleLabel} · JB STORE</p>
               <span className="cashier-profile-status">
                 <i /> {profile.status}
               </span>

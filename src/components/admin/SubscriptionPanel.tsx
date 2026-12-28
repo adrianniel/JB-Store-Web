@@ -447,7 +447,7 @@ function SubscriptionReceipt({ payment, number }: { payment: Payment; number: st
         </p>
         <small>
           This acknowledges payment for the system subscription. It is not a BIR official receipt
-          and is not for the pharmacy's sales.
+          and is not for the store's sales.
         </small>
       </footer>
     </article>

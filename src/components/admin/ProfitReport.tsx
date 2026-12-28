@@ -4,7 +4,7 @@ import { ErrorState } from '../ErrorState';
 import { LoadingState } from '../LoadingState';
 
 /*
- * Profit report for the owner: did the pharmacy earn this month, and month by month?
+ * Profit report for the owner: did the store earn this month, and month by month?
  * Profit = sales − what the sold items cost − expenses − items given free − stock lost.
  * "Cash to owner" is money the owner took home, so it is shown apart, never as a cost.
  */

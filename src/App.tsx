@@ -94,7 +94,7 @@ export function App() {
             <Route path="suppliers" element={<AdminPage section="suppliers" />} />
             <Route path="credits" element={<CreditPage />} />
             <Route path="subscription" element={<SubscriptionPage />} />
-            {/* Owner and administrators only: income, expenses, staff accounts and pharmacy settings. */}
+            {/* Owner and administrators only: income, expenses, staff accounts and store settings. */}
             <Route element={<AdminRoute />}>
               <Route index element={<Navigate to="dashboard" replace />} />
               <Route path="dashboard" element={<AdminPage section="dashboard" />} />
