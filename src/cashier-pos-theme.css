@@ -1,0 +1,1465 @@
+/* Cashier + admin workspace · landing-page theme: warm cream, deep pharmacy green, Poppins type. */
+.cashier-shell.is-themed {
+  --cashier-green: #006451;
+  --cashier-green-dark: #073b31;
+  --cashier-green-soft: #e8f1e2;
+  --cashier-page: #fffff0;
+  --cashier-text: #172d24;
+  --cashier-muted: #5d7066;
+  --cashier-line: #e1e5d4;
+  --cashier-line-strong: #cfdbcb;
+  --cashier-cream-soft: #fbfae9;
+  --cashier-paper: #fffef7;
+  --cashier-radius: 22px;
+  --cashier-shadow: 0 18px 44px rgb(7 59 49 / 7%);
+  --pos-cream: #fffff0;
+  --pos-cream-soft: #fbfae9;
+  --pos-paper: #fffef7;
+  --pos-green: #006451;
+  --pos-green-bright: #087560;
+  --pos-green-deep: #073b31;
+  --pos-ink: #172d24;
+  --pos-muted: #5d7066;
+  --pos-line: #e1e5d4;
+  --pos-line-strong: #cfdbcb;
+  --pos-radius-lg: 22px;
+  --pos-radius-md: 14px;
+  --pos-shadow: 0 18px 44px rgb(7 59 49 / 7%);
+  background: var(--cashier-page);
+  color: var(--cashier-text);
+  font-family: 'Poppins', sans-serif;
+}
+
+.cashier-shell.is-themed :is(button, input, select, textarea) {
+  font-family: inherit;
+}
+
+.cashier-shell.is-themed .cashier-content {
+  background:
+    radial-gradient(circle at 96% -4%, rgb(0 100 81 / 9%), transparent 32rem),
+    linear-gradient(180deg, #fffff0 0%, #f7f6e6 100%);
+}
+
+.cashier-shell.is-themed :is(button, a, input, select, textarea):focus-visible,
+.cashier-shell.is-themed [tabindex='0']:focus-visible,
+.cashier-shell.is-themed main:focus-visible {
+  outline-color: var(--cashier-green);
+}
+
+/* Workspace header */
+.cashier-shell.is-themed .cashier-header {
+  border-bottom-color: #e4e8d7;
+  background: rgb(255 255 240 / 94%);
+}
+
+.cashier-shell.is-themed :where(.cashier-header__title p) {
+  color: var(--cashier-green);
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+
+.cashier-shell.is-themed :where(.cashier-header__title h1) {
+  color: var(--cashier-green-dark);
+  font-weight: 700;
+}
+
+.cashier-shell.is-themed :where(.cashier-header__menu) {
+  border-color: var(--cashier-line-strong);
+  border-radius: 12px;
+  background: var(--cashier-paper);
+  color: var(--cashier-green);
+}
+
+.cashier-shell.is-themed :where(.cashier-store-status) {
+  border-right-color: var(--cashier-line);
+}
+
+.cashier-shell.is-themed :where(.cashier-store-status.is-open) {
+  color: var(--cashier-green);
+}
+
+.cashier-shell.is-themed :where(.cashier-store-status small) {
+  color: var(--cashier-muted);
+}
+
+.cashier-shell.is-themed :where(.cashier-header__date) {
+  border-right-color: var(--cashier-line);
+  color: var(--cashier-muted);
+}
+
+.cashier-shell.is-themed :where(.cashier-header__date strong) {
+  color: #2b4b3f;
+}
+
+.cashier-shell.is-themed :where(.cashier-profile-menu) {
+  border-radius: 999px;
+}
+
+.cashier-shell.is-themed :where(.cashier-profile-menu:hover) {
+  background: #f2f4e4;
+}
+
+.cashier-shell.is-themed :where(.cashier-profile-menu__copy small) {
+  color: var(--cashier-muted);
+}
+
+/* Sidebar */
+.cashier-shell.is-themed .cashier-sidebar {
+  border-right: 0;
+  border-inline-end: 1px solid rgb(255 255 240 / 12%);
+  background:
+    radial-gradient(circle at 18% 0%, rgb(255 255 240 / 9%), transparent 18rem),
+    linear-gradient(166deg, #0a7059 0%, #006451 48%, #053f34 100%);
+  color: #fffff0;
+}
+
+.cashier-shell.is-themed :where(.cashier-sidebar__brand) {
+  border-bottom-color: rgb(255 255 240 / 14%);
+}
+
+.cashier-shell.is-themed :where(.cashier-sidebar__brand strong) {
+  color: #fffff0;
+  font-style: normal;
+  letter-spacing: 0.01em;
+}
+
+.cashier-shell.is-themed :where(.cashier-sidebar__brand small) {
+  color: #cce8b7;
+  letter-spacing: 0.16em;
+}
+
+.cashier-shell.is-themed :where(.cashier-nav-group > p) {
+  color: rgb(255 255 240 / 48%);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.cashier-shell.is-themed :where(.cashier-nav-group + .cashier-nav-group) {
+  border-top-color: rgb(255 255 240 / 12%);
+}
+
+.cashier-shell.is-themed .cashier-nav-item {
+  border-radius: 12px;
+  color: rgb(255 255 240 / 78%);
+  font-weight: 500;
+}
+
+.cashier-shell.is-themed .cashier-nav-item:hover {
+  background: rgb(255 255 240 / 12%);
+  color: #fffff0;
+}
+
+.cashier-shell.is-themed .cashier-nav-item.is-active {
+  margin-inline-end: 0;
+  padding-inline-end: 0.7rem;
+  border-radius: 12px;
+  background: #fffff0;
+  color: var(--cashier-green);
+  font-weight: 700;
+  box-shadow: 0 12px 26px rgb(3 43 35 / 18%);
+}
+
+.cashier-shell.is-themed .cashier-nav-item.is-emphasis:not(.is-active) {
+  color: #cce8b7;
+}
+
+.cashier-shell.is-themed .cashier-nav-item small {
+  background: #cce8b7;
+  color: #073b31;
+  font-weight: 800;
+}
+
+.cashier-shell.is-themed .cashier-nav-item.is-active small {
+  background: var(--cashier-green-soft);
+  color: var(--cashier-green);
+}
+
+.cashier-shell.is-themed :where(.cashier-sidebar__user) {
+  border-top-color: rgb(255 255 240 / 14%);
+}
+
+.cashier-shell.is-themed :where(.cashier-sidebar__user strong) {
+  color: #fffff0;
+}
+
+.cashier-shell.is-themed :where(.cashier-sidebar__user small) {
+  color: #cce8b7;
+}
+
+.cashier-shell.is-themed :where(.cashier-avatar) {
+  background: #fffff0;
+  color: var(--cashier-green);
+}
+
+.cashier-shell.is-themed :where(.cashier-sidebar__collapse) {
+  border-color: rgb(255 255 240 / 16%);
+  color: rgb(255 255 240 / 72%);
+}
+
+.cashier-shell.is-themed :where(.cashier-sidebar__collapse:hover) {
+  background: rgb(255 255 240 / 10%);
+  color: #fffff0;
+}
+
+/* Page headings */
+.cashier-shell.is-themed .cashier-page-heading {
+  margin-bottom: clamp(1.6rem, 2.4vw, 2.35rem);
+  align-items: flex-end;
+  gap: 1rem 2rem;
+}
+
+.cashier-shell.is-themed .cashier-header__title h1,
+.cashier-shell.is-themed .cashier-page-heading h2 {
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+.cashier-shell.is-themed .cashier-page-heading > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.55rem;
+}
+
+.cashier-shell.is-themed :where(.cashier-page-heading .cashier-page-context) {
+  order: 1;
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--cashier-green);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.cashier-shell.is-themed :where(.cashier-page-heading .cashier-page-context)::before {
+  width: 1.55rem;
+  height: 2px;
+  flex: 0 0 auto;
+  border-radius: 999px;
+  background: var(--cashier-green);
+  content: '';
+}
+
+.cashier-shell.is-themed :where(.cashier-page-heading h2) {
+  order: 2;
+  margin: 0;
+  color: var(--cashier-green-dark);
+  font-size: clamp(2.1rem, 3.3vw, 3.1rem);
+  font-weight: 800;
+  letter-spacing: -0.055em;
+  line-height: 1.02;
+}
+
+.cashier-shell.is-themed :where(.cashier-page-heading > div > span) {
+  order: 3;
+  max-width: 58ch;
+  color: var(--cashier-muted);
+  font-size: 0.94rem;
+  line-height: 1.6;
+}
+
+/* Primary actions */
+.cashier-shell.is-themed .cashier-primary-action {
+  min-height: 48px;
+  padding: 0.8rem 1.35rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(145deg, #087560, #006451);
+  box-shadow:
+    0 12px 24px rgb(0 100 81 / 20%),
+    inset 0 1px 0 rgb(255 255 255 / 18%);
+  color: #fffdf1;
+  cursor: pointer;
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.cashier-shell.is-themed .cashier-primary-action:hover {
+  background: linear-gradient(145deg, #09836b, #005344);
+  box-shadow: 0 16px 30px rgb(0 100 81 / 24%);
+  transform: translateY(-1px);
+}
+
+/* Panels */
+.cashier-shell.is-themed :where(.cashier-panel) {
+  border: 1px solid var(--cashier-line);
+  border-radius: var(--cashier-radius);
+  background: var(--cashier-paper);
+  box-shadow: var(--cashier-shadow);
+}
+
+.cashier-shell.is-themed :where(.cashier-panel__heading) {
+  padding: 1.4rem 1.55rem;
+  border-bottom: 1px solid #e9ecd9;
+  background: linear-gradient(180deg, #fffff0, var(--cashier-paper));
+}
+
+.cashier-shell.is-themed :where(.cashier-panel__heading h3) {
+  color: var(--cashier-green-dark);
+  font-size: 1.18rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.cashier-shell.is-themed :where(.cashier-panel__heading p) {
+  color: var(--cashier-muted);
+  font-size: 0.84rem;
+  line-height: 1.55;
+}
+
+.cashier-shell.is-themed :where(.cashier-panel__heading a) {
+  color: var(--cashier-green);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+/* Summary cards */
+.cashier-shell.is-themed :where(.cashier-summary-grid) {
+  gap: 1rem;
+  margin-bottom: 1.2rem;
+}
+
+.cashier-shell.is-themed :where(.cashier-summary-card) {
+  min-height: 148px;
+  padding: 1.35rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--cashier-line);
+  border-radius: var(--cashier-radius);
+  background: linear-gradient(150deg, #fffef7, var(--cashier-cream-soft));
+  box-shadow: var(--cashier-shadow);
+}
+
+.cashier-shell.is-themed :where(.cashier-summary-card)::before {
+  display: none;
+}
+
+.cashier-shell.is-themed :where(.cashier-summary-card p) {
+  margin-bottom: 0.7rem;
+  color: var(--cashier-green);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.cashier-shell.is-themed :where(.cashier-summary-card strong) {
+  margin-bottom: 0.4rem;
+  color: var(--cashier-green-dark);
+  font-size: clamp(1.55rem, 2.2vw, 2.1rem);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.cashier-shell.is-themed :where(.cashier-summary-card span) {
+  margin-top: auto;
+  color: #6d7d72;
+  font-size: 0.76rem;
+  line-height: 1.5;
+}
+
+/* Demo notes */
+
+/* Dashboard */
+
+/* Toolbars and form controls */
+.cashier-shell.is-themed :where(.cashier-list-toolbar) {
+  gap: 0.75rem;
+  padding: 1.1rem 1.4rem;
+  border-bottom: 1px solid #e9ecd9;
+  background: var(--cashier-paper);
+}
+
+.cashier-shell.is-themed :where(.cashier-search-field) {
+  min-height: 48px;
+  padding: 0 0.95rem;
+  border: 1.5px solid #d5dfc9;
+  border-radius: 12px;
+  background: #fff;
+  color: #6e8074;
+}
+
+.cashier-shell.is-themed :where(.cashier-search-field:focus-within) {
+  border-color: var(--cashier-green);
+  box-shadow: 0 0 0 4px rgb(0 100 81 / 10%);
+}
+
+.cashier-shell.is-themed :where(.cashier-search-field .cashier-icon) {
+  color: var(--cashier-green);
+}
+
+.cashier-shell.is-themed :where(.cashier-search-field input) {
+  color: var(--cashier-green-dark);
+  font-size: 0.9rem;
+}
+
+.cashier-shell.is-themed :where(.cashier-search-field input::placeholder) {
+  color: #87958a;
+}
+
+.cashier-shell.is-themed :where(.cashier-filter-button) {
+  min-height: 48px;
+  padding: 0.65rem 0.9rem;
+  border: 1.5px solid #d5dfc9;
+  border-radius: 12px;
+  background: var(--cashier-paper);
+  color: #355347;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.cashier-shell.is-themed :where(.cashier-filter-button:hover) {
+  border-color: var(--cashier-green);
+  background: #f5f6e6;
+}
+
+.cashier-shell.is-themed :where(.cashier-filter-button .cashier-icon) {
+  color: var(--cashier-green);
+}
+
+.cashier-shell.is-themed :where(.cashier-view-button) {
+  min-height: 36px;
+  padding: 0.45rem 0.8rem;
+  border: 1px solid var(--cashier-line-strong);
+  border-radius: 999px;
+  background: var(--cashier-paper);
+  color: var(--cashier-green);
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.cashier-shell.is-themed :where(.cashier-view-button:hover:not(:disabled)) {
+  border-color: var(--cashier-green);
+  background: #f2f4e3;
+}
+
+/* Tables */
+.cashier-shell.is-themed :where(.cashier-table th) {
+  padding: 0.9rem 1rem;
+  border-bottom: 1px solid #e5e8d8;
+  background: #f7f7e8;
+  color: #5d7066;
+  font-size: 0.71rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: none;
+}
+
+.cashier-shell.is-themed :where(.cashier-table td) {
+  padding: 0.95rem 1rem;
+  border-bottom: 1px solid #eef0e1;
+  color: #43564b;
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.cashier-shell.is-themed :where(.cashier-table tbody tr:hover) {
+  background: #f6f8e8;
+}
+
+.cashier-shell.is-themed :where(.cashier-table td strong) {
+  color: var(--cashier-green-dark);
+}
+
+.cashier-shell.is-themed :where(.cashier-table td small) {
+  color: #75877b;
+}
+
+.cashier-shell.is-themed :where(.cashier-mono) {
+  color: #6b7a70 !important;
+  font-family: Consolas, monospace;
+  font-size: 0.76rem !important;
+}
+
+.cashier-shell.is-themed :where(.cashier-table-footer) {
+  padding: 0.85rem 1.4rem;
+  border-top: 1px solid #e9ecd9;
+  background: var(--cashier-cream-soft);
+  color: #75877b;
+  font-size: 0.7rem;
+}
+
+.cashier-shell.is-themed :where(.cashier-status) {
+  padding: 0.32rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.cashier-shell.is-themed
+  :where(.cashier-status--completed, .cashier-status--in-stock, .cashier-status--active) {
+  background: #e8f3e5;
+  color: #0e6b42;
+}
+
+.cashier-shell.is-themed :where(.cashier-status--low-stock) {
+  background: #fff4db;
+  color: #946511;
+}
+
+.cashier-shell.is-themed :where(.cashier-status--out-of-stock, .cashier-status--disabled) {
+  background: #fbe9e7;
+  color: #a0473b;
+}
+
+.cashier-shell.is-themed :where(.cashier-status--ordered) {
+  background: #e9f0fb;
+  color: #3f5f96;
+}
+
+.cashier-shell.is-themed :where(.cashier-status--draft) {
+  background: #f0f2e6;
+  color: #65715f;
+}
+
+.cashier-shell.is-themed :where(.cashier-status--received) {
+  background: #e6f5eb;
+  color: #11713f;
+}
+
+.cashier-shell.is-themed :where(.cashier-status--damaged) {
+  background: #fbe8e8;
+  color: #a44545;
+}
+
+/* Staff accounts */
+.cashier-shell.is-themed :where(.staff-accounts) {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.cashier-shell.is-themed :where(.staff-cashier-card) {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.1rem 1.25rem 1.25rem;
+}
+
+.cashier-shell.is-themed :where(.staff-cashier-card__copy) {
+  display: grid;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.cashier-shell.is-themed :where(.staff-cashier-card__copy strong) {
+  color: var(--cashier-green-dark);
+  font-size: 1.05rem;
+  overflow-wrap: anywhere;
+}
+
+.cashier-shell.is-themed :where(.staff-cashier-card__copy span) {
+  color: var(--cashier-muted);
+  font-size: 0.86rem;
+}
+
+.cashier-shell.is-themed :where(.staff-cashier-card__actions, .staff-row-actions) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.cashier-shell.is-themed :where(.staff-username) {
+  color: var(--cashier-muted);
+  font-size: 0.82rem;
+}
+
+@media (max-width: 720px) {
+  .cashier-shell.is-themed :where(.staff-cashier-card) {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .cashier-shell.is-themed :where(.staff-cashier-card__actions) {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Shift report (previous shift handover) */
+.cashier-shell.is-themed :where(.shift-report) {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.cashier-shell.is-themed :where(.shift-report__header) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem 1.4rem;
+}
+
+.cashier-shell.is-themed :where(.shift-report__label) {
+  margin: 0 0 0.2rem;
+  color: var(--cashier-green);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.cashier-shell.is-themed :where(.shift-report__header h3) {
+  margin: 0;
+  color: var(--cashier-green-dark);
+  font-size: 1.35rem;
+  overflow-wrap: anywhere;
+}
+
+.cashier-shell.is-themed :where(.shift-report__header span) {
+  color: var(--cashier-muted);
+  font-size: 0.9rem;
+}
+
+.cashier-shell.is-themed :where(.shift-variance) {
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.cashier-shell.is-themed :where(.shift-variance--balanced) {
+  background: #e8f3e5;
+  color: #0e6b42;
+}
+
+.cashier-shell.is-themed :where(.shift-variance--over) {
+  background: #fff4db;
+  color: #946511;
+}
+
+.cashier-shell.is-themed :where(.shift-variance--short) {
+  background: #fbe9e7;
+  color: #a0473b;
+}
+
+.cashier-shell.is-themed :where(.shift-report__lines) {
+  margin: 0;
+  padding: 0.5rem 1.4rem 1.25rem;
+  display: grid;
+}
+
+.cashier-shell.is-themed :where(.shift-report__lines > div) {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.65rem 0;
+  border-bottom: 1px solid var(--cashier-line);
+}
+
+.cashier-shell.is-themed :where(.shift-report__lines dt) {
+  color: var(--cashier-muted);
+}
+
+.cashier-shell.is-themed :where(.shift-report__lines dd) {
+  margin: 0;
+  color: var(--cashier-text);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.cashier-shell.is-themed :where(.shift-report__total dt, .shift-report__total dd) {
+  color: var(--cashier-green-dark);
+  font-weight: 700;
+}
+
+.cashier-shell.is-themed :where(.shift-report__note) {
+  margin: 0;
+  color: var(--cashier-muted);
+  font-size: 0.88rem;
+}
+
+.cashier-shell.is-themed :where(.shift-report__note a, .register-previous-link) {
+  color: var(--cashier-green);
+  font-weight: 700;
+}
+
+.cashier-shell.is-themed :where(.register-previous-link) {
+  display: inline-block;
+  margin-top: 0.35rem;
+  font-size: 0.85rem;
+}
+
+/* Register */
+.cashier-shell.is-themed :where(.register-state-card) {
+  min-height: 84px;
+  margin-bottom: 1.1rem;
+  padding: 1.1rem 1.35rem;
+  gap: 0.9rem;
+  border: 1px solid var(--cashier-line);
+  border-radius: 18px;
+  background: var(--cashier-paper);
+  box-shadow: var(--cashier-shadow);
+}
+
+.cashier-shell.is-themed :where(.register-state-light) {
+  width: 10px;
+  height: 10px;
+  background: #b3bbb2;
+  box-shadow: 0 0 0 4px #eef0e3;
+}
+
+.cashier-shell.is-themed :where(.register-state-light.is-open) {
+  background: #0e8a5f;
+  box-shadow: 0 0 0 4px #e0f2e3;
+}
+
+.cashier-shell.is-themed :where(.register-state-card > div strong) {
+  color: var(--cashier-green-dark);
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.cashier-shell.is-themed :where(.register-state-card > div span) {
+  color: var(--cashier-muted);
+  font-size: 0.76rem;
+}
+
+.cashier-shell.is-themed :where(.register-empty) {
+  padding: 2.5rem 1rem;
+  color: #75877b;
+  font-size: 0.82rem;
+}
+
+.cashier-shell.is-themed :where(.movement-positive) {
+  color: #0e6b42 !important;
+}
+
+.cashier-shell.is-themed :where(.movement-negative) {
+  color: #a0473b !important;
+}
+
+/* Products and scanner */
+
+.cashier-shell.is-themed :where(.barcode-scanner) {
+  gap: 0.6rem;
+}
+
+.cashier-shell.is-themed :where(.barcode-scanner-input__label-row label) {
+  color: var(--cashier-green);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.cashier-shell.is-themed :where(.barcode-scanner-input__signal) {
+  color: #75877b;
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.cashier-shell.is-themed :where(.barcode-scanner-input__control) {
+  min-height: 56px;
+  padding: 0.4rem 0.4rem 0.4rem 1rem;
+  border: 1.5px solid var(--cashier-line-strong);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: inset 0 1px 2px rgb(7 59 49 / 5%);
+}
+
+.cashier-shell.is-themed :where(.barcode-scanner-input__control:focus-within) {
+  border-color: var(--cashier-green);
+  box-shadow: 0 0 0 4px rgb(0 100 81 / 10%);
+}
+
+.cashier-shell.is-themed :where(.barcode-scanner-input__control input) {
+  color: var(--cashier-green-dark);
+  font-size: 0.95rem;
+}
+
+.cashier-shell.is-themed :where(.barcode-scanner-input__control input::placeholder) {
+  color: #87958a;
+}
+
+.cashier-shell.is-themed :where(.barcode-scanner-input__control button) {
+  min-width: 84px;
+  min-height: 42px;
+  padding: 0.5rem 0.85rem;
+  border: 0;
+  border-radius: 10px;
+  background: linear-gradient(145deg, #087560, #006451);
+  color: #fffdf1;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.cashier-shell.is-themed :where(.barcode-scanner-input__control button:hover:not(:disabled)) {
+  background: linear-gradient(145deg, #09836b, #005344);
+}
+
+.cashier-shell.is-themed :where(.barcode-scanner-input__status) {
+  color: #75877b;
+  font-size: 0.68rem;
+}
+
+.cashier-shell.is-themed :where(.barcode-scanner__diagnostics-toggle) {
+  color: var(--cashier-green);
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+/* Profile */
+.cashier-shell.is-themed :where(.cashier-profile-grid) {
+  gap: 1.2rem;
+}
+
+.cashier-shell.is-themed :where(.cashier-profile-card) {
+  padding: 1.6rem;
+}
+
+.cashier-shell.is-themed :where(.cashier-profile-card__identity) {
+  padding-bottom: 1.4rem;
+  gap: 1rem;
+  border-bottom: 1px solid #e9ecd9;
+}
+
+.cashier-shell.is-themed :where(.cashier-avatar--large) {
+  width: 64px;
+  height: 64px;
+  background: linear-gradient(145deg, #087560, #006451);
+  box-shadow: 0 10px 24px rgb(0 100 81 / 22%);
+  color: #fffff0;
+  font-size: 1.1rem;
+}
+
+.cashier-shell.is-themed :where(.cashier-profile-card__identity h3) {
+  color: var(--cashier-green-dark);
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.cashier-shell.is-themed :where(.cashier-profile-card__identity p) {
+  color: var(--cashier-muted);
+  font-size: 0.84rem;
+}
+
+.cashier-shell.is-themed :where(.cashier-profile-status) {
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  background: #e8f3e5;
+  color: #0e6b42;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.cashier-shell.is-themed :where(.cashier-profile-status i) {
+  background: #0e8a5f;
+}
+
+.cashier-shell.is-themed :where(.cashier-profile-details > div) {
+  padding: 1rem 0.2rem;
+  border-bottom: 1px solid #eef0e1;
+}
+
+.cashier-shell.is-themed :where(.cashier-profile-details dt) {
+  color: #75877b;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.cashier-shell.is-themed :where(.cashier-profile-details dd) {
+  color: var(--cashier-green-dark);
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.cashier-shell.is-themed :where(.cashier-shift-card) {
+  padding: 1.6rem;
+  border-color: transparent;
+  background:
+    radial-gradient(circle at 88% 8%, rgb(255 255 240 / 16%), transparent 11rem),
+    linear-gradient(145deg, #087560 0%, #006451 58%, #054437 100%);
+  box-shadow: 0 20px 44px rgb(0 100 81 / 22%);
+  color: #fffff0;
+}
+
+.cashier-shell.is-themed .cashier-shift-card > p:first-child {
+  color: #cce8b7;
+}
+
+.cashier-shell.is-themed :where(.cashier-shift-card h3) {
+  color: #fffff0;
+  font-size: 1.4rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.cashier-shell.is-themed :where(.cashier-shift-card > span) {
+  color: rgb(255 255 240 / 78%);
+  font-size: 0.8rem;
+}
+
+.cashier-shell.is-themed :where(.cashier-shift-card > div) {
+  border: 1px solid rgb(255 255 240 / 14%);
+  background: rgb(255 255 240 / 12%);
+}
+
+.cashier-shell.is-themed :where(.cashier-shift-card > div small) {
+  color: #cce8b7;
+  font-size: 0.68rem;
+}
+
+.cashier-shell.is-themed :where(.cashier-shift-card > div strong) {
+  color: #fffff0;
+  font-size: 0.92rem;
+}
+
+.cashier-shell.is-themed :where(.cashier-shift-card__note) {
+  color: rgb(255 255 240 / 64%);
+  font-size: 0.7rem;
+}
+
+/* Transaction detail */
+
+/* Compact workspace chrome and contextual actions */
+.cashier-shell.is-themed :where(.cashier-header__title h1) {
+  color: var(--cashier-green-dark);
+  font-size: clamp(1.15rem, 2vw, 1.35rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.cashier-shell.is-themed :where(.register-state-card) {
+  flex-wrap: wrap;
+}
+
+/* Shared responsive treatment */
+
+@media (max-width: 900px) {
+  .cashier-shell.is-themed :where(.cashier-page-heading) {
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 700px) {
+  .cashier-shell.is-themed :where(.cashier-page-heading h2) {
+    font-size: clamp(2rem, 9vw, 2.6rem);
+  }
+
+  .cashier-shell.is-themed :where(.cashier-page-heading .cashier-page-context) {
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+  }
+
+  .cashier-shell.is-themed :where(.cashier-panel__heading) {
+    padding: 1.15rem 1.2rem;
+  }
+
+  .cashier-shell.is-themed :where(.cashier-list-toolbar) {
+    padding: 1rem 1.15rem;
+  }
+
+  .cashier-shell.is-themed :where(.cashier-summary-card) {
+    padding: 1.15rem;
+  }
+
+  .cashier-shell.is-themed :where(.cashier-profile-card) {
+    padding: 1.25rem;
+  }
+
+  .cashier-shell.is-themed :where(.cashier-shift-card) {
+    padding: 1.25rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .cashier-shell.is-themed .cashier-header__title h1 {
+    font-size: clamp(0.9rem, 4.3vw, 1rem);
+    line-height: 1.18;
+  }
+
+  .cashier-shell.is-themed :where(.cashier-page-heading) {
+    margin-bottom: 1.45rem;
+  }
+
+  .cashier-shell.is-themed :where(.cashier-page-heading > div > span) {
+    font-size: 0.88rem;
+  }
+
+  .cashier-shell.is-themed :where(.cashier-page-heading > .cashier-primary-action) {
+    width: 100%;
+  }
+
+  .cashier-shell.is-themed :where(.cashier-summary-card) {
+    min-height: 0;
+  }
+
+  .cashier-shell.is-themed :where(.cashier-table-footer) {
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+}
+
+@media (max-width: 350px) {
+  .cashier-shell.is-themed .cashier-header {
+    gap: 0.35rem;
+    padding-inline: 0.6rem;
+  }
+
+  .cashier-shell.is-themed .cashier-header__meta {
+    gap: 0.55rem;
+  }
+
+  .cashier-shell.is-themed .cashier-store-status strong {
+    font-size: 0.72rem;
+  }
+}
+
+.cashier-pos-page {
+  --pos-cream: #fffff0;
+  --pos-cream-soft: #fbfae9;
+  --pos-paper: #fffef7;
+  --pos-green: #006451;
+  --pos-green-bright: #087560;
+  --pos-green-deep: #073b31;
+  --pos-ink: #172d24;
+  --pos-muted: #5d7066;
+  --pos-line: #e1e5d4;
+  --pos-line-strong: #cfdbcb;
+  --pos-radius-lg: 22px;
+  --pos-radius-md: 14px;
+  --pos-shadow: 0 18px 44px rgb(7 59 49 / 7%);
+
+  color: var(--pos-ink);
+  font-family: 'Poppins', sans-serif;
+}
+
+.cashier-pos-page :is(button, input, select, textarea) {
+  font-family: inherit;
+}
+
+/* Page heading */
+.cashier-pos-page .cashier-page-heading {
+  margin-bottom: clamp(1.6rem, 2.4vw, 2.35rem);
+  align-items: flex-end;
+}
+
+.cashier-pos-page .cashier-page-heading > div {
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.cashier-pos-page .cashier-page-heading p {
+  order: 1;
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--pos-green);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.cashier-pos-page .cashier-page-heading p::before {
+  width: 1.55rem;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--pos-green);
+  content: '';
+}
+
+.cashier-pos-page .cashier-page-heading h2 {
+  order: 2;
+  margin: 0;
+  color: var(--pos-green-deep);
+  font-size: clamp(2.25rem, 3.6vw, 3.35rem);
+  font-weight: 800;
+  letter-spacing: -0.055em;
+  line-height: 1;
+}
+
+.cashier-pos-page .cashier-page-heading > div > span {
+  order: 3;
+  max-width: 54ch;
+  color: var(--pos-muted);
+  font-size: 0.94rem;
+  line-height: 1.6;
+}
+
+/* Layout and shared panels */
+.cashier-pos-page .pos-layout {
+  grid-template-columns: minmax(0, 1fr) minmax(330px, 390px);
+  align-items: start;
+  gap: clamp(1rem, 1.8vw, 1.6rem);
+}
+
+.cashier-pos-page .cashier-panel {
+  border: 1px solid var(--pos-line);
+  border-radius: var(--pos-radius-lg);
+  background: var(--pos-paper);
+  box-shadow: var(--pos-shadow);
+}
+
+/* Product finder and price check: a sticky helper rail on the right */
+
+/* Empty and search states */
+
+/* Current sale: the primary work surface */
+.cashier-pos-page .pos-order-panel {
+  position: static;
+  border: 1px solid #cfe0d3;
+  background: var(--pos-paper);
+  box-shadow: 0 24px 56px rgb(0 100 81 / 11%);
+}
+
+.cashier-pos-page .pos-order-panel > .cashier-panel__heading {
+  padding: 1.1rem 1.6rem;
+  border-bottom: 0;
+  background: linear-gradient(
+    145deg,
+    var(--pos-green-bright) 0%,
+    var(--pos-green) 62%,
+    #005344 100%
+  );
+  color: #fffdf1;
+}
+
+.cashier-pos-page .pos-order-panel > .cashier-panel__heading h3 {
+  margin-bottom: 0.3rem;
+  color: #fffdf1;
+  font-size: clamp(1.35rem, 2vw, 1.6rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.cashier-pos-page .pos-order-panel > .cashier-panel__heading p {
+  color: rgb(255 255 240 / 78%);
+  font-size: 0.9rem;
+}
+
+/* The wide primary column reads as a single cart row; phones keep the stacked layout. */
+
+.cashier-pos-page .pos-order-panel > .pos-checkout-button {
+  width: calc(100% - 2.8rem);
+  min-height: 58px;
+  margin: 0.55rem 1.4rem 0;
+  border-radius: var(--pos-radius-md);
+  background: linear-gradient(145deg, var(--pos-green-bright), var(--pos-green));
+  box-shadow:
+    0 12px 24px rgb(0 100 81 / 22%),
+    inset 0 1px 0 rgb(255 255 255 / 20%);
+  color: #fffdf1;
+  font-size: 0.98rem;
+  font-weight: 700;
+}
+
+.cashier-pos-page .pos-order-panel > .pos-checkout-button:hover:not(:disabled) {
+  background: linear-gradient(145deg, #09836b, #005344);
+  box-shadow: 0 16px 30px rgb(0 100 81 / 26%);
+  transform: translateY(-1px);
+}
+
+.cashier-pos-page .pos-order-panel > .pos-checkout-button:disabled {
+  box-shadow: none;
+  opacity: 0.45;
+}
+
+/* Payment dialog */
+.cashier-shell.is-themed .pos-modal-backdrop {
+  background: rgb(6 32 25 / 55%);
+  backdrop-filter: blur(3px);
+}
+
+.cashier-shell.is-themed .pos-payment-modal {
+  border: 1px solid #dce3d0;
+  border-radius: 24px;
+  background: var(--pos-cream);
+  box-shadow: 0 30px 90px rgb(7 59 49 / 30%);
+  color: var(--pos-ink);
+}
+
+.cashier-shell.is-themed .pos-payment-modal .eyebrow {
+  margin-bottom: 0.35rem;
+  color: var(--pos-green);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.cashier-shell.is-themed .pos-payment-modal h2 {
+  margin-bottom: 1.1rem;
+  padding-right: 2.6rem;
+  color: var(--pos-green-deep);
+  font-size: clamp(1.7rem, 4vw, 2.1rem);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 1.05;
+}
+
+.cashier-shell.is-themed .pos-modal-close {
+  border-radius: 999px;
+  background: #f1f2e2;
+  color: var(--pos-green);
+}
+
+.cashier-shell.is-themed .pos-modal-close:hover {
+  background: var(--pos-green);
+  color: #fffff0;
+}
+
+.cashier-shell.is-themed .pos-payment-modal > label {
+  color: #355347;
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.cashier-shell.is-themed .pos-payment-modal input,
+.cashier-shell.is-themed .pos-payment-modal select {
+  min-height: 48px;
+  border: 1px solid #dbe3d3;
+  border-radius: 10px;
+  background: #fffefa;
+  color: var(--pos-green-deep);
+  font-size: 0.95rem;
+}
+
+.cashier-shell.is-themed .pos-payment-modal input:focus-visible,
+.cashier-shell.is-themed .pos-payment-modal select:focus-visible {
+  border-color: var(--pos-green);
+  outline-color: var(--pos-green);
+}
+
+.cashier-shell.is-themed .pos-payment-modal .password-field input {
+  width: 100%;
+  padding-right: 4.75rem;
+}
+
+.cashier-shell.is-themed .pos-payment-modal .password-toggle {
+  color: var(--pos-green);
+}
+
+.cashier-shell.is-themed .pos-payment-modal > .pos-checkout-button {
+  min-height: 54px;
+  margin-top: 1.2rem;
+  border-radius: var(--pos-radius-md);
+  background: linear-gradient(145deg, var(--pos-green-bright), var(--pos-green));
+  box-shadow: 0 12px 24px rgb(0 100 81 / 22%);
+  color: #fffdf1;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+/* Responsive */
+@media (max-width: 1180px) {
+  .cashier-pos-page .pos-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 340px);
+  }
+}
+
+@media (max-width: 1100px) {
+  .cashier-pos-page .pos-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .cashier-pos-page .cashier-page-heading {
+    margin-bottom: 1.45rem;
+  }
+
+  .cashier-pos-page .cashier-page-heading h2 {
+    font-size: clamp(2rem, 9vw, 2.6rem);
+  }
+
+  .cashier-pos-page .pos-order-panel > .cashier-panel__heading {
+    padding: 1.2rem;
+  }
+
+  .cashier-pos-page .pos-order-panel > .pos-checkout-button {
+    width: calc(100% - 2.4rem);
+    margin-inline: 1.2rem;
+  }
+
+  .cashier-shell.is-themed .pos-payment-modal {
+    padding: 1.35rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .cashier-pos-page .cashier-page-heading > div > span {
+    font-size: 0.86rem;
+  }
+}
+
+@keyframes cart-shift {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  50% {
+    transform: translateX(6px);
+  }
+}
+
+@keyframes wheel-spin {
+  from {
+    transform: rotate(0);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Payment dialog: roomy, even spacing all the way down */
+.cashier-shell.is-themed .pos-payment-modal {
+  width: min(100%, 540px);
+  max-height: min(92vh, 900px);
+  padding: 2rem 1.9rem 1.7rem;
+  display: grid;
+  gap: 1.15rem;
+  align-content: start;
+  border-radius: 26px;
+}
+
+.cashier-shell.is-themed .pos-payment-modal > * {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.cashier-shell.is-themed .pos-payment-modal .eyebrow {
+  margin-bottom: 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+}
+
+.cashier-shell.is-themed .pos-payment-modal h2 {
+  margin-bottom: 0;
+  padding-right: 2.8rem;
+  font-size: clamp(1.65rem, 3.6vw, 2rem);
+  line-height: 1.12;
+}
+
+.cashier-shell.is-themed .pos-modal-close {
+  top: 1.15rem;
+  right: 1.15rem;
+  width: 38px;
+  height: 38px;
+  font-size: 1.4rem;
+}
+
+.cashier-shell.is-themed .pos-payment-modal > label {
+  margin-top: 0;
+  gap: 0.55rem;
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.cashier-shell.is-themed .pos-payment-modal input,
+.cashier-shell.is-themed .pos-payment-modal select {
+  min-height: 54px;
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  font-size: 1.02rem;
+}
+
+.cashier-shell.is-themed .pos-payment-modal > .pos-checkout-button {
+  min-height: 58px;
+  margin-top: 0.55rem;
+  border-radius: 16px;
+  font-size: 1.02rem;
+  letter-spacing: 0.01em;
+}
+
+@media (max-width: 560px) {
+  .cashier-shell.is-themed .pos-payment-modal {
+    padding: 1.5rem 1.15rem 1.3rem;
+    gap: 0.95rem;
+    border-radius: 22px;
+  }
+
+  .cashier-shell.is-themed .pos-modal-close {
+    top: 0.85rem;
+    right: 0.85rem;
+    width: 34px;
+    height: 34px;
+  }
+
+  .cashier-shell.is-themed .pos-payment-modal h2 {
+    padding-right: 2.4rem;
+  }
+
+  .cashier-shell.is-themed .pos-payment-modal input,
+  .cashier-shell.is-themed .pos-payment-modal select {
+    min-height: 50px;
+    font-size: 0.98rem;
+  }
+}
+
+/* Payment method choices: always three in one row */
+
+/* Amount fields: plain text entry, no number spinners or wheel scrolling */
+
+/* Completion animation */
+
+@keyframes pos-success-pop {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes pos-success-ring {
+  0% {
+    box-shadow:
+      0 0 0 0 rgba(150, 191, 138, 0.85),
+      0 10px 22px rgba(23, 98, 70, 0.22);
+  }
+  60% {
+    box-shadow:
+      0 0 0 16px rgba(150, 191, 138, 0),
+      0 16px 32px rgba(23, 98, 70, 0.3);
+  }
+  100% {
+    box-shadow:
+      0 0 0 0 rgba(150, 191, 138, 0),
+      0 14px 30px rgba(23, 98, 70, 0.28);
+  }
+}
+
+@keyframes pos-success-tick {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Receipt preview, revealed after the success animation */
+
+@page {
+  size: 80mm auto;
+  margin: 0;
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+}

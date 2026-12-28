@@ -1,0 +1,5967 @@
+/* POS sale controls: the sale-control card beside the current sale.
+   Sizes scale with the card's own width (container query units), so the
+   card keeps the same proportions on a narrow or a wide screen. */
+
+.cashier-pos-page .pos-control-center {
+  container-type: inline-size;
+  position: sticky;
+  top: calc(86px + 1.25rem);
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+  padding: 1.9rem 1.5rem 1.8rem;
+  border-radius: 1.6rem;
+  background: #fbfaf3;
+  border: 1px solid rgba(23, 98, 70, 0.08);
+  box-shadow: 0 22px 46px rgba(15, 46, 34, 0.08);
+}
+
+/* Heading: green accent bar beside the title, one plain line under it, then a rule. */
+.cashier-pos-page .pos-control-center .cashier-panel__heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin: 0 0.1rem;
+  padding: 0 0 1.3rem;
+  background: none;
+  border-bottom: 1px solid rgba(20, 52, 42, 0.1);
+}
+
+.cashier-pos-page .pos-control-center .cashier-panel__heading > div {
+  position: relative;
+  padding-left: clamp(1.4rem, 8.5cqi, 2.1rem);
+}
+
+.cashier-pos-page .pos-control-center .cashier-panel__heading > div::before {
+  content: '';
+  position: absolute;
+  left: clamp(0.2rem, 1.2cqi, 0.4rem);
+  top: 0.1rem;
+  width: 0.36rem;
+  height: clamp(2rem, 9.5cqi, 2.7rem);
+  border-radius: 0.36rem;
+  background: #23a26b;
+}
+
+.cashier-pos-page .pos-control-center .cashier-panel__heading h3 {
+  margin: 0;
+  font-size: clamp(1.45rem, 7cqi, 2.2rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: #0f3d30;
+}
+
+.cashier-pos-page .pos-control-center .cashier-panel__heading p {
+  max-width: none;
+  margin: clamp(0.35rem, 2cqi, 0.6rem) 0 0;
+  font-size: clamp(0.85rem, 3.7cqi, 1.12rem);
+  line-height: 1.4;
+  color: #5f746a;
+}
+
+/* Sound on/off switch, pinned to the top-right corner of the Sale controls heading. */
+.cashier-pos-page .pos-control-center .cashier-panel__heading {
+  position: relative;
+}
+
+.cashier-pos-page .pos-control-center .cashier-panel__heading h3 {
+  padding-right: 7.2rem;
+}
+
+.pos-sound-switch {
+  position: absolute;
+  top: 0.2rem;
+  right: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.7rem 0.4rem 0.55rem;
+  border: 1px solid #d5dccb;
+  border-radius: 999px;
+  background: #fff;
+  color: #6a7b71;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.pos-sound-switch .cashier-icon {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.pos-sound-switch:hover {
+  border-color: #a9bca9;
+}
+
+.pos-sound-switch.is-on {
+  border-color: #b7d3c0;
+  background: #e8f2ea;
+  color: #176246;
+}
+
+.pos-sound-switch:focus-visible {
+  outline: 3px solid #23a26b;
+  outline-offset: 2px;
+}
+/* Two columns, three rows, every tile the same size. */
+.pos-control-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: clamp(0.75rem, 3.3cqi, 1.15rem) clamp(0.7rem, 3cqi, 1rem);
+}
+
+/* Keycap tile: colour face with a darker edge under it; icon, title and hint stacked in the centre. */
+.cashier-pos-page .pos-control-button {
+  --cap-face: #cd4f40;
+  --cap-edge: #ab3f32;
+  --cap-face-hover: #c24738;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.45rem, 2.4cqi, 0.8rem);
+  width: 100%;
+  min-height: clamp(7.5rem, 34cqi, 10.5rem);
+  padding: clamp(0.9rem, 4cqi, 1.4rem) 0.4rem clamp(1rem, 4.4cqi, 1.55rem);
+  border: 0;
+  border-radius: clamp(0.9rem, 4cqi, 1.2rem);
+  background: var(--cap-face);
+  color: #fff;
+  text-align: center;
+  opacity: 1;
+  cursor: pointer;
+  box-shadow:
+    0 6px 0 var(--cap-edge),
+    0 14px 26px rgba(15, 46, 34, 0.13);
+  transition:
+    background 0.15s ease,
+    opacity 0.15s ease,
+    transform 0.1s ease,
+    box-shadow 0.1s ease;
+}
+
+.pos-control-button__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pos-control-button__icon .cashier-icon {
+  width: clamp(2rem, 11cqi, 3.2rem);
+  height: clamp(2rem, 11cqi, 3.2rem);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  color: #fff;
+}
+
+.pos-control-button__text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(0.15rem, 1cqi, 0.35rem);
+  min-width: 0;
+}
+
+.pos-control-button__text strong {
+  font-size: clamp(1rem, 5.7cqi, 1.7rem);
+  font-weight: 800;
+  line-height: 1.15;
+  white-space: nowrap;
+  color: #fff;
+}
+
+.pos-control-button__text small {
+  font-size: clamp(0.72rem, 3.8cqi, 1.12rem);
+  font-weight: 500;
+  line-height: 1.25;
+  white-space: nowrap;
+  color: rgba(255, 255, 255, 0.94);
+}
+
+.cashier-pos-page .pos-control-button:hover:not(:disabled) {
+  background: var(--cap-face-hover);
+}
+
+/* Pressed: the cap sinks into its edge. */
+.cashier-pos-page .pos-control-button:active:not(:disabled) {
+  transform: translateY(5px);
+  box-shadow:
+    0 1px 0 var(--cap-edge),
+    0 4px 10px rgba(15, 46, 34, 0.12);
+}
+
+.pos-control-button:focus-visible {
+  outline: 3px solid #176246;
+  outline-offset: 3px;
+}
+
+/* Colour by what the button does, in sale order. */
+.pos-control-grid > .pos-control-button:nth-child(1) {
+  --cap-face: #cd4f40;
+  --cap-edge: #ab3f32;
+  --cap-face-hover: #c24738;
+}
+
+.pos-control-grid > .pos-control-button:nth-child(2) {
+  --cap-face: #a8362b;
+  --cap-edge: #8a2b22;
+  --cap-face-hover: #9b3228;
+}
+
+.pos-control-grid > .pos-control-button:nth-child(3) {
+  --cap-face: #1b6b4c;
+  --cap-edge: #13573c;
+  --cap-face-hover: #186145;
+}
+
+.pos-control-grid > .pos-control-button:nth-child(4) {
+  --cap-face: #229a69;
+  --cap-edge: #1a7f55;
+  --cap-face-hover: #1f8c5f;
+}
+
+.pos-control-grid > .pos-control-button:nth-child(5) {
+  --cap-face: #a63a55;
+  --cap-edge: #872e45;
+  --cap-face-hover: #97354d;
+}
+
+.pos-control-grid > .pos-control-button:nth-child(6) {
+  --cap-face: #c98a2c;
+  --cap-edge: #a8701f;
+  --cap-face-hover: #bb7f27;
+}
+
+/* Not available yet (no transaction, or nothing selected): same colours, faded back and flat. */
+.cashier-pos-page .pos-control-button:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+  box-shadow: 0 3px 0 var(--cap-edge);
+}
+/* Barcode / search dock inside the Current sale panel */
+.pos-scan-dock {
+  position: relative;
+  margin: 0.55rem 0 0.2rem;
+}
+
+.pos-scan-field {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.55rem 1rem;
+  border: 1px solid rgba(23, 98, 70, 0.22);
+  border-radius: 0.85rem;
+  background: #fffdf1;
+}
+
+.pos-scan-field:focus-within {
+  border-color: #176246;
+  box-shadow: 0 0 0 3px rgba(23, 98, 70, 0.12);
+}
+
+.pos-scan-field input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  font-size: 1rem;
+  padding: 0.35rem 0;
+  color: #14342a;
+}
+
+.pos-scan-field input:focus {
+  outline: none;
+}
+
+.pos-scan-field input:disabled {
+  color: #8b9a93;
+  cursor: not-allowed;
+}
+
+.pos-scan-results {
+  position: absolute;
+  z-index: 12;
+  left: 0;
+  right: 0;
+  margin-top: 0.4rem;
+  max-height: 20rem;
+  overflow-y: auto;
+  display: grid;
+  gap: 0.35rem;
+  padding: 0.5rem;
+  background: #fffdf1;
+  border: 1px solid rgba(23, 98, 70, 0.2);
+  border-radius: 0.85rem;
+  box-shadow: 0 14px 34px rgba(15, 46, 34, 0.16);
+}
+
+.pos-scan-result {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding: 0.55rem 0.7rem;
+  border: 0;
+  border-radius: 0.6rem;
+  background: #f3f7f2;
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+}
+
+.pos-scan-result:hover:not(:disabled) {
+  background: #e4eee2;
+}
+
+.pos-scan-result:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.pos-scan-result > span {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.pos-scan-result strong {
+  font-size: 0.98rem;
+  color: #14342a;
+}
+
+.pos-scan-result small {
+  font-size: 0.8rem;
+  color: #5d7268;
+}
+
+.pos-scan-result > span:last-child {
+  align-items: flex-end;
+  flex: 0 0 auto;
+}
+
+.pos-scan-result b {
+  font-size: 0.98rem;
+  color: #176246;
+}
+
+.pos-scan-empty {
+  margin: 0.5rem;
+  font-size: 0.9rem;
+  color: #5d7268;
+}
+
+/* Void and no-charge dialogs */
+.pos-control-modal {
+  max-width: 34rem;
+}
+
+.pos-control-modal__note {
+  margin: 0 0 0.6rem;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  color: #4a6358;
+}
+
+/* Void a sale: receipts on the left, the picked receipt's items on the right. */
+.cashier-shell .pos-payment-modal.pos-void {
+  width: min(56rem, calc(100vw - 2rem));
+  max-width: none;
+}
+
+.pos-void__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 1rem;
+  margin: 0.4rem 0 1rem;
+}
+
+.pos-void__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  min-width: 0;
+  max-height: 22rem;
+  margin: 0;
+  padding: 0 0.25rem 0 0;
+  overflow-y: auto;
+  border: 0;
+}
+
+.pos-void__list legend {
+  margin-bottom: 0.5rem;
+  padding: 0;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #5d7268;
+}
+
+.pos-void__option {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid #dde3d4;
+  border-radius: 10px;
+  background: #fffef9;
+  cursor: pointer;
+}
+
+.pos-void__option:hover {
+  border-color: #b9cbb9;
+}
+
+/* The real radio stays for keyboard and screen readers, drawn as the small mark instead. */
+.cashier-shell .pos-payment-modal.pos-void .pos-void__option input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.pos-void__mark {
+  width: 1.1rem;
+  height: 1.1rem;
+  border: 2px solid #b9c4b5;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.pos-void__option.is-selected {
+  border-color: #a2372c;
+  background: #fdf3f1;
+}
+
+.pos-void__option.is-selected .pos-void__mark {
+  border-color: #a2372c;
+  box-shadow: inset 0 0 0 3px #fff;
+  background: #a2372c;
+}
+
+.pos-void__option:focus-within {
+  outline: 3px solid #23a26b;
+  outline-offset: 2px;
+}
+
+.pos-void__main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.pos-void__main strong {
+  font-size: 0.98rem;
+  color: #13322a;
+}
+
+.pos-void__main small {
+  font-size: 0.8rem;
+  color: #5d7268;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pos-void__option b {
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+  color: #13322a;
+  white-space: nowrap;
+}
+
+.pos-void__detail {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 1rem 1.1rem;
+  border: 1px dashed #cfd6c4;
+  border-radius: 10px;
+  background: #fff;
+  font-variant-numeric: tabular-nums;
+}
+
+.pos-void__detail header {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px dashed #d8ddcc;
+}
+
+.pos-void__detail header span {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #5d7268;
+}
+
+.pos-void__detail header strong {
+  font-size: 1.1rem;
+  color: #13322a;
+}
+
+.pos-void__detail header small {
+  font-size: 0.8rem;
+  color: #5d7268;
+}
+
+.pos-void__detail ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0.7rem 0;
+  list-style: none;
+}
+
+.pos-void__detail li {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.9rem;
+  color: #2b4238;
+}
+
+.pos-void__detail li b {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.pos-void__total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-top: 0.6rem;
+  border-top: 3px double #d0d6c4;
+}
+
+.pos-void__total span {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #13322a;
+}
+
+.pos-void__total strong {
+  font-size: 1.35rem;
+  color: #13322a;
+}
+
+.pos-void__money {
+  margin: 0.8rem 0 0;
+  padding: 0.6rem 0.75rem;
+  border-radius: 8px;
+  background: #fbf2db;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: #6f4b08;
+}
+
+.pos-void__reason {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.pos-void__reason > span {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #5d7268;
+}
+
+.pos-void__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.pos-void__chips button {
+  padding: 0.45rem 0.85rem;
+  border: 1px solid #d5dccb;
+  border-radius: 8px;
+  background: #fff;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #2b4238;
+  cursor: pointer;
+}
+
+.pos-void__chips button:hover {
+  border-color: #a9bca9;
+}
+
+.pos-void__chips button.is-picked {
+  border-color: #a2372c;
+  background: #fdf3f1;
+  color: #8f2f25;
+}
+
+.cashier-shell .pos-payment-modal.pos-void textarea {
+  width: 100%;
+  min-height: 3.6rem;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid #d5dccb;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 0.92rem;
+  resize: vertical;
+}
+
+.cashier-shell .pos-payment-modal.pos-void textarea:focus {
+  outline: none;
+  border-color: #176246;
+  box-shadow: 0 0 0 3px rgba(23, 98, 70, 0.12);
+}
+
+.pos-void__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  margin-top: 1.1rem;
+}
+
+.pos-void__cancel,
+.pos-void__submit {
+  min-height: 3rem;
+  padding: 0 1.3rem;
+  border-radius: 9px;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.pos-void__cancel {
+  border: 1px solid #cfd6c4;
+  background: #fff;
+  color: #2b4238;
+}
+
+.pos-void__cancel:hover {
+  background: #f4f6ee;
+}
+
+.pos-void__submit {
+  border: 0;
+  background: #a2372c;
+  color: #fff;
+}
+
+.pos-void__submit:hover:not(:disabled) {
+  background: #872c23;
+}
+
+.pos-void__submit:disabled {
+  background: #ecd3cf;
+  color: #b58a84;
+  cursor: not-allowed;
+}
+
+.pos-void__cancel:focus-visible,
+.pos-void__submit:focus-visible,
+.pos-void__chips button:focus-visible {
+  outline: 3px solid #23a26b;
+  outline-offset: 2px;
+}
+
+@media (max-width: 760px) {
+  .pos-void__body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pos-void__list {
+    max-height: 14rem;
+  }
+
+  .pos-void__actions {
+    flex-direction: column-reverse;
+  }
+}
+.pos-control-modal textarea {
+  width: 100%;
+  min-height: 4.6rem;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid rgba(23, 98, 70, 0.22);
+  border-radius: 0.7rem;
+  font: inherit;
+  resize: vertical;
+}
+
+.pos-control-modal textarea:focus {
+  outline: none;
+  border-color: #176246;
+  box-shadow: 0 0 0 3px rgba(23, 98, 70, 0.12);
+}
+
+.pos-control-modal__submit {
+  background: #c0392b;
+}
+
+.pos-control-modal__submit:hover:not(:disabled) {
+  background: #a93226;
+}
+
+.pos-control-modal__submit:disabled {
+  background: #f0d4d0;
+  color: #c98d86;
+}
+
+@media (max-width: 620px) {
+  .pos-control-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ------------------------------------------------------------------
+   Current sale as a register ticket.
+   Plain paper card, a stamped header with real ticket facts, numbered
+   lines in fixed columns, dotted leaders on the totals and a solid pay
+   bar. No gradients, glows or icon badges.
+   ------------------------------------------------------------------ */
+
+.cashier-pos-page .pos-order-panel.pos-ticket {
+  --ticket-ink: #13322a;
+  --ticket-green: #176246;
+  --ticket-muted: #6a7b71;
+  --ticket-rule: #e2e5d5;
+  --ticket-paper: #fffef9;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: visible;
+  border: 1px solid #d8ddcc;
+  border-top: 4px solid var(--ticket-green);
+  border-radius: 6px 6px 14px 14px;
+  background: var(--ticket-paper);
+  box-shadow:
+    0 1px 0 #e9ecdd,
+    0 10px 24px rgb(19 50 42 / 7%);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Header: state stamp + title on the left, ticket facts on the right. */
+.pos-ticket__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.15rem 1.5rem 1rem;
+  border-bottom: 1px solid var(--ticket-rule);
+}
+
+.pos-ticket__state {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.3rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ticket-muted);
+}
+
+.pos-ticket__state::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #c3c9bc;
+}
+
+.pos-ticket__state.is-open {
+  color: var(--ticket-green);
+}
+
+.pos-ticket__state.is-open::before {
+  background: #23a26b;
+  box-shadow: 0 0 0 3px rgb(35 162 107 / 18%);
+}
+
+.cashier-pos-page .pos-ticket__head h3 {
+  margin: 0;
+  font-size: 1.45rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ticket-ink);
+}
+
+/* Scan field sits flush in the ticket, like the input line of a register. */
+.cashier-pos-page .pos-ticket__scan {
+  margin: 0;
+  padding: 0.9rem 1.5rem;
+  border-bottom: 1px dashed #d3d8c6;
+}
+
+.cashier-pos-page .pos-ticket__scan .pos-scan-field {
+  padding: 0.5rem 0.85rem;
+  border: 1px solid #cfd6c4;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.cashier-pos-page .pos-ticket__scan .pos-scan-field:focus-within {
+  border-color: var(--ticket-green);
+  box-shadow: 0 0 0 3px rgb(23 98 70 / 12%);
+}
+
+.cashier-pos-page .pos-ticket__scan .pos-scan-results {
+  left: 1.5rem;
+  right: 1.5rem;
+}
+
+/* Column labels over the lines. */
+.pos-ticket__cols,
+.pos-ticket-line {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr) auto 6.5rem;
+  align-items: center;
+  column-gap: 1rem;
+  padding: 0 1.5rem;
+}
+
+.pos-ticket__cols {
+  padding-top: 0.7rem;
+  padding-bottom: 0.45rem;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ticket-muted);
+}
+
+.pos-ticket__cols > span:nth-child(3) {
+  width: 6.4rem;
+  text-align: center;
+}
+
+.pos-ticket__cols > span:last-child {
+  text-align: right;
+}
+
+.pos-ticket__lines {
+  flex: 1 1 auto;
+  min-height: 15rem;
+  max-height: clamp(15rem, 44vh, 34rem);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #c4cfbf transparent;
+}
+
+.pos-ticket-line {
+  position: relative;
+  min-height: 3.9rem;
+  padding-top: 0.6rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid #eef0e4;
+  cursor: pointer;
+}
+
+.pos-ticket-line:hover {
+  background: #f7f8ef;
+}
+
+.pos-ticket-line.is-selected {
+  background: #eef4ea;
+}
+
+.pos-ticket-line.is-selected::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--ticket-green);
+}
+
+.pos-ticket-line__no {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #9aa79f;
+}
+
+.pos-ticket-line__name {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.pos-ticket-line__name strong {
+  overflow: hidden;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--ticket-ink);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pos-ticket-line__name small {
+  font-size: 0.8rem;
+  color: var(--ticket-muted);
+}
+
+.pos-ticket-qty {
+  display: grid;
+  grid-template-columns: 2rem 3rem 2rem;
+  align-items: center;
+  height: 2.1rem;
+  border: 1px solid #d5dccb;
+  border-radius: 7px;
+  background: #fff;
+  overflow: hidden;
+}
+
+.pos-ticket-qty button {
+  height: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--ticket-green);
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.pos-ticket-qty button:hover {
+  background: #edf3ea;
+}
+
+.pos-ticket-qty span {
+  height: 100%;
+  display: grid;
+  place-items: center;
+  border-inline: 1px solid #e3e8dc;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--ticket-ink);
+}
+
+.pos-ticket-line__amount {
+  font-size: 1rem;
+  font-weight: 700;
+  text-align: right;
+  color: var(--ticket-ink);
+}
+
+/* Empty ticket: faint ruled lines like blank receipt paper, message on the left. */
+.pos-ticket__empty {
+  min-height: 15rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 1.5rem 1.5rem 1.5rem 4.5rem;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent calc(3.9rem - 1px),
+    #f0f2e7 calc(3.9rem - 1px),
+    #f0f2e7 3.9rem
+  );
+}
+
+.pos-ticket__empty strong {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--ticket-ink);
+}
+
+.pos-ticket__empty span {
+  max-width: 34ch;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--ticket-muted);
+}
+
+/* Totals: dotted leaders between label and amount, a double rule above the total. */
+.pos-ticket__totals {
+  padding: 0.85rem 1.5rem 0.2rem;
+  border-top: 1px dashed #d3d8c6;
+}
+
+.pos-ticket__row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  min-height: 2.3rem;
+  font-size: 0.92rem;
+  color: #4f6258;
+}
+
+.pos-ticket__row::after {
+  content: '';
+  order: 1;
+  flex: 1;
+  border-bottom: 1.5px dotted #c9cfbe;
+  transform: translateY(-0.25rem);
+}
+
+.pos-ticket__row > :last-child {
+  order: 2;
+}
+
+.pos-ticket__row strong {
+  font-weight: 700;
+  color: var(--ticket-ink);
+}
+
+.pos-ticket__discount {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--ticket-muted);
+  font-size: 0.88rem;
+}
+
+.pos-ticket__discount input {
+  width: 6.5rem;
+  height: 2rem;
+  padding: 0 0.5rem;
+  border: 1px solid #cfd6c4;
+  border-radius: 6px;
+  background: #fff;
+  color: var(--ticket-ink);
+  font: inherit;
+  font-weight: 700;
+  text-align: right;
+}
+
+.pos-ticket__discount input:focus {
+  outline: none;
+  border-color: var(--ticket-green);
+  box-shadow: 0 0 0 3px rgb(23 98 70 / 12%);
+}
+
+.pos-ticket__due {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-top: 0.55rem;
+  padding: 0.8rem 0 0.7rem;
+  border-top: 3px double #c9cfbe;
+}
+
+.pos-ticket__due span {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ticket-ink);
+}
+
+.pos-ticket__due strong {
+  font-size: 2.1rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  color: var(--ticket-ink);
+}
+
+/* Pay bar. */
+.pos-ticket__foot {
+  padding: 0.4rem 1.5rem 1.15rem;
+}
+
+.pos-ticket__pay {
+  width: 100%;
+  min-height: 3.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.2rem;
+  border: 0;
+  border-radius: 9px;
+  background: var(--ticket-green);
+  color: #fffdf1;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.pos-ticket__pay .cashier-icon {
+  width: 20px;
+  height: 20px;
+}
+
+.pos-ticket__pay:hover:not(:disabled) {
+  background: #11513a;
+}
+
+.pos-ticket__pay:disabled {
+  background: #e3e8de;
+  color: #8e9c93;
+  cursor: not-allowed;
+}
+
+.pos-ticket__note {
+  margin: 0.6rem 0 0;
+  font-size: 0.72rem;
+  color: #8a978f;
+}
+
+@media (max-width: 700px) {
+  .pos-ticket__head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .pos-ticket__cols {
+    display: none;
+  }
+
+  .pos-ticket-line {
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: 0.5rem;
+  }
+
+  .pos-ticket-line__no {
+    display: none;
+  }
+
+  .pos-ticket-line__name {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+  }
+
+  .pos-ticket-qty {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .pos-ticket-line__amount {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .pos-ticket__empty {
+    padding-left: 1.5rem;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Collect payment: the order on the left as a receipt, payment on the right.
+   ------------------------------------------------------------------ */
+.cashier-shell .pos-payment-modal.pos-payment-modal--collect {
+  width: min(60rem, calc(100vw - 2rem));
+  max-width: none;
+}
+
+.pos-pay {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.1fr);
+  gap: 1.5rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.pos-pay__order {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.pos-pay__order h2 {
+  margin-bottom: 0.9rem;
+}
+
+.pos-pay__lines {
+  flex: 1 1 auto;
+  max-height: 17rem;
+  margin: 0;
+  padding: 0.4rem 0;
+  overflow-y: auto;
+  list-style: none;
+  border-top: 1px dashed #d3d8c6;
+  border-bottom: 1px dashed #d3d8c6;
+}
+
+.pos-pay__lines li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.4rem 0;
+  font-size: 0.92rem;
+  color: #2b4238;
+}
+
+.pos-pay__lines li b {
+  color: #176246;
+}
+
+.pos-pay__lines li span:last-child {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.pos-pay__sums {
+  padding: 0.6rem 0 0.2rem;
+}
+
+.pos-pay__sums div {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.2rem 0;
+  font-size: 0.88rem;
+  color: #5d7268;
+}
+
+.pos-pay__due {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-top: 0.5rem;
+  padding-top: 0.75rem;
+  border-top: 3px double #c9cfbe;
+}
+
+.pos-pay__due span {
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #13322a;
+}
+
+.pos-pay__due strong {
+  font-size: 2.3rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: #13322a;
+}
+
+.pos-pay__collect {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+  padding: 1.1rem;
+  border-radius: 14px;
+  background: #f4f5ec;
+}
+
+/* Method switch */
+.pos-pay__methods {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.4rem;
+  padding: 0.3rem;
+  border-radius: 11px;
+  background: #e6e9dc;
+}
+
+.pos-pay__method {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+  padding: 0.6rem 0.7rem;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  font: inherit;
+  text-align: left;
+  color: #4f6258;
+  cursor: pointer;
+}
+
+.pos-pay__method .cashier-icon {
+  width: 1.3rem;
+  height: 1.3rem;
+  flex: none;
+}
+
+.pos-pay__method span {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.pos-pay__method strong {
+  font-size: 0.95rem;
+  color: inherit;
+}
+
+/* The method names say enough; the longer hints only fit on wide screens. */
+.pos-pay__method small {
+  display: none;
+}
+
+.pos-pay__method {
+  justify-content: center;
+}
+
+.pos-pay__method:hover {
+  background: #eef0e6;
+}
+
+.pos-pay__method.is-selected {
+  background: #fff;
+  color: #176246;
+  box-shadow: 0 1px 3px rgba(19, 50, 42, 0.12);
+}
+
+.pos-pay__panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.pos-pay__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.pos-pay__field > span:first-child {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #5d7268;
+}
+
+/* Big money box with the peso sign inside. */
+.pos-pay__money {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0 1rem;
+  border: 1px solid #cfd6c4;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.pos-pay__money:focus-within {
+  border-color: #176246;
+  box-shadow: 0 0 0 3px rgba(23, 98, 70, 0.14);
+}
+
+.pos-pay__money i {
+  font-style: normal;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #8a978f;
+}
+
+.cashier-shell .pos-payment-modal .pos-pay__money input,
+.cashier-shell.is-themed .pos-payment-modal .pos-pay__money input {
+  flex: 1;
+  min-width: 0;
+  min-height: 3.6rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  font-size: 1.9rem;
+  font-weight: 800;
+  color: #13322a;
+}
+
+.cashier-shell .pos-payment-modal .pos-pay__money input:focus {
+  outline: none;
+}
+
+.pos-pay__quick {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.4rem;
+}
+
+.pos-pay__quick button {
+  min-height: 2.6rem;
+  padding: 0 0.3rem;
+  border: 1px solid #d5dccb;
+  border-radius: 8px;
+  background: #fff;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #2b4238;
+  cursor: pointer;
+}
+
+.pos-pay__quick button:hover {
+  border-color: #9fb6a0;
+}
+
+.pos-pay__quick button.is-picked {
+  border-color: #176246;
+  background: #e8f1e9;
+  color: #176246;
+}
+
+.pos-pay__result {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 0.8rem 1rem;
+  border-radius: 10px;
+  background: #e5f0e8;
+  color: #176246;
+}
+
+.pos-pay__result span {
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.pos-pay__result strong {
+  font-size: 1.6rem;
+  font-weight: 800;
+}
+
+.pos-pay__result.is-credit {
+  background: #fbf2db;
+  color: #7f5609;
+}
+
+.pos-pay__result.is-short {
+  background: #fbebe8;
+  color: #a2372c;
+}
+
+/* GCash: the number the customer sends to is the biggest thing on the panel. */
+.pos-pay__gcash {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.6rem 1rem;
+  padding: 1rem 1.1rem 1.1rem;
+  border-radius: 12px;
+  background: #0b57d0;
+  color: #fff;
+}
+
+.pos-pay__gcash-send {
+  grid-column: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.45rem;
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.pos-pay__gcash-send strong {
+  font-size: 1.15rem;
+  color: #fff;
+}
+
+.pos-pay__gcash-number {
+  grid-column: 1;
+  margin: 0;
+  padding: 0.55rem 0.8rem;
+  border-radius: 9px;
+  background: #fff;
+  color: #0b3d91;
+  font-family: ui-monospace, 'SFMono-Regular', Consolas, monospace;
+  font-size: clamp(1.6rem, 3.4vw, 2.2rem);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  line-height: 1.15;
+  text-align: center;
+  white-space: nowrap;
+  user-select: all;
+}
+
+.pos-pay__gcash-missing {
+  grid-column: 1;
+  margin: 0;
+  padding: 0.6rem 0.8rem;
+  border-radius: 9px;
+  background: #fff4d6;
+  color: #6f4b08;
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.pos-pay__gcash img {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  width: 6.5rem;
+  height: 6.5rem;
+  padding: 0.3rem;
+  border-radius: 8px;
+  object-fit: contain;
+  background: #fff;
+}
+
+/* Plain checkbox: Payment confirmed. */
+.pos-pay__confirm {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  align-self: flex-start;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #13322a;
+  cursor: pointer;
+}
+
+.cashier-shell .pos-payment-modal .pos-pay__confirm input,
+.cashier-shell.is-themed .pos-payment-modal .pos-pay__confirm input {
+  width: 1.2rem;
+  height: 1.2rem;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  accent-color: #176246;
+  color-scheme: light;
+  cursor: pointer;
+}
+/* Save */
+.pos-pay__submit {
+  min-height: 3.6rem;
+  margin-top: auto;
+  border: 0;
+  border-radius: 10px;
+  background: #176246;
+  color: #fffdf1;
+  font: inherit;
+  font-size: 1.05rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.pos-pay__submit:hover:not(:disabled) {
+  background: #11513a;
+}
+
+.cashier-shell .pos-pay__submit:disabled {
+  opacity: 1;
+  background: #d9dfd3;
+  color: #8a978f;
+  cursor: not-allowed;
+}
+
+.pos-pay__status {
+  margin: -0.4rem 0 0;
+  min-height: 1.2em;
+  font-size: 0.8rem;
+  text-align: center;
+  color: #6a7b71;
+}
+
+.pos-pay__method:focus-visible,
+.pos-pay__quick button:focus-visible,
+.pos-pay__submit:focus-visible {
+  outline: 3px solid #23a26b;
+  outline-offset: 2px;
+}
+
+@media (max-width: 760px) {
+  .pos-pay {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pos-pay__lines {
+    max-height: 8rem;
+  }
+
+  .pos-pay__quick {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .pos-pay__method small {
+    display: none;
+  }
+}
+
+/* ------------------------------------------------------------------
+   After payment: a quick check, then the receipt prints out.
+   ------------------------------------------------------------------ */
+.cashier-shell .pos-payment-modal.pos-payment-modal--done {
+  width: min(25rem, calc(100vw - 2rem));
+  max-width: none;
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto;
+  background: #e9ecdf;
+}
+
+.pos-done {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.pos-done__check {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  text-align: center;
+}
+
+.pos-done__check strong {
+  font-size: 1.15rem;
+  color: #13322a;
+}
+
+.pos-done__change {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #176246;
+}
+
+.pos-done__badge {
+  display: grid;
+  place-items: center;
+  width: 3.4rem;
+  height: 3.4rem;
+  border-radius: 50%;
+  background: #1f9a63;
+  color: #fff;
+  animation: pos-done-pop 260ms cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+
+.pos-done__badge svg {
+  width: 1.9rem;
+  height: 1.9rem;
+}
+
+.pos-done__badge path {
+  stroke-dasharray: 24;
+  stroke-dashoffset: 24;
+  animation: pos-done-draw 220ms 140ms ease-out forwards;
+}
+
+@keyframes pos-done-pop {
+  from {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes pos-done-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* The check shrinks into a header line once the receipt comes out. */
+/* Compact header: badge on the left, title with the change under it, clear of the close button. */
+.pos-done.is-receipt .pos-done__check {
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: center;
+  align-items: center;
+  column-gap: 0.6rem;
+  row-gap: 0;
+  padding: 0 2.6rem;
+  text-align: left;
+}
+
+.pos-done.is-receipt .pos-done__check strong,
+.pos-done.is-receipt .pos-done__change {
+  grid-column: 2;
+  white-space: nowrap;
+}
+.pos-done.is-receipt .pos-done__badge {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  width: 2rem;
+  height: 2rem;
+  animation: none;
+}
+
+/* The check is already drawn by now: keep it visible when the animation is dropped. */
+.pos-done.is-receipt .pos-done__badge path {
+  animation: none;
+  stroke-dashoffset: 0;
+}
+
+.pos-done.is-receipt .pos-done__badge svg {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.pos-done.is-receipt .pos-done__check strong {
+  font-size: 1rem;
+}
+
+/* Paper slot: the receipt slides down out of it like a printer feed. */
+.pos-done__paper {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.pos-done.is-check .pos-done__paper,
+.pos-done.is-check .pos-done__actions {
+  display: none;
+}
+
+.pos-done.is-receipt .thermal {
+  animation: pos-receipt-feed 420ms cubic-bezier(0.22, 0.8, 0.3, 1) both;
+}
+
+.pos-done.is-receipt .pos-done__actions {
+  animation: pos-done-fade 200ms 300ms ease-out both;
+}
+
+@keyframes pos-receipt-feed {
+  from {
+    clip-path: inset(0 0 100% 0);
+    transform: translateY(-1.5rem);
+  }
+  to {
+    clip-path: inset(0 0 -1rem 0);
+    transform: translateY(0);
+  }
+}
+
+@keyframes pos-done-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Thermal receipt: 80 mm paper, monospace, dashed rules, torn bottom edge. */
+.thermal {
+  position: relative;
+  width: 100%;
+  max-width: 19.5rem;
+  margin-bottom: 0.7rem;
+  padding: 1.1rem 1rem 1.2rem;
+  background: #fff;
+  color: #111;
+  font-family: 'Courier New', Courier, ui-monospace, monospace;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.08),
+    0 8px 18px rgba(19, 50, 42, 0.12);
+}
+
+.thermal::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.6rem;
+  height: 0.6rem;
+  background:
+    linear-gradient(-45deg, transparent 0.42rem, #fff 0.42rem) 0 0 / 0.84rem 0.6rem repeat-x,
+    linear-gradient(45deg, transparent 0.42rem, #fff 0.42rem) 0 0 / 0.84rem 0.6rem repeat-x;
+}
+
+.thermal__head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.thermal__head strong {
+  font-size: 1.05rem;
+  letter-spacing: 0.04em;
+}
+
+.thermal__title {
+  margin: 0.5rem 0 0;
+  text-align: center;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+}
+
+.thermal__rule {
+  margin: 0.45rem 0;
+  border-top: 1px dashed #111;
+}
+
+.thermal__rule--double {
+  height: 3px;
+  border-top: 1px solid #111;
+  border-bottom: 1px solid #111;
+}
+
+.thermal__meta {
+  margin: 0;
+}
+
+.thermal__meta div {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.thermal__meta dt {
+  flex: 0 0 5.2rem;
+}
+
+.thermal__meta dd {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.thermal__cols,
+.thermal__row {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.thermal__cols {
+  font-weight: 700;
+}
+
+.thermal__row > span:last-child {
+  flex: none;
+  text-align: right;
+}
+
+.thermal__items {
+  margin: 0.2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.thermal__items li {
+  padding: 0.15rem 0;
+}
+
+.thermal__name {
+  display: block;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.thermal__items .thermal__row {
+  padding-left: 0.75rem;
+}
+
+.thermal__total {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.thermal__strong {
+  font-weight: 700;
+}
+
+.thermal__note {
+  margin: 0.4rem 0 0;
+  overflow-wrap: anywhere;
+}
+
+.thermal__foot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+  margin-top: 0.3rem;
+  text-align: center;
+}
+
+.thermal__foot span {
+  font-size: 0.72rem;
+}
+
+.pos-done__actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+  width: 100%;
+}
+
+.pos-done__print,
+.pos-done__close {
+  min-height: 3.1rem;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 0.98rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.pos-done__print {
+  border: 0;
+  background: #176246;
+  color: #fffdf1;
+}
+
+.pos-done__print:hover {
+  background: #11513a;
+}
+
+.pos-done__close {
+  border: 1px solid #c9cfbe;
+  background: #fff;
+  color: #13322a;
+}
+
+.pos-done__close:hover {
+  background: #f4f6ee;
+}
+
+.pos-done__print:focus-visible,
+.pos-done__close:focus-visible {
+  outline: 3px solid #23a26b;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pos-done__badge,
+  .pos-done__badge path,
+  .pos-done.is-receipt .thermal,
+  .pos-done.is-receipt .pos-done__actions {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Print only the receipt, sized for an 80 mm thermal printer. */
+@media print {
+  @page {
+    size: 80mm auto;
+    margin: 0;
+  }
+
+  .thermal,
+  .thermal * {
+    visibility: visible !important;
+  }
+
+  .thermal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 72mm;
+    max-width: none;
+    margin: 0 4mm;
+    padding: 2mm 0 6mm;
+    box-shadow: none;
+    font-size: 11px;
+    color: #000;
+    animation: none !important;
+    clip-path: none !important;
+    transform: none !important;
+  }
+
+  .thermal::after {
+    display: none;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Close shift: one form for the top-bar popup and the Cash drawer page.
+   ------------------------------------------------------------------ */
+.close-shift {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.close-shift__who {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  margin: 0;
+  padding: 0.65rem 0.9rem;
+  border-radius: 10px;
+  background: #eef3ea;
+  font-size: 0.86rem;
+  color: #4f6258;
+}
+
+.close-shift__who strong {
+  color: #13322a;
+}
+
+/* What should be in the drawer, as a short receipt-style sum. */
+.close-shift__lines {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border: 1px dashed #cfd6c4;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.close-shift__lines div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.18rem 0;
+  font-size: 0.9rem;
+  color: #4f6258;
+}
+
+.close-shift__lines dd {
+  margin: 0;
+  font-weight: 700;
+  color: #13322a;
+}
+
+.close-shift__lines .close-shift__expected {
+  margin-top: 0.4rem;
+  padding-top: 0.55rem;
+  border-top: 3px double #c9cfbe;
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #13322a;
+}
+
+.close-shift__lines .close-shift__expected dd {
+  font-size: 1.35rem;
+  font-weight: 800;
+}
+
+.close-shift__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.close-shift__field > span:first-child {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #5d7268;
+}
+
+.close-shift__money {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0 1rem;
+  border: 1px solid #cfd6c4;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.close-shift__money:focus-within {
+  border-color: #176246;
+  box-shadow: 0 0 0 3px rgba(23, 98, 70, 0.14);
+}
+
+.close-shift__money i {
+  font-style: normal;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #8a978f;
+}
+
+.cashier-shell .close-shift .close-shift__money input,
+.cashier-shell.is-themed .pos-payment-modal .close-shift__money input {
+  flex: 1;
+  min-width: 0;
+  min-height: 3.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  font-size: 1.85rem;
+  font-weight: 800;
+  color: #13322a;
+}
+
+.cashier-shell .close-shift .close-shift__money input:focus {
+  outline: none;
+}
+
+/* Live result: balanced, short or over. */
+.close-shift__result {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  min-height: 3.2rem;
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  background: #f1f3ea;
+  color: #5d7268;
+  font-size: 0.88rem;
+}
+
+.close-shift__result span {
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.close-shift__result.is-waiting span {
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.close-shift__result strong {
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+.close-shift__result.is-balanced {
+  background: #e5f0e8;
+  color: #176246;
+}
+
+.close-shift__result.is-short {
+  background: #fbebe8;
+  color: #a2372c;
+}
+
+.close-shift__result.is-over {
+  background: #fbf2db;
+  color: #7f5609;
+}
+
+.close-shift__error {
+  margin: 0;
+  padding: 0.6rem 0.85rem;
+  border-radius: 9px;
+  background: #fbebe8;
+  color: #8f2f25;
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.close-shift__empty {
+  margin: 0;
+  padding: 1rem 1.1rem;
+  border: 1px dashed #cfe1d6;
+  border-radius: 12px;
+  background: #f7fbf8;
+  color: #5d7367;
+  font-size: 0.92rem;
+}
+
+.close-shift__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.6rem;
+}
+
+.close-shift__keep,
+.close-shift__submit {
+  min-height: 3.2rem;
+  padding: 0 1.4rem;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 0.98rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.close-shift__keep {
+  border: 1px solid #c9cfbe;
+  background: #fff;
+  color: #13322a;
+}
+
+.close-shift__keep:hover {
+  background: #f4f6ee;
+}
+
+.close-shift__submit {
+  flex: 1;
+  border: 0;
+  background: #a63a55;
+  color: #fff;
+}
+
+.close-shift__submit:hover {
+  background: #8c2f47;
+}
+
+.close-shift__keep:focus-visible,
+.close-shift__submit:focus-visible {
+  outline: 3px solid #23a26b;
+  outline-offset: 2px;
+}
+
+.close-shift__after {
+  margin: -0.3rem 0 0;
+  font-size: 0.78rem;
+  text-align: center;
+  color: #7a8a80;
+}
+
+/* Inside the Cash drawer card the form stays a comfortable width. */
+.control-panel .close-shift {
+  max-width: 34rem;
+}
+
+/* ------------------------------------------------------------------
+   Shift duty report: the popup, the A4-style page, and its PDF print.
+   ------------------------------------------------------------------ */
+.cashier-shell .pos-payment-modal.shift-report-modal {
+  width: min(56rem, calc(100vw - 2rem));
+  max-width: none;
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto;
+  background: #e9ecdf;
+}
+
+.shift-report-modal__bar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding-right: 2.6rem;
+}
+
+.shift-report-modal__bar h2 {
+  margin: 0;
+}
+
+.shift-report-modal__actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.shift-report-modal__pdf,
+.shift-report-modal__close {
+  min-height: 2.8rem;
+  padding: 0 1.2rem;
+  border-radius: 9px;
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.shift-report-modal__pdf {
+  border: 0;
+  background: #176246;
+  color: #fffdf1;
+}
+
+.shift-report-modal__pdf:hover {
+  background: #11513a;
+}
+
+.shift-report-modal__close {
+  border: 1px solid #c9cfbe;
+  background: #fff;
+  color: #13322a;
+}
+
+.shift-report-modal__pdf:focus-visible,
+.shift-report-modal__close:focus-visible {
+  outline: 3px solid #23a26b;
+  outline-offset: 2px;
+}
+
+.shift-report-modal__hint {
+  margin: 0.4rem 0 0.9rem;
+  font-size: 0.8rem;
+  color: #5d7268;
+}
+
+.shift-report-modal__paper {
+  display: flex;
+  justify-content: center;
+}
+
+/* The report page */
+.shift-doc {
+  width: 100%;
+  max-width: 48rem;
+  padding: 2rem 2.2rem 1.6rem;
+  background: #fff;
+  color: #1b2a24;
+  font-size: 0.86rem;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.06),
+    0 10px 26px rgba(19, 50, 42, 0.12);
+}
+
+.shift-doc__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 2px solid #176246;
+}
+
+.shift-doc__head > div:first-child {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.8rem;
+  color: #4f6258;
+}
+
+.shift-doc__head > div:first-child strong {
+  font-size: 1.15rem;
+  color: #13322a;
+}
+
+.shift-doc__title {
+  text-align: right;
+}
+
+.shift-doc__title h2 {
+  margin: 0;
+  font-size: 1.35rem;
+  color: #176246;
+}
+
+.shift-doc__title span {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 0.8rem;
+  color: #4f6258;
+}
+
+.shift-doc__facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.6rem 1rem;
+  margin: 0.9rem 0 0.2rem;
+}
+
+.shift-doc__facts dt {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #6a7b71;
+}
+
+.shift-doc__facts dd {
+  margin: 0.1rem 0 0;
+  font-weight: 700;
+  color: #13322a;
+}
+
+.shift-doc__badge {
+  display: inline-block;
+  padding: 0.1rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.shift-doc__badge.is-balanced {
+  background: #e5f0e8;
+  color: #176246;
+}
+
+.shift-doc__badge.is-short {
+  background: #fbebe8;
+  color: #a2372c;
+}
+
+.shift-doc__badge.is-over {
+  background: #fbf2db;
+  color: #7f5609;
+}
+
+.shift-doc__section {
+  margin-top: 1.2rem;
+  break-inside: avoid;
+}
+
+.shift-doc__section h3 {
+  margin: 0 0 0.5rem;
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid #dfe4d6;
+  font-size: 0.95rem;
+  color: #13322a;
+}
+
+.shift-doc__sum {
+  width: 100%;
+  max-width: 28rem;
+  border-collapse: collapse;
+}
+
+.shift-doc__sum td {
+  padding: 0.2rem 0;
+}
+
+.shift-doc__sum td:last-child {
+  text-align: right;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.shift-doc__sum .is-total td {
+  padding-top: 0.4rem;
+  border-top: 1px solid #c9cfbe;
+  font-weight: 800;
+}
+
+.shift-doc__sum .is-short td:last-child {
+  color: #a2372c;
+}
+
+.shift-doc__sum .is-over td:last-child {
+  color: #7f5609;
+}
+
+.shift-doc__sum .is-note td {
+  padding: 0.3rem 0.5rem;
+  background: #f6f7f0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-align: left;
+  color: #4f6258;
+}
+
+.shift-doc__stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin-bottom: 0.7rem;
+}
+
+.shift-doc__stats div {
+  padding: 0.55rem 0.7rem;
+  border: 1px solid #e1e5d8;
+  border-radius: 8px;
+}
+
+.shift-doc__stats span {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #6a7b71;
+}
+
+.shift-doc__stats strong {
+  font-size: 1.05rem;
+  color: #13322a;
+}
+
+.shift-doc__table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.shift-doc__table th {
+  padding: 0.35rem 0.4rem;
+  border-bottom: 1px solid #c9cfbe;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-align: left;
+  text-transform: uppercase;
+  color: #4f6258;
+}
+
+.shift-doc__table td {
+  padding: 0.3rem 0.4rem;
+  border-bottom: 1px solid #eef0e6;
+}
+
+.shift-doc__table th:last-child,
+.shift-doc__table td:last-child {
+  text-align: right;
+}
+
+.shift-doc__subhead {
+  margin: 0.9rem 0 0.3rem;
+  font-size: 0.85rem;
+}
+
+.shift-doc__table:not(.monthly-doc__table) tfoot td {
+  border-top: 1px solid #13322a;
+  font-weight: 800;
+}
+
+.shift-doc__table tr.is-void td {
+  color: #a2372c;
+  text-decoration: line-through;
+}
+
+.shift-doc__table tr.is-void td:last-child {
+  text-decoration: none;
+}
+
+.shift-doc__flags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.2rem;
+  margin: 0.6rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.82rem;
+  color: #4f6258;
+}
+
+.shift-doc__flags .is-warn b {
+  color: #a2372c;
+}
+
+.shift-doc__missing {
+  margin: 1.2rem 0 0;
+  padding: 0.8rem 1rem;
+  border: 1px dashed #cfd6c4;
+  border-radius: 8px;
+  color: #5d7268;
+}
+
+.shift-doc__sign {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  margin-top: 2.4rem;
+  break-inside: avoid;
+}
+
+.shift-doc__sign div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.78rem;
+  color: #4f6258;
+}
+
+.shift-doc__sign span {
+  height: 2rem;
+  border-bottom: 1px solid #1b2a24;
+}
+
+.shift-doc__printed {
+  margin: 1.2rem 0 0;
+  font-size: 0.7rem;
+  text-align: center;
+  color: #8a978f;
+}
+
+@media (max-width: 700px) {
+  .shift-doc {
+    padding: 1.2rem 1rem;
+  }
+
+  .shift-doc__head {
+    flex-direction: column;
+  }
+
+  .shift-doc__title {
+    text-align: left;
+  }
+
+  .shift-doc__facts,
+  .shift-doc__stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Duty reports list (owner view of every closed shift). */
+.duty-reports__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.duty-reports__filters label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 12rem;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #5d7268;
+}
+
+.duty-reports__filters select {
+  min-height: 2.6rem;
+  padding: 0 0.7rem;
+  border: 1px solid #cfd6c4;
+  border-radius: 8px;
+  background: #fff;
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #13322a;
+}
+
+.duty-reports__note {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.76rem;
+  color: #6a7b71;
+}
+
+.duty-reports__filters input[type='date'] {
+  min-height: 2.6rem;
+  padding: 0 0.7rem;
+  border: 1px solid #cfd6c4;
+  border-radius: 8px;
+  background: #fff;
+  font: inherit;
+  font-size: 0.92rem;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #13322a;
+}
+
+.duty-reports__filters > button {
+  align-self: flex-end;
+}
+
+/* Monthly sales report (Reports): empty days are dimmed, totals row stands out. */
+.monthly-table tr.is-empty td {
+  color: #a3ada6;
+}
+
+.monthly-table tfoot td,
+.monthly-doc__table tfoot td {
+  border-top: 2px solid #13322a;
+  font-weight: 800;
+  color: #13322a;
+}
+
+.duty-reports__filters input[type='month'] {
+  min-height: 2.6rem;
+  padding: 0 0.7rem;
+  border: 1px solid #cfd6c4;
+  border-radius: 8px;
+  background: #fff;
+  font: inherit;
+  font-size: 0.92rem;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #13322a;
+}
+
+.monthly-doc__table {
+  font-size: 0.78rem;
+}
+
+.monthly-doc__table tr.is-empty td {
+  color: #9aa49d;
+}
+
+/* ------------------------------------------------------------------
+   Product form (New product / Edit): what it is, price, stock.
+   ------------------------------------------------------------------ */
+.cashier-shell .pos-payment-modal.product-form {
+  width: min(46rem, calc(100vw - 2rem));
+  max-width: none;
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto;
+}
+
+.product-form__section {
+  margin: 0 0 1rem;
+  padding: 0.9rem 1rem 1rem;
+  border: 1px solid #e1e5d8;
+  border-radius: 12px;
+  background: #fffef9;
+}
+
+.product-form__section legend {
+  padding: 0 0.35rem;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #176246;
+}
+
+.product-form__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem 0.9rem;
+}
+
+.product-form__grid--three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.product-form__wide {
+  grid-column: 1 / -1;
+}
+
+.product-form__money {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0 0.85rem;
+  border: 1px solid #cfd6c4;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.product-form__money:focus-within {
+  border-color: #176246;
+  box-shadow: 0 0 0 3px rgba(23, 98, 70, 0.14);
+}
+
+.product-form__money i {
+  font-style: normal;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #8a978f;
+}
+
+.cashier-shell .pos-payment-modal .product-form__money input,
+.cashier-shell.is-themed .pos-payment-modal .product-form__money input {
+  flex: 1;
+  min-width: 0;
+  min-height: 3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #13322a;
+}
+
+.cashier-shell .pos-payment-modal .product-form__money input:focus {
+  outline: none;
+}
+
+.product-form__markups {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.7rem;
+  font-size: 0.82rem;
+  color: #5d7268;
+}
+
+.product-form__markups button {
+  padding: 0.4rem 0.7rem;
+  border: 1px solid #d5dccb;
+  border-radius: 8px;
+  background: #fff;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #176246;
+  cursor: pointer;
+}
+
+.product-form__markups button:hover {
+  border-color: #9fb6a0;
+}
+
+.product-form__profit {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.75rem;
+  padding: 0.7rem 0.9rem;
+  border-radius: 10px;
+  background: #f1f3ea;
+  font-size: 0.86rem;
+  color: #5d7268;
+}
+
+.product-form__profit strong {
+  font-size: 1.2rem;
+}
+
+.product-form__profit small {
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.product-form__profit.is-gain {
+  background: #e5f0e8;
+  color: #176246;
+}
+
+.product-form__profit.is-loss {
+  background: #fbebe8;
+  color: #a2372c;
+  font-weight: 700;
+}
+
+.product-form__hint {
+  margin: 0.6rem 0 0;
+  font-size: 0.82rem;
+  color: #5d7268;
+}
+
+.product-form__stock {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  margin: 0;
+  font-size: 0.86rem;
+  color: #5d7268;
+}
+
+.product-form__stock strong {
+  font-size: 1.1rem;
+  color: #13322a;
+}
+
+.product-form__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.6rem;
+}
+
+.product-form__cancel,
+.product-form__save {
+  min-height: 3.1rem;
+  padding: 0 1.4rem;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 0.98rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.product-form__cancel {
+  border: 1px solid #c9cfbe;
+  background: #fff;
+  color: #13322a;
+}
+
+.product-form__save {
+  flex: 1;
+  border: 0;
+  background: #176246;
+  color: #fffdf1;
+}
+
+.product-form__save:hover {
+  background: #11513a;
+}
+
+.product-form__markups button:focus-visible,
+.product-form__cancel:focus-visible,
+.product-form__save:focus-visible {
+  outline: 3px solid #23a26b;
+  outline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+  .product-form__grid,
+  .product-form__grid--three {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.product-form__grid > label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.cashier-shell .pos-payment-modal .product-form__grid select {
+  width: 100%;
+}
+
+/* ------------------------------------------------------------------
+   Start shift popup: numbered steps (a step turns into a green check
+   when done) and a bottom bar with Cancel / Start shift that stays in
+   view while the popup scrolls.
+   ------------------------------------------------------------------ */
+.cashier-shell .pos-payment-modal.start-shift {
+  width: min(600px, calc(100vw - 2rem));
+  padding-bottom: 0;
+  overflow-y: auto;
+  gap: 1rem;
+}
+
+.start-shift__head h2 {
+  margin: 0;
+  font-size: 1.9rem;
+  line-height: 1.1;
+  color: #13322a;
+}
+
+.start-shift__head p {
+  margin: 0.4rem 0 0;
+  font-size: 1rem;
+  color: #3f5249;
+}
+
+.start-shift__step {
+  padding: 1rem 1.1rem 1.1rem;
+  border: 1px solid #dfe5d6;
+  border-radius: 14px;
+  background: #fff;
+}
+
+.start-shift__step.is-done {
+  border-color: #b9d6c2;
+  background: #f7fbf6;
+}
+
+.start-shift__step h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0;
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: #13322a;
+}
+
+.start-shift__step h3 em {
+  font-style: normal;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #5d7268;
+}
+
+.start-shift__num {
+  display: grid;
+  place-items: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  flex: none;
+  border-radius: 50%;
+  background: #e3ece3;
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #176246;
+}
+
+.start-shift__step.is-done .start-shift__num {
+  background: #176246;
+  color: #fff;
+}
+
+.start-shift__hint {
+  margin: 0.35rem 0 0.85rem 2.5rem;
+  font-size: 0.95rem;
+  color: #4f6258;
+}
+
+.start-shift__people {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+  gap: 0.6rem;
+}
+
+.start-shift__person {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 3.6rem;
+  padding: 0.55rem 0.85rem;
+  border: 2px solid #d5dccb;
+  border-radius: 12px;
+  background: #fff;
+  font: inherit;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: left;
+  color: #13322a;
+  cursor: pointer;
+}
+
+.start-shift__person:hover {
+  border-color: #6f9a80;
+  background: #f4f8f2;
+}
+
+.start-shift__initials {
+  display: grid;
+  place-items: center;
+  width: 2.3rem;
+  height: 2.3rem;
+  flex: none;
+  border-radius: 50%;
+  background: #e3ece3;
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: #176246;
+}
+
+.start-shift__person.is-picked {
+  border-color: #176246;
+  background: #176246;
+  color: #fff;
+  box-shadow: 0 0 0 4px rgba(23, 98, 70, 0.2);
+}
+
+.start-shift__person.is-picked .start-shift__initials {
+  background: #fff;
+  font-size: 1.1rem;
+  color: #176246;
+}
+
+.start-shift__others {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.start-shift__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.8rem;
+  padding: 0 1rem;
+  border: 2px solid #cfd6c4;
+  border-radius: 999px;
+  background: #fff;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #2f4239;
+  cursor: pointer;
+}
+
+.start-shift__chip:hover {
+  border-color: #6f9a80;
+}
+
+.start-shift__chip > span {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #176246;
+}
+
+.start-shift__chip.is-picked {
+  border-color: #176246;
+  background: #e5f1e8;
+  color: #13322a;
+}
+
+.start-shift__cash {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.8rem 1rem;
+  margin: 0.8rem 0 0 2.5rem;
+}
+
+.start-shift__cash > div {
+  display: grid;
+  gap: 0.2rem;
+  flex: 1 1 14rem;
+}
+
+.start-shift__cash strong {
+  font-size: 1.8rem;
+  font-weight: 800;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  color: #176246;
+}
+
+.start-shift__cash span {
+  font-size: 0.95rem;
+  color: #4f6258;
+}
+
+.start-shift__adjust {
+  display: grid;
+  gap: 0.8rem;
+  margin: 0.8rem 0 0 2.5rem;
+}
+
+.cashier-shell .start-shift__adjust label {
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #13322a;
+}
+
+.cashier-shell .start-shift__adjust input {
+  min-height: 3rem;
+  font-size: 1.05rem;
+}
+
+.start-shift__peso {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: 14rem;
+}
+
+.start-shift__peso > span {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #176246;
+}
+
+.cashier-shell .start-shift__peso input {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #176246;
+}
+
+.start-shift__secondary {
+  justify-self: start;
+  min-height: 2.8rem;
+  padding: 0 1.1rem;
+  border: 2px solid #176246;
+  border-radius: 10px;
+  background: #fff;
+  font: inherit;
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: #176246;
+  cursor: pointer;
+}
+
+.start-shift__secondary:hover {
+  background: #eef5ef;
+}
+
+/* Bottom bar: always visible, even when the popup scrolls. */
+.start-shift__footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  display: grid;
+  gap: 0.7rem;
+  margin: 0 -1.9rem;
+  padding: 0.9rem 1.9rem 1.3rem;
+  border-top: 1px solid #dfe5d6;
+  background: #fffdf3;
+  box-shadow: 0 -10px 20px rgba(19, 50, 42, 0.06);
+}
+
+.start-shift__summary {
+  margin: 0;
+  font-size: 0.98rem;
+  color: #3f5249;
+}
+
+.start-shift__summary strong {
+  color: #13322a;
+}
+
+.start-shift__actions {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 0.7rem;
+}
+
+.start-shift__cancel,
+.start-shift__go {
+  min-height: 3.5rem;
+  border-radius: 12px;
+  font: inherit;
+  font-size: 1.1rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.start-shift__cancel {
+  border: 2px solid #c9d1c1;
+  background: #fff;
+  color: #2f4239;
+}
+
+.start-shift__cancel:hover {
+  background: #f2f4ee;
+}
+
+.start-shift__go {
+  border: 0;
+  background: #176246;
+  color: #fff;
+  box-shadow: 0 8px 18px rgba(23, 98, 70, 0.25);
+}
+
+.start-shift__go:hover:not(:disabled) {
+  background: #12513a;
+}
+
+.cashier-shell .start-shift__go:disabled {
+  opacity: 1;
+  background: #d9dfd3;
+  color: #6f7d75;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.start-shift__person:focus-visible,
+.start-shift__chip:focus-visible,
+.start-shift__secondary:focus-visible,
+.start-shift__cancel:focus-visible,
+.start-shift__go:focus-visible {
+  outline: 3px solid #23a26b;
+  outline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+  .start-shift__footer {
+    margin: 0 -1.15rem;
+    padding: 0.8rem 1.15rem 1.1rem;
+  }
+
+  .start-shift__hint,
+  .start-shift__cash,
+  .start-shift__adjust {
+    margin-left: 0;
+  }
+}
+
+/* Top bar: other staff count next to the cashier's name. */
+.cashier-store-status__others {
+  font-weight: 600;
+  color: #5d7268;
+}
+
+/* Duty report: other staff under the cashier's name. */
+.shift-doc__with {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #5d7268;
+}
+
+/* ------------------------------------------------------------------
+   Transactions: the receipt opened again, same slip as after a sale.
+   ------------------------------------------------------------------ */
+.cashier-shell .pos-payment-modal.receipt-view {
+  width: min(27rem, calc(100vw - 2rem));
+  max-width: none;
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  background: #e9ecdf;
+}
+
+.receipt-view__bar {
+  padding-right: 2.6rem;
+}
+
+.receipt-view__bar h2 {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.receipt-view__tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.4rem;
+  font-size: 0.8rem;
+  color: #4f6258;
+}
+
+.receipt-view__tags > span:not(:first-child) {
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background: #fff;
+  font-weight: 600;
+}
+
+.receipt-view__note {
+  margin: 0;
+  padding: 0.65rem 0.85rem;
+  border-radius: 10px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.receipt-view__note.is-void {
+  background: #fbebe8;
+  color: #8f2f25;
+}
+
+.receipt-view__note.is-pending {
+  background: #fbf2db;
+  color: #6f4b08;
+}
+
+.receipt-view__paper {
+  display: flex;
+  justify-content: center;
+}
+
+/* VOID stamp across a voided receipt. */
+.thermal.is-voided {
+  overflow: hidden;
+}
+
+.thermal__void {
+  position: absolute;
+  top: 38%;
+  left: 50%;
+  padding: 0.2rem 1.4rem;
+  border: 4px solid rgba(162, 55, 44, 0.75);
+  border-radius: 6px;
+  color: rgba(162, 55, 44, 0.75);
+  font-size: 2.6rem;
+  font-weight: 800;
+  letter-spacing: 0.25em;
+  transform: translate(-50%, -50%) rotate(-18deg);
+  pointer-events: none;
+}
+
+/* ---------------------------------------------------------------------------
+ * The item added last: a soft highlight that stays, and a flash on every add
+ * (scan, search pick, or the same item again).
+ * ------------------------------------------------------------------------- */
+.pos-ticket-line.is-latest {
+  background: #f1f8ec;
+}
+
+.pos-ticket-line.is-latest::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--ticket-green);
+}
+
+/* The typed quantity: looks like the number it replaced, a box only when focused. */
+.pos-ticket-qty__input {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-inline: 1px solid #e3e8dc;
+  border-radius: 0;
+  background: transparent;
+  text-align: center;
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--ticket-ink);
+}
+.pos-ticket-qty__input:focus {
+  outline: 2px solid var(--ticket-green);
+  outline-offset: -2px;
+  background: #f4f8f1;
+}
+.pos-ticket-line.is-latest .pos-ticket-qty__input,
+.pos-ticket-line.is-latest .pos-ticket-qty span {
+  font-weight: 800;
+  color: var(--ticket-green);
+}
+
+.pos-ticket-line__flash {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: rgba(46, 160, 92, 0.28);
+  animation: pos-line-flash 0.9s ease-out forwards;
+}
+
+@keyframes pos-line-flash {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* The scanner sign in the search box: a calm "ready" dot, and a green pop when an item goes in. */
+.pos-scanner-sign {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  background: #eef4ea;
+  color: #2c5e45;
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.pos-scanner-sign__dot {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: #2ea05c;
+  animation: pos-scanner-breathe 2.4s ease-in-out infinite;
+}
+
+.pos-scanner-sign.is-hit {
+  animation: pos-scanner-hit 0.7s ease-out;
+}
+
+.pos-scanner-sign.is-hit .pos-scanner-sign__dot {
+  animation:
+    pos-scanner-ping 0.7s ease-out,
+    pos-scanner-breathe 2.4s ease-in-out 0.7s infinite;
+}
+
+@keyframes pos-scanner-breathe {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes pos-scanner-hit {
+  0% {
+    background: #2ea05c;
+    color: #fff;
+    transform: scale(1.08);
+  }
+  100% {
+    background: #eef4ea;
+    color: #2c5e45;
+    transform: scale(1);
+  }
+}
+
+@keyframes pos-scanner-ping {
+  0% {
+    box-shadow: 0 0 0 0 rgba(46, 160, 92, 0.6);
+  }
+  100% {
+    box-shadow: 0 0 0 0.6rem rgba(46, 160, 92, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pos-ticket-line__flash,
+  .pos-scanner-sign,
+  .pos-scanner-sign__dot {
+    animation: none !important;
+  }
+}
+
+@media (max-width: 520px) {
+  .pos-scanner-sign {
+    padding: 0.3rem 0.5rem;
+  }
+}
+
+/*
+ * Save as PDF: a copy of the report is drawn off screen at A4 width (96 px per inch) and
+ * captured into the PDF file. Nobody sees it; it is removed when the file is saved.
+ */
+.pdf-render-root {
+  position: fixed;
+  top: 0;
+  left: -10000px;
+  width: 794px;
+  background: #fff;
+}
+
+.pdf-render-root.is-landscape {
+  width: 1123px;
+}
+
+.pdf-render-root .shift-doc {
+  max-width: none;
+  margin: 0;
+  box-shadow: none;
+}
+
+/* Under Continue to payment when no shift is open. */
+.pos-ticket__notice {
+  margin: 0.6rem 0 0;
+  padding: 0.55rem 0.8rem;
+  border: 1px solid #ecd49c;
+  border-radius: 8px;
+  background: #fff8e6;
+  color: #6b4e12;
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+/* Price check: a toggle in the sale header; while on, a scan shows a price card. */
+.pos-price-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  align-self: center;
+  padding: 0.5rem 0.9rem;
+  border: 1.5px solid var(--ticket-green);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ticket-green);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease;
+}
+
+.pos-price-check:hover {
+  background: #eef4ea;
+}
+
+.pos-price-check.is-on {
+  background: #0f3f2c;
+  border-color: #0f3f2c;
+  color: #fff;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.25);
+}
+
+.pos-price-check .cashier-icon {
+  width: 1rem;
+  height: 1rem;
+}
+
+.pos-price-check:focus-visible {
+  outline: 3px solid rgba(46, 160, 92, 0.45);
+  outline-offset: 2px;
+}
+
+.pos-scanner-sign.is-check {
+  background: #0f3f2c;
+  color: #fff;
+}
+
+.pos-scanner-sign.is-check .pos-scanner-sign__dot {
+  background: #ffd166;
+}
+
+.pos-price-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.75rem;
+  padding: 0.9rem 1rem;
+  border: 1.5px solid #0f3f2c;
+  border-radius: 10px;
+  background: #f4f8f1;
+}
+
+.pos-price-card p {
+  margin: 0;
+  color: #4d5d55;
+  font-size: 0.9rem;
+}
+
+.pos-price-card__item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.pos-price-card__item strong {
+  font-size: 1.05rem;
+}
+
+.pos-price-card__item small,
+.pos-price-card__price small {
+  color: #5a6b62;
+}
+
+.pos-price-card__price {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.2rem;
+}
+
+.pos-price-card__price b {
+  font-size: 1.9rem;
+  line-height: 1;
+  color: #0f3f2c;
+}
+
+.pos-price-card__price button {
+  margin-top: 0.35rem;
+  padding: 0.35rem 0.8rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ticket-green);
+  color: #fff;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.pos-price-card__price button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+@media (max-width: 720px) {
+  .pos-price-check {
+    margin-left: 0;
+    align-self: flex-start;
+  }
+
+  .pos-price-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .pos-price-card__price {
+    align-items: flex-start;
+  }
+}
+
+/* Credit accounts: customer names are the buttons that open the customer. */
+.credit-name-button {
+  appearance: none;
+  padding: 0.4rem 0.85rem;
+  border: 0;
+  border-radius: 8px;
+  background: #176246;
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+
+.credit-name-button:hover {
+  background: #0f3f2c;
+}
+
+.credit-name-button:focus-visible {
+  outline: 3px solid rgba(46, 160, 92, 0.45);
+  outline-offset: 2px;
+}
+
+.credit-section-title {
+  margin: 1.4rem 0 0.6rem;
+  font-size: 1rem;
+}
+
+/*
+ * Total rows in a customer's utang (Total utang, Paid so far, Balance): dark green with white
+ * text, all alike. Table text rules color the cells and their <strong> dark, so both are set.
+ */
+.cashier-shell .cashier-table tr.credit-total-row td,
+.cashier-shell .cashier-table tr.credit-total-row td strong {
+  background: #176246;
+  color: #fff;
+}
+
+.cashier-shell .cashier-table tr.credit-total-row + tr.credit-total-row td {
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+/* The form is a column, so the search field's usual flex-basis (240px) would become its height. */
+.stock-index__form .credit-find {
+  flex: none;
+  flex-direction: row;
+  width: min(100%, 28rem);
+  min-height: 46px;
+}
+
+.stock-index__form .credit-find input {
+  flex: 1;
+  min-height: 0;
+  padding: 0.55rem 0;
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+  text-transform: none;
+}
+
+.credit-find__list {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0.8rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.credit-find__list li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: #5a6b62;
+}
+
+.credit-picked {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border: 1.5px solid #176246;
+  border-radius: 10px;
+  background: #f4f8f1;
+}
+
+.credit-picked div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.credit-picked strong {
+  font-size: 1.05rem;
+}
+
+.credit-picked span {
+  color: #5a6b62;
+}
+
+/* Done screen after a sale: the check mark and change stay, with Close (Enter also closes). */
+.pos-done.is-final .pos-done__actions {
+  grid-template-columns: 1fr;
+}
+
+.pos-done.is-final .pos-done__close {
+  border: 0;
+  background: #176246;
+  color: #fffdf1;
+}
+
+.pos-done.is-final .pos-done__close:hover {
+  background: #11513a;
+}
+
+.pos-done__record {
+  color: #6b7a72;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+}
+
+.pos-done__hint {
+  margin: 0.2rem 0 0;
+  color: #6b7a72;
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.pos-done__hint kbd,
+.pos-pay__status kbd,
+.pos-ticket__hint kbd {
+  padding: 0.05rem 0.4rem;
+  border: 1px solid #c9cfbe;
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  background: #fff;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.pos-ticket__hint {
+  margin: 0.5rem 0 0;
+  color: #6b7a72;
+  font-size: 0.82rem;
+  text-align: center;
+}
+
+/* Utang customer name: type a new one or pick an existing customer while typing. */
+.pos-customer-pick {
+  position: relative;
+}
+
+.pos-customer-pick input {
+  width: 100%;
+}
+
+.pos-customer-pick__list {
+  position: absolute;
+  z-index: 5;
+  top: 100%;
+  left: 0;
+  right: 0;
+  margin: 0.3rem 0 0;
+  padding: 0.3rem;
+  max-height: 16rem;
+  overflow-y: auto;
+  list-style: none;
+  border: 1px solid #cfd6c4;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 12px 28px rgba(19, 50, 42, 0.16);
+}
+
+.pos-customer-pick__list button {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  width: 100%;
+  padding: 0.55rem 0.7rem;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.pos-customer-pick__list button.is-active {
+  background: #eef4ea;
+}
+
+.pos-customer-pick__list strong {
+  color: #13322a;
+}
+
+.pos-customer-pick__list small,
+.pos-customer-pick__note {
+  color: #5a6b62;
+  font-size: 0.8rem;
+}
+
+.pos-customer-pick__note.is-existing {
+  color: #176246;
+  font-weight: 700;
+}
+
+/* Invoice guide: one card per booklet page, laid out like the store's sales invoice. */
+.invoice-guide {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 1rem;
+}
+
+.invoice-guide__day {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.invoice-guide__note {
+  margin: 0;
+  padding: 0.55rem 0.8rem;
+  border: 1px solid #ecd49c;
+  border-radius: 8px;
+  background: #fff8e6;
+  color: #6b4e12;
+  font-size: 0.85rem;
+}
+
+.invoice-page {
+  width: min(100%, 36rem);
+  padding: 1rem 1.1rem;
+  border: 1px solid #d9c98f;
+  border-radius: 6px;
+  background: #fbf3d5;
+  color: #2b2a1f;
+  font-variant-numeric: tabular-nums;
+  break-inside: avoid;
+}
+
+.invoice-page__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.6rem;
+}
+
+.invoice-page__head strong {
+  font-size: 1.05rem;
+  letter-spacing: 0.04em;
+}
+
+.invoice-page__head span {
+  color: #6b6450;
+  font-size: 0.8rem;
+}
+
+.invoice-page__fields {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 0.4rem 1rem;
+  margin: 0 0 0.7rem;
+}
+
+.invoice-page__fields div {
+  display: flex;
+  gap: 0.4rem;
+  border-bottom: 1px solid #c9b97c;
+}
+
+.invoice-page__fields dt {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.invoice-page__fields dd {
+  margin: 0;
+}
+
+.invoice-page__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.invoice-page__table th,
+.invoice-page__table td {
+  padding: 0.22rem 0.4rem;
+  border: 1px solid #c9b97c;
+  text-align: left;
+}
+
+.invoice-page__table th:nth-child(n + 4),
+.invoice-page__table td:nth-child(n + 4),
+.invoice-page__table tfoot td:last-child {
+  text-align: right;
+}
+
+.invoice-page__table th:first-child,
+.invoice-page__table td:first-child {
+  width: 3rem;
+  text-align: center;
+}
+
+.invoice-page__table tr.is-empty td {
+  height: 1.55rem;
+}
+
+.invoice-page__table tfoot td:first-child {
+  width: auto;
+  text-align: right;
+  font-weight: 700;
+}
+
+.invoice-page__table tfoot tr.is-due td {
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+
+/* In the PDF copy, pages sit one under another at A4 width. */
+.pdf-render-root .invoice-guide.is-print {
+  padding: 24px;
+  gap: 28px;
+}
+
+.pdf-render-root .invoice-page {
+  width: 100%;
+}
+
+/* Start shift: the cashier must tick that the counted drawer matches before starting. */
+.start-shift__confirm {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-top: 0.8rem;
+  padding: 0.85rem 1rem;
+  border: 2px dashed #c98a2c;
+  border-radius: 12px;
+  background: #fffaf0;
+  color: #13322a;
+  font-size: 0.95rem;
+  line-height: 1.35;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.start-shift__confirm:hover {
+  border-color: #176246;
+}
+
+/* Ticked: solid green card. */
+.start-shift__confirm.is-on {
+  border-style: solid;
+  border-color: #176246;
+  background: #e8f4ec;
+}
+
+.start-shift__confirm span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.start-shift__confirm small {
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #8a5a12;
+}
+
+.start-shift__confirm.is-on small {
+  color: #176246;
+}
+
+.start-shift__confirm strong {
+  font-size: 1.05rem;
+}
+
+.start-shift__confirm input {
+  display: block;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  margin: 0;
+  border: 2px solid #9aab9f;
+  border-radius: 7px;
+  background: #fff center / 18px 18px no-repeat;
+  cursor: pointer;
+  appearance: none;
+  transition:
+    background-color 0.12s ease,
+    border-color 0.12s ease,
+    box-shadow 0.12s ease;
+}
+
+.start-shift__confirm input:hover {
+  box-shadow: 0 0 0 4px rgba(23, 98, 70, 0.12);
+}
+
+.start-shift__confirm input:checked {
+  border-color: #176246;
+  background-color: #176246;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+.start-shift__confirm input:focus-visible {
+  outline: 3px solid #13322a;
+  outline-offset: 2px;
+}
+
+/* Profit report: a verdict, where the money went, and sales against costs per month. */
+.profit-verdict {
+  display: grid;
+  gap: 0.2rem;
+  margin: 0.4rem 0 1rem;
+  padding: 1rem 1.2rem;
+  border-radius: 12px;
+  background: #176246;
+  color: #fff;
+}
+
+.profit-verdict.is-loss {
+  background: #a2372c;
+}
+
+.profit-verdict p {
+  margin: 0;
+  font-size: 0.85rem;
+  opacity: 0.85;
+}
+
+.profit-verdict strong {
+  font-size: 1.9rem;
+  line-height: 1.1;
+}
+
+.profit-verdict span {
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+
+.profit-split__bar {
+  display: flex;
+  height: 2rem;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #eef0e4;
+}
+
+.profit-split__part,
+.profit-split__legend i,
+.profit-chart__key i,
+.profit-chart__bar {
+  display: inline-block;
+}
+
+.profit-split__part.is-cogs,
+.profit-split__legend i.is-cogs {
+  background: #8a9a90;
+}
+
+.profit-split__part.is-expenses,
+.profit-split__legend i.is-expenses {
+  background: #d79a2b;
+}
+
+.profit-split__part.is-other,
+.profit-split__legend i.is-other {
+  background: #c8b7a6;
+}
+
+.profit-split__part.is-profit,
+.profit-split__legend i.is-profit {
+  background: #2ea05c;
+}
+
+.profit-split__sales {
+  margin-top: 0.3rem;
+  border-top: 3px solid #13322a;
+  font-size: 0.8rem;
+  color: #13322a;
+}
+
+.profit-split__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.2rem;
+  margin: 0.6rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.85rem;
+  color: #3d4f45;
+}
+
+.profit-split__legend i,
+.profit-chart__key i {
+  width: 0.8rem;
+  height: 0.8rem;
+  margin-right: 0.35rem;
+  border-radius: 3px;
+  vertical-align: -1px;
+}
+
+.profit-chart {
+  display: flex;
+  gap: 0.6rem;
+  align-items: stretch;
+  min-height: 15rem;
+  padding: 0.5rem 0;
+  overflow-x: auto;
+}
+
+.profit-chart__month {
+  display: flex;
+  flex: 1 0 4.2rem;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.4rem 0.2rem;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+
+.profit-chart__month.is-selected {
+  border-color: #176246;
+  background: #f4f8f1;
+}
+
+.profit-chart__result {
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: #176246;
+  white-space: nowrap;
+}
+
+.profit-chart__result.is-loss,
+.profit-chart__key b.is-loss,
+.profit-table__total.is-loss td {
+  color: #a2372c;
+}
+
+.profit-chart__bars {
+  display: flex;
+  flex: 1;
+  gap: 0.25rem;
+  align-items: flex-end;
+  width: 100%;
+  justify-content: center;
+}
+
+.profit-chart__bar {
+  width: 1.2rem;
+  min-height: 2px;
+  border-radius: 4px 4px 0 0;
+}
+
+.profit-chart__bar.is-sales,
+.profit-chart__key i.is-sales {
+  background: #2ea05c;
+}
+
+.profit-chart__bar.is-costs,
+.profit-chart__key i.is-costs {
+  background: #8a9a90;
+}
+
+.profit-chart__label {
+  font-size: 0.8rem;
+  color: #3d4f45;
+}
+
+.profit-chart__key {
+  margin: 0.2rem 0 0;
+  font-size: 0.85rem;
+  color: #3d4f45;
+}
+
+.profit-table td:last-child {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.profit-table__total td {
+  font-weight: 800;
+  font-size: 1rem;
+  color: #176246;
+  border-top: 2px solid #13322a;
+}
+
+/* Top bar Wi-Fi sign: how fast the server answers. */
+.connection-signal {
+  --signal: #1a7f55;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid color-mix(in srgb, var(--signal) 30%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--signal) 8%, #fff);
+  color: var(--signal);
+  font-size: 0.82rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.connection-signal svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+
+.connection-signal svg :not(.is-lit) {
+  opacity: 0.22;
+}
+
+.connection-signal circle {
+  fill: currentColor;
+  stroke: none;
+}
+
+.connection-signal.is-fair {
+  --signal: #b7791f;
+}
+
+.connection-signal.is-slow,
+.connection-signal.is-offline {
+  --signal: #c0392b;
+}
+
+.connection-signal.is-checking {
+  --signal: #7a8a80;
+}
+
+/* Subscription page: the plan, paying by GCash QR, and the payment history. */
+.subscription {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 980px;
+}
+
+.subscription__plan,
+.subscription__pay,
+.subscription__history {
+  border: 1px solid #e3e8dc;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(19, 50, 42, 0.05);
+}
+
+.subscription__plan {
+  --tone: #1a7f55;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 22px;
+  border-left: 5px solid var(--tone);
+}
+
+.subscription__plan.is-wait,
+.subscription__plan.is-due {
+  --tone: #b7791f;
+}
+
+.subscription__plan.is-late {
+  --tone: #c0392b;
+}
+
+.subscription__plan.is-muted {
+  --tone: #7a8a80;
+}
+
+.subscription__plan p {
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #6a7b71;
+}
+
+.subscription__plan strong {
+  display: block;
+  margin: 2px 0 2px;
+  font-size: 1.6rem;
+  color: #13322a;
+}
+
+.subscription__plan strong small {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #6a7b71;
+}
+
+.subscription__plan span {
+  font-size: 0.86rem;
+  color: #3d4f45;
+}
+
+.subscription__plan em,
+.subscription__chip {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--tone, #1a7f55) 12%, #fff);
+  color: var(--tone, #1a7f55);
+  font-size: 0.78rem;
+  font-style: normal;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.subscription__chip.is-pending {
+  --tone: #b7791f;
+}
+
+.subscription__chip.is-rejected {
+  --tone: #c0392b;
+}
+
+/* QR on the left, large enough to scan from a phone; the steps and the form on the right. */
+.subscription__pay {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+  padding: 22px;
+}
+
+.subscription__qr {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 14px;
+  border-radius: 12px;
+  background: #f3f6ef;
+}
+
+.subscription__qr img {
+  display: block;
+  width: 100%;
+  max-width: 272px;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.subscription__qr p {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 240px;
+  margin: 0;
+  color: #6a7b71;
+  font-size: 0.86rem;
+  text-align: center;
+}
+
+.subscription__qr figcaption {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #3d4f45;
+}
+
+.subscription__pay form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.subscription__due {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  font-size: 0.9rem;
+  color: #6a7b71;
+}
+
+.subscription__due b {
+  font-size: 2rem;
+  line-height: 1.1;
+  color: #13322a;
+}
+
+.subscription__due small {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #1a7f55;
+}
+
+.subscription__pay ol {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding-left: 1.2rem;
+  font-size: 0.9rem;
+  color: #3d4f45;
+}
+
+.subscription__pay label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #13322a;
+}
+
+.subscription__pay input {
+  max-width: 340px;
+  padding: 11px 12px;
+  border: 1px solid #c9d2c2;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+}
+
+.subscription__pay .cashier-primary-action {
+  align-self: flex-start;
+  min-width: 160px;
+}
+
+.subscription__history {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px 22px;
+}
+
+.subscription__history h4 {
+  margin: 0;
+  font-size: 1rem;
+  color: #13322a;
+}
+
+.subscription__history .register-empty {
+  margin: 0;
+}
+
+/* What the subscription covers: four short lines, read at a glance. */
+.subscription__about {
+  border: 1px solid #e3e8dc;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(19, 50, 42, 0.05);
+  padding: 14px 20px;
+}
+
+.subscription__about h4 {
+  margin: 0 0 8px;
+  font-size: 1rem;
+  color: #13322a;
+}
+
+.subscription__about ul {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.subscription__about li {
+  position: relative;
+  padding-left: 20px;
+  color: #3c5148;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  text-align: left;
+}
+
+.subscription__about li::before {
+  position: absolute;
+  top: 0.45em;
+  left: 2px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--dot, #9aa9a1);
+  content: '';
+}
+
+.subscription__about b {
+  color: #13322a;
+}
+
+.subscription__about .is-free {
+  --dot: #1a7f55;
+}
+
+.subscription__about .is-paid {
+  --dot: #2f6fb0;
+}
+
+.subscription__about .is-off {
+  --dot: #c27c0e;
+}
+
+.subscription__about a {
+  color: #1a7f55;
+  font-weight: 600;
+}
+
+.subscription-notice {
+  --notice: #2f6fb0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 18px;
+  padding: 12px 16px;
+  border: 1px solid color-mix(in srgb, var(--notice) 35%, transparent);
+  border-left: 6px solid var(--notice);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--notice) 9%, #fff);
+  color: #13322a;
+}
+
+.subscription-notice.is-due {
+  --notice: #c98a2c;
+}
+
+.subscription-notice__icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--notice);
+  color: #fff;
+  font-size: 1.15rem;
+  font-weight: 900;
+  font-family: Georgia, serif;
+}
+
+.subscription-notice p {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  margin: 0;
+}
+
+.subscription-notice strong {
+  font-size: 0.98rem;
+  font-weight: 800;
+}
+
+.subscription-notice p span {
+  font-size: 0.86rem;
+  line-height: 1.4;
+  color: #3d4f45;
+}
+
+.subscription-notice a {
+  flex: none;
+  padding: 9px 16px;
+  border-radius: 9px;
+  background: var(--notice);
+  color: #fff;
+  font-size: 0.88rem;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.subscription-notice a:hover {
+  filter: brightness(0.92);
+}
+
+/* Overdue: solid red so it cannot be missed. */
+.subscription-notice.is-late {
+  --notice: #c0392b;
+  border: 0;
+  background: linear-gradient(120deg, #c0392b, #9f2a1f);
+  color: #fff;
+  box-shadow: 0 8px 22px rgba(160, 42, 31, 0.28);
+}
+
+.subscription-notice.is-late .subscription-notice__icon {
+  width: 40px;
+  height: 40px;
+  background: #fff;
+  color: #c0392b;
+  font-size: 1.35rem;
+  animation: subscription-alert 1.6s ease-in-out infinite;
+}
+
+.subscription-notice.is-late strong {
+  font-size: 1.08rem;
+  color: #fff;
+}
+
+.subscription-notice.is-late p span {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.subscription-notice.is-late a {
+  background: #fff;
+  color: #a2372c;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+@keyframes subscription-alert {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.6);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(255, 255, 255, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .subscription-notice.is-late .subscription-notice__icon {
+    animation: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .subscription-notice {
+    flex-wrap: wrap;
+  }
+
+  .subscription-notice a {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+.subscription__more {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #fff8e6;
+  color: #7a5212;
+  font-size: 0.84rem;
+}
+
+@media (max-width: 760px) {
+  .subscription__pay {
+    grid-template-columns: 1fr;
+  }
+
+  .subscription__qr {
+    justify-self: center;
+    width: 100%;
+    max-width: 320px;
+  }
+
+  .subscription__plan {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* Phones: less padding, smaller price, every card full width. */
+@media (max-width: 640px) {
+  .subscription {
+    gap: 12px;
+  }
+
+  .subscription__plan,
+  .subscription__pay,
+  .subscription__history,
+  .subscription__about {
+    padding: 14px;
+  }
+
+  .subscription__plan {
+    gap: 8px;
+  }
+
+  .subscription__plan strong {
+    font-size: 1.3rem;
+  }
+
+  .subscription__plan strong small {
+    display: block;
+    margin-top: 2px;
+  }
+
+  .subscription__plan em {
+    white-space: normal;
+  }
+
+  .subscription__about li {
+    font-size: 0.86rem;
+  }
+
+  .subscription__about a {
+    overflow-wrap: anywhere;
+  }
+
+  .subscription__pay {
+    gap: 16px;
+  }
+
+  .subscription__pay .cashier-primary-action {
+    width: 100%;
+  }
+}
+
+.subscription__muted {
+  color: #8a9a90;
+  font-size: 0.8rem;
+}
+
+.subscription__receipt-button {
+  white-space: nowrap;
+}
+
+/* Subscription receipt, drawn off screen at A4 width and saved as a PDF. */
+.subscription-receipt {
+  margin: 40px;
+  padding: 36px 40px;
+  border: 2px solid #13322a;
+  border-radius: 12px;
+  color: #13322a;
+  font-family: inherit;
+}
+
+.subscription-receipt header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #cfd8d2;
+}
+
+.subscription-receipt h1 {
+  margin: 0;
+  font-size: 1.6rem;
+}
+
+.subscription-receipt header p {
+  margin: 4px 0 0;
+  color: #5d7367;
+}
+
+.subscription-receipt__number {
+  text-align: right;
+}
+
+.subscription-receipt__number span {
+  display: block;
+  color: #5d7367;
+  font-size: 0.8rem;
+}
+
+.subscription-receipt__number strong {
+  font-size: 1.1rem;
+}
+
+.subscription-receipt__paid {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 20px 0;
+  padding: 14px 18px;
+  border-radius: 10px;
+  background: #e8f5ee;
+}
+
+.subscription-receipt__paid span {
+  padding: 4px 14px;
+  border: 2px solid #1a7f55;
+  border-radius: 6px;
+  color: #1a7f55;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.subscription-receipt__paid strong {
+  font-size: 1.6rem;
+}
+
+.subscription-receipt dl {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+}
+
+.subscription-receipt dl div {
+  display: grid;
+  grid-template-columns: 190px 1fr;
+  gap: 16px;
+}
+
+.subscription-receipt dt {
+  color: #5d7367;
+}
+
+.subscription-receipt dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.subscription-receipt footer {
+  margin-top: 28px;
+  padding-top: 16px;
+  border-top: 1px solid #cfd8d2;
+}
+
+.subscription-receipt footer p {
+  margin: 0 0 10px;
+  line-height: 1.5;
+}
+
+.subscription-receipt footer small {
+  color: #5d7367;
+}
+
+.subscription-page {
+  display: block;
+}
+
+/* Order for restock: tick the products, set quantities, then the A4 order list. */
+.restock-pick {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.restock-pick__table input[type='checkbox'] {
+  display: block;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin: 0 auto;
+  border: 2px solid #9aab9f;
+  border-radius: 6px;
+  background: #fff center / 16px 16px no-repeat;
+  cursor: pointer;
+  appearance: none;
+  vertical-align: middle;
+  transition:
+    background-color 0.12s ease,
+    border-color 0.12s ease,
+    box-shadow 0.12s ease;
+}
+
+.restock-pick__table input[type='checkbox']:hover {
+  border-color: #1b6b4c;
+  box-shadow: 0 0 0 4px rgba(27, 107, 76, 0.12);
+}
+
+/* A white tick drawn in the middle of the green box. */
+.restock-pick__table input[type='checkbox']:checked {
+  border-color: #1b6b4c;
+  background-color: #1b6b4c;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+.restock-pick__table input[type='checkbox']:focus-visible {
+  outline: 3px solid #13322a;
+  outline-offset: 2px;
+}
+
+/* The ticked row stands out: green tint and a green bar on the left. */
+.restock-pick__table tbody tr {
+  cursor: pointer;
+}
+
+.restock-pick__table tbody tr.is-picked td:first-child {
+  box-shadow: inset 3px 0 0 #1b6b4c;
+}
+
+.restock-pick__table th:first-child,
+.restock-pick__table td:first-child {
+  width: 56px;
+  padding-left: 14px;
+  padding-right: 6px;
+  vertical-align: middle;
+}
+
+.restock-pick__table tr.is-picked td {
+  background: #e6f3ea;
+  font-weight: 600;
+}
+
+.restock-pick__qty {
+  width: 76px;
+  padding: 6px 8px;
+  border: 1px solid #c9d2c2;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 700;
+}
+
+.restock-pick__qty:disabled {
+  background: #f3f4f0;
+  color: #9aa59e;
+}
+
+.restock-pick__out {
+  color: #b0402c;
+  font-weight: 800;
+}
+
+.restock-pick__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 20px;
+  padding: 14px 16px;
+  border: 1px solid #e3e8dc;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.restock-pick__foot label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 220px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #13322a;
+}
+
+.restock-pick__foot input {
+  padding: 8px 10px;
+  border: 1px solid #c9d2c2;
+  border-radius: 8px;
+  font: inherit;
+}
+
+.restock-pick__foot p {
+  display: flex;
+  flex-direction: column;
+  margin: 0 auto 0 0;
+  font-size: 0.84rem;
+  color: #6a7b71;
+}
+
+.restock-pick__foot strong {
+  font-size: 1.2rem;
+  color: #13322a;
+}
+
+.restock-preview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.restock-preview__bar {
+  align-self: stretch;
+  justify-content: space-between;
+}
+
+.restock-doc__table {
+  width: 100%;
+  margin-top: 1.2rem;
+  border-collapse: collapse;
+}
+
+.restock-doc__table th,
+.restock-doc__table td {
+  padding: 0.45rem 0.5rem;
+  border-bottom: 1px solid #dfe5d6;
+  text-align: left;
+  vertical-align: top;
+}
+
+.restock-doc__table th {
+  background: #13322a;
+  color: #fff;
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.restock-doc__table td small {
+  display: block;
+  color: #6a7b71;
+}
+
+.restock-doc__table th:nth-child(n + 4),
+.restock-doc__table td:nth-child(n + 4) {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.restock-doc__table tfoot td {
+  border-top: 2px solid #13322a;
+  border-bottom: 0;
+  font-weight: 800;
+  text-align: right;
+}
+
+.restock-doc__note {
+  margin: 0.8rem 0 0;
+  font-size: 0.78rem;
+  color: #6a7b71;
+}
+
+.restock-doc__sign {
+  display: flex;
+  justify-content: space-between;
+  gap: 3rem;
+  margin-top: 3rem;
+}
+
+.restock-doc__sign span {
+  flex: 1;
+  padding-top: 0.4rem;
+  border-top: 1px solid #13322a;
+  font-size: 0.8rem;
+  text-align: center;
+  color: #3d4f45;
+}
+
+.restock-preview__back {
+  background: #fff;
+  color: #13322a;
+  border: 1px solid #c9d2c2;
+}
+
+/* Free trial: free scans left before the monthly subscription starts. */
+.subscription__trial {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(160px, 260px) auto;
+  align-items: center;
+  gap: 12px 20px;
+  padding: 16px 22px;
+  border: 1px solid #cfe0f2;
+  border-radius: 14px;
+  background: #f3f8fd;
+}
+
+.subscription__trial p {
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #2f6fb0;
+}
+
+.subscription__trial strong {
+  display: block;
+  font-size: 1.6rem;
+  color: #13322a;
+}
+
+.subscription__trial strong small {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #6a7b71;
+}
+
+.subscription__trial span {
+  font-size: 0.84rem;
+  color: #3d4f45;
+}
+
+.subscription__trial > small {
+  font-size: 0.8rem;
+  color: #6a7b71;
+}
+
+.subscription__meter {
+  height: 12px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #dbe7f3;
+}
+
+.subscription__meter span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #2f6fb0, #4b8fd1);
+}
+
+.product-form__free {
+  margin: 6px 0 0;
+  font-size: 0.8rem;
+  color: #2f6fb0;
+}
+
+@media (max-width: 760px) {
+  .subscription__trial {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Products: switch between the product list and the unregistered products. */
+.product-list-switch {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 12px 0 8px;
+  padding: 4px;
+  border-radius: 12px;
+  background: #eef2ea;
+}
+
+.product-list-switch button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: #3d4f45;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.product-list-switch button b {
+  min-width: 22px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: #dfe6da;
+  font-size: 0.76rem;
+}
+
+.product-list-switch button.is-active {
+  background: #fff;
+  color: #13322a;
+  box-shadow: 0 1px 3px rgba(19, 50, 42, 0.12);
+}
+
+.product-list-switch button.has-items b {
+  background: #c98a2c;
+  color: #fff;
+}
+
+.product-list-switch__note {
+  margin: 0 0 10px;
+  font-size: 0.84rem;
+  color: #6a7b71;
+}
+
+/* The batches of a product, right under its row in the product list. */
+.product-batches-row > td {
+  padding-top: 0 !important;
+  border-top: 0 !important;
+  text-align: left !important;
+}
+
+.product-batches {
+  /* The product table scrolls sideways; the batches stay in view on the left. */
+  position: sticky;
+  left: 0;
+  max-width: min(620px, 78vw);
+  white-space: normal;
+  display: grid;
+  gap: 6px;
+  margin: 0 0 4px;
+  padding: 0 0 0 14px;
+  border-left: 3px solid #dfe6da;
+  list-style: none;
+}
+
+.product-batches__item {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1.3fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: #f6f8f2;
+  font-size: 0.84rem;
+}
+
+.product-batches__lot,
+.product-batches__money {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+}
+
+.product-batches__lot small,
+.product-batches__money small {
+  color: #6a7b71;
+  font-size: 0.74rem;
+}
+
+.product-batches__money i {
+  color: #6a7b71;
+  font-size: 0.72rem;
+  font-style: normal;
+  font-weight: 500;
+}
+
+.product-batches__item > button {
+  min-height: 34px;
+  padding: 0 14px;
+}
+
+.product-batches__edit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 10px;
+  grid-column: 1 / -1;
+}
+
+.product-batches__edit label {
+  display: grid;
+  gap: 3px;
+  font-size: 0.74rem;
+  color: #6a7b71;
+}
+
+.product-batches__edit input {
+  width: 150px;
+  min-height: 36px;
+  padding: 0 10px;
+  border: 1px solid #cfd8c8;
+  border-radius: 8px;
+  font: inherit;
+  color: #13322a;
+}
+
+.product-batches__actions {
+  display: flex;
+  gap: 8px;
+}
+
+@media (max-width: 640px) {
+  .product-batches {
+    position: static;
+    max-width: none;
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .product-batches__item {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .product-batches__lot {
+    grid-column: 1 / -1;
+  }
+
+  .product-batches__item > button {
+    grid-column: 1 / -1;
+  }
+
+  .product-batches__edit input {
+    width: 100%;
+  }
+
+  .product-batches__edit label {
+    flex: 1 1 130px;
+  }
+}
+
+.product-new-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #fff1d6;
+  color: #8a5a12;
+  font-size: 0.76rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+/* Sales Counter: a scanned product that is not on the product list yet. */
+.pos-new-product {
+  max-width: 520px;
+}
+
+.pos-new-product__flag {
+  display: inline-block;
+  margin: 0 0 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #fff1d6;
+  color: #8a5a12;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.pos-new-product h2 {
+  margin: 0;
+}
+
+.pos-new-product__code {
+  margin: 2px 0 12px;
+  font-family: ui-monospace, monospace;
+  font-size: 0.86rem;
+  color: #6a7b71;
+}
+
+.pos-new-product__loading,
+.pos-new-product__note,
+.pos-new-product__hint {
+  margin: 0 0 12px;
+  font-size: 0.88rem;
+  color: #3d4f45;
+}
+
+.pos-new-product__hint {
+  margin: 12px 0 0;
+  font-size: 0.8rem;
+  color: #6a7b71;
+}
+
+.pos-new-product__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 12px;
+}
+
+.pos-new-product__grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #13322a;
+}
+
+.pos-new-product__grid label.is-wide {
+  grid-column: 1 / -1;
+}
+
+.pos-new-product__grid input,
+.pos-new-product__grid select {
+  padding: 9px 10px;
+  border: 1px solid #c9d2c2;
+  border-radius: 8px;
+  font: inherit;
+}
+
+.pos-new-product__price input {
+  font-size: 1.3rem;
+  font-weight: 800;
+  border-color: #1b6b4c;
+}
+
+.pos-new-product__error {
+  margin: 10px 0 0;
+  color: #b0402c;
+  font-weight: 700;
+  font-size: 0.86rem;
+}
+
+.pos-new-product__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.pos-ticket-line__new {
+  margin-left: 6px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: #c98a2c;
+  color: #fff;
+  font-size: 0.66rem;
+  font-weight: 800;
+  vertical-align: middle;
+  text-transform: uppercase;
+}
+
+/* Return stocks: expired batches to tick, other items as rows, one reason for all. */
+.return-stock {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.return-stock__row {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1.4fr) 120px 36px;
+  align-items: end;
+  gap: 10px;
+  margin-bottom: 10px;
+  padding: 10px 12px;
+  border: 1px solid #e3e8dc;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.return-stock__row label,
+.return-stock__common label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #13322a;
+}
+
+.return-stock__row select,
+.return-stock__row input,
+.return-stock__common input {
+  padding: 8px 10px;
+  border: 1px solid #c9d2c2;
+  border-radius: 8px;
+  font: inherit;
+}
+
+.return-stock__remove {
+  height: 36px;
+  border: 1px solid #f2c4bb;
+  border-radius: 8px;
+  background: #fdeeea;
+  color: #a2372c;
+  font-size: 1.1rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.return-stock__common {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid #e3e8dc;
+  border-radius: 12px;
+  background: #f7f9f4;
+}
+
+.return-stock__history-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.return-doc__table th:nth-child(4),
+.return-doc__table td:nth-child(4) {
+  text-align: left;
+  white-space: normal;
+}
+
+.return-doc__table td:nth-child(5),
+.return-doc__table th:nth-child(5) {
+  text-align: right;
+}
+
+.return-doc__table th:nth-child(n + 6),
+.return-doc__table td:nth-child(n + 6) {
+  text-align: left;
+  white-space: normal;
+}
+
+@media (max-width: 760px) {
+  .return-stock__row,
+  .return-stock__common {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Product form: an item without a barcode. */
+.product-form__nobarcode {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0 0 10px;
+  padding: 10px 12px;
+  border: 1px dashed #c9d2c2;
+  border-radius: 10px;
+  background: #fafbf7;
+  cursor: pointer;
+}
+
+.product-form__nobarcode.is-on {
+  border-style: solid;
+  border-color: #1b6b4c;
+  background: #eef6f0;
+}
+
+.product-form__nobarcode input {
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  accent-color: #1b6b4c;
+}
+
+.product-form__nobarcode span {
+  display: flex;
+  flex-direction: column;
+}
+
+.product-form__nobarcode small {
+  color: #6a7b71;
+  font-weight: 500;
+}
+
+.product-form__supplier {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 10px;
+}
+
+.pos-no-barcode:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.pos-new-product__match {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #eef6f0;
+  color: #13322a;
+  font-size: 0.88rem;
+}
+
+/* Sale header: Price check and No barcode side by side. */
+.pos-ticket__tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.pos-ticket__tools .pos-price-check {
+  align-self: auto;
+  margin: 0;
+}
+
+/*
+ * Checkboxes inside popups (Start shift count, "no barcode" on the product form). The popup's
+ * own input style (tall, padded, plain background) is stronger, so these rules name the popup
+ * too, and set the tick as background-image after it.
+ */
+.cashier-shell.is-themed .pos-payment-modal .start-shift__confirm input[type='checkbox'],
+.cashier-shell.is-themed .pos-payment-modal .product-form__nobarcode input[type='checkbox'],
+.pos-payment-modal .start-shift__confirm input[type='checkbox'],
+.pos-payment-modal .product-form__nobarcode input[type='checkbox'] {
+  display: block;
+  flex: none;
+  width: 26px;
+  min-width: 26px;
+  height: 26px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 2px solid #9aab9f;
+  border-radius: 7px;
+  background-color: #fff;
+  background-image: none;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 17px 17px;
+  appearance: none;
+  cursor: pointer;
+}
+
+.cashier-shell.is-themed .pos-payment-modal .start-shift__confirm input[type='checkbox']:checked,
+.cashier-shell.is-themed .pos-payment-modal .product-form__nobarcode input[type='checkbox']:checked,
+.pos-payment-modal .start-shift__confirm input[type='checkbox']:checked,
+.pos-payment-modal .product-form__nobarcode input[type='checkbox']:checked {
+  border-color: #176246;
+  background-color: #176246;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+.cashier-shell.is-themed .pos-payment-modal .start-shift__confirm {
+  border-color: #c98a2c;
+}
+
+.cashier-shell.is-themed .pos-payment-modal .start-shift__confirm.is-on {
+  border-color: #176246;
+}
+
+/* Product form: a problem is shown under the title, in red. */
+.pos-payment-modal .product-form__alert {
+  margin: 0 0 12px;
+  padding: 10px 14px;
+  border: 1px solid #f2c4bb;
+  border-left: 5px solid #c0392b;
+  border-radius: 10px;
+  background: #fdeeea;
+  color: #8f2c1f;
+  font-weight: 700;
+}
+
+/* New product: the scanned barcode is already a product on the list. */
+.pos-payment-modal .product-form__existing {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0 0 14px;
+  padding: 14px 16px;
+  border: 1px solid #b9d8c4;
+  border-left: 5px solid #1b6b4c;
+  border-radius: 12px;
+  background: #eef7f1;
+  color: #13322a;
+}
+
+.product-form__existing-flag {
+  margin: 0 0 2px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #1b6b4c;
+}
+
+.product-form__existing strong {
+  font-size: 1.05rem;
+}
+
+.product-form__existing span {
+  font-size: 0.84rem;
+  color: #3d4f45;
+}
+
+.product-form__existing > p:not(.product-form__existing-flag) {
+  margin: 6px 0 0;
+  font-size: 0.88rem;
+}
+
+.product-form__existing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.pos-ticket__discount-warn {
+  margin: 0.2rem 0 0;
+  color: #b0402c;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-align: right;
+}
+
+/* Settings > Opening hours: one row per day, Monday first. */
+.opening-hours {
+  display: grid;
+  gap: 6px;
+}
+
+.opening-hours__row {
+  display: grid;
+  grid-template-columns: 7.5rem 6.5rem minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid #dfe3cf;
+  border-radius: 12px;
+  background: #fffef8;
+}
+
+.opening-hours__row.is-closed {
+  background: #f3f1e4;
+}
+
+.opening-hours__open {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.opening-hours__times {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.opening-hours__times input[type='time'] {
+  min-height: 40px;
+  padding: 6px 10px;
+  border: 1px solid #c9d3c4;
+  border-radius: 10px;
+  background: #fff;
+  font: inherit;
+}
+
+.opening-hours__times small,
+.opening-hours__times.is-muted {
+  color: #6a7b71;
+  font-size: 0.82rem;
+}
+
+@media (max-width: 640px) {
+  .opening-hours__row {
+    grid-template-columns: 1fr auto;
+  }
+
+  .opening-hours__times {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Product form: the price may be set later. */
+.product-form__later {
+  margin: 0 0 10px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: #eef7f1;
+  color: #2f4a3e;
+  font-size: 0.86rem;
+}
+
+/* Phone: the three product tabs share the width, and each product is a card with its
+   action button at full width (Set price, Register or Edit / stock). */
+@media (max-width: 640px) {
+  .product-list-switch {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+
+  .product-list-switch button {
+    min-height: 52px;
+    padding: 6px 4px;
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+    font-size: 0.8rem;
+    line-height: 1.15;
+    text-align: center;
+  }
+
+  .product-table thead {
+    display: none;
+  }
+
+  .product-table,
+  .product-table tbody,
+  .product-table tr,
+  .product-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .product-table tr {
+    margin-bottom: 10px;
+    padding: 12px 14px;
+    border: 1px solid #dfe3cf;
+    border-radius: 14px;
+    background: #fffef8;
+  }
+
+  .product-table td {
+    padding: 3px 0;
+    border: 0;
+  }
+
+  .product-table td:first-child strong {
+    font-size: 1rem;
+  }
+
+  .product-table td[data-label] {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 0.86rem;
+  }
+
+  .product-table td[data-label]::before {
+    content: attr(data-label);
+    color: #6a7b71;
+    font-weight: 600;
+  }
+
+  .product-table td.product-category-cell {
+    text-align: right;
+  }
+
+  .product-table td:last-child {
+    margin-top: 8px;
+  }
+
+  .product-table td:last-child button {
+    width: 100%;
+    min-height: 44px;
+  }
+}
+
+/* Settings > Opening hours inside the two-column settings form: the whole width, a normal
+   checkbox, and time fields wide enough to show AM/PM. */
+.settings-form .opening-hours {
+  grid-column: 1 / -1;
+}
+
+.settings-form .opening-hours__row {
+  grid-template-columns: 7.5rem 7rem minmax(0, 1fr);
+  padding: 8px 14px;
+}
+
+.settings-form .opening-hours__open {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #13322a;
+  font-size: 0.88rem;
+}
+
+.settings-form .opening-hours__open input[type='checkbox'] {
+  width: 18px;
+  height: 18px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  accent-color: #1b6b4c;
+  cursor: pointer;
+}
+
+.settings-form .opening-hours__times {
+  flex-wrap: nowrap;
+}
+
+.settings-form .opening-hours__times input[type='time'] {
+  width: 9rem;
+  min-width: 9rem;
+  min-height: 40px;
+}
+
+@media (max-width: 640px) {
+  .settings-form .opening-hours__row {
+    grid-template-columns: 1fr auto;
+  }
+
+  /* Both times on one line, sharing the width. */
+  .settings-form .opening-hours__times {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  }
+
+  .settings-form .opening-hours__times input[type='time'] {
+    width: 100%;
+    min-width: 0;
+    padding: 6px 8px;
+  }
+}
+
+/* Sold by piece: the price per piece and the loose pieces, under the product's figures. */
+.product-piece-note {
+  display: block;
+  color: #5d6f64;
+  font-size: 0.76rem;
+  font-weight: 500;
+}
+
+.piece-sale {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.piece-sale__compare {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: #4a5d52;
+  font-size: 0.84rem;
+}
+
+.product-form__unit-note {
+  display: block;
+  margin-top: 4px;
+  color: #8a5a12;
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+
+.piece-sale__warn {
+  margin: 0;
+}
+
+/* Expiry date: Day · Month · Year, the same in every form. Its own full row, so the three
+   boxes never squeeze into a narrow column. */
+label:has(> .expiry-input) {
+  grid-column: 1 / -1;
+}
+.expiry-input {
+  display: grid;
+  grid-template-columns: 90px minmax(150px, 1fr) 110px;
+  gap: 10px;
+  max-width: 460px;
+}
+.expiry-input > input,
+.expiry-input > select {
+  width: 100%;
+  min-width: 0;
+}
+.expiry-input__hint {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: #4b6358;
+}
+.expiry-input__hint.is-unfinished {
+  color: #a1461b;
+}

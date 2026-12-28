@@ -1,0 +1,1172 @@
+/* Stock control center on Products & Stock.
+   Card 1: coloured keycap buttons (like Sale controls on the POS), each with its live count.
+   Card 2: under it, the tools and results of the button that is pressed. */
+
+.stock-index {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px 22px 22px;
+  margin-bottom: 18px;
+  border-radius: 18px;
+  border: 1px solid #d8e2d6;
+  background: #fffef9;
+  box-shadow:
+    0 1px 0 #e9ecdd,
+    0 12px 28px rgba(19, 50, 42, 0.06);
+}
+
+.stock-index__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.stock-index__head h3 {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  color: #13322a;
+}
+
+.stock-index__head p {
+  margin: 3px 0 0;
+  font-size: 0.88rem;
+  color: #6a7b71;
+}
+
+.stock-index__count {
+  appearance: none;
+  padding: 7px 14px;
+  border-radius: 8px;
+  border: 1px solid #ecd49c;
+  background: #fbf2db;
+  color: #7f5609;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 800;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.stock-index__count:hover {
+  background: #f7e8c2;
+}
+
+/* Keycap buttons */
+.stock-index__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px 12px;
+  padding-bottom: 4px;
+}
+
+.stock-index__tile {
+  --cap-face: #1b6b4c;
+  --cap-edge: #13573c;
+  --cap-hover: #186145;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-width: 0;
+  min-height: 7.4rem;
+  padding: 14px 10px 15px;
+  appearance: none;
+  border: 0;
+  border-radius: 14px;
+  background: var(--cap-face);
+  color: #fff;
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+  box-shadow:
+    0 5px 0 var(--cap-edge),
+    0 10px 20px rgba(15, 46, 34, 0.14);
+  transition:
+    background 0.15s ease,
+    transform 0.1s ease,
+    box-shadow 0.1s ease;
+}
+
+.stock-index__tile:hover {
+  background: var(--cap-hover);
+}
+
+/* Pressing: the cap sinks into its edge. */
+.stock-index__tile:active {
+  transform: translateY(4px);
+  box-shadow:
+    0 1px 0 var(--cap-edge),
+    0 3px 8px rgba(15, 46, 34, 0.12);
+}
+
+.stock-index__tile:focus-visible {
+  outline: 3px solid #13322a;
+  outline-offset: 3px;
+}
+
+/* One colour per task. */
+.stock-index__tile[data-task='products'] {
+  --cap-face: #1b6b4c;
+  --cap-edge: #13573c;
+  --cap-hover: #186145;
+}
+
+.stock-index__tile[data-task='health'] {
+  --cap-face: #229a69;
+  --cap-edge: #1a7f55;
+  --cap-hover: #1f8c5f;
+}
+
+.stock-index__tile[data-task='receive'] {
+  --cap-face: #2f6fb0;
+  --cap-edge: #245891;
+  --cap-hover: #2a64a0;
+}
+
+.stock-index__tile[data-task='expiry'] {
+  --cap-face: #c98a2c;
+  --cap-edge: #a8701f;
+  --cap-hover: #bb7f27;
+}
+
+.stock-index__tile[data-task='batches'] {
+  --cap-face: #566a86;
+  --cap-edge: #44566f;
+  --cap-hover: #4e617b;
+}
+
+.stock-index__tile[data-task='order'] {
+  --cap-face: #1d8585;
+  --cap-edge: #156b6b;
+  --cap-hover: #1a7878;
+}
+
+.stock-index__tile[data-task='return'] {
+  --cap-face: #a63a55;
+  --cap-edge: #872e45;
+  --cap-hover: #97354d;
+}
+
+.stock-index__tile[data-task='adjustments'] {
+  --cap-face: #cd4f40;
+  --cap-edge: #ab3f32;
+  --cap-hover: #c24738;
+}
+
+.stock-index__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 4px;
+}
+
+.stock-index__icon .cashier-icon {
+  width: 2rem;
+  height: 2rem;
+  stroke-width: 2.4;
+  color: #fff;
+}
+
+.stock-index__tile strong {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.stock-index__tile small {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  font-size: 0.76rem;
+  line-height: 1.3;
+  color: rgba(255, 255, 255, 0.88);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Live count in the top-right corner of each button. */
+.stock-index__figure {
+  position: absolute;
+  top: 8px;
+  right: 9px;
+  min-width: 1.7rem;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.2);
+  font-size: 0.82rem;
+  font-weight: 800;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+  color: #fff;
+}
+
+/* Something needs doing: the count turns into a bright badge. */
+.stock-index__tile.has-alert .stock-index__figure {
+  background: #fff4cf;
+  color: #7a4a00;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.5);
+}
+
+/* The open task stays pressed down with a light ring and an OPEN tag. */
+.stock-index__tile.is-active {
+  transform: translateY(4px);
+  box-shadow:
+    0 1px 0 var(--cap-edge),
+    inset 0 0 0 3px rgba(255, 255, 255, 0.85),
+    0 3px 8px rgba(15, 46, 34, 0.12);
+}
+
+.stock-index__tile.is-active::after {
+  content: 'Open';
+  position: absolute;
+  top: 8px;
+  left: 9px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--cap-edge);
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Card 2: the open task's tools and results, separate from the buttons. */
+.stock-index__panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 18px;
+  padding: 20px 22px 22px;
+  border-radius: 18px;
+  border: 1px solid #d8e2d6;
+  background: #fffef9;
+  box-shadow:
+    0 1px 0 #e9ecdd,
+    0 12px 28px rgba(19, 50, 42, 0.06);
+  animation: stock-panel-in 160ms ease-out both;
+}
+
+@keyframes stock-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.stock-index__panel-head {
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e3e6d6;
+}
+
+.stock-index__panel-head h4 {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #13322a;
+}
+
+.stock-index__panel-head p {
+  margin: 3px 0 0;
+  font-size: 0.86rem;
+  color: #6a7b71;
+}
+
+/* The product list keeps its own toolbar and table but drops its separate card. */
+.stock-index__products > .cashier-panel {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.stock-index__panel .stock-index__health {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.stock-index__panel .stock-index__note {
+  margin: 0;
+}
+
+.stock-index__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.stock-index__chips span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid #cfe1d6;
+  background: #f2f8f4;
+  color: #3d5a4c;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.stock-index__chips b {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #176246;
+}
+
+.stock-index__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.stock-index__table thead th {
+  padding: 8px 10px;
+  text-align: left;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #5d7367;
+  border-bottom: 1px solid #dfeae2;
+  white-space: nowrap;
+}
+
+.stock-index__table tbody td {
+  padding: 10px;
+  vertical-align: top;
+  color: #24352c;
+  border-bottom: 1px solid #edf3ee;
+}
+
+.stock-index__table tbody td strong {
+  color: #141414;
+}
+
+/* The date received under a batch number: tells apart batches with the same number. */
+.stock-index__mono small {
+  display: block;
+  font-size: 0.78em;
+  font-weight: 400;
+  opacity: 0.7;
+}
+
+.stock-index__mono {
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  font-size: 0.85rem;
+  color: #5d7367;
+  white-space: nowrap;
+}
+
+.stock-index__sub {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.8rem;
+  color: #5d7367;
+}
+
+.stock-index__empty {
+  margin: 0;
+  padding: 16px 18px;
+  border-radius: 12px;
+  background: #f7fbf8;
+  border: 1px dashed #cfe1d6;
+  font-size: 0.92rem;
+  color: #5d7367;
+}
+
+.stock-index__status {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.stock-index__status--ok {
+  background: #e5f0e8;
+  color: #176246;
+}
+
+.stock-index__status--low {
+  background: #fbf0d6;
+  color: #8a5f0c;
+}
+
+.stock-index__status--out {
+  background: #f7e1de;
+  color: #a2372c;
+}
+
+.stock-index__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.stock-index__action {
+  appearance: none;
+  font: inherit;
+  font-weight: 800;
+  padding: 11px 20px;
+  border-radius: 999px;
+  border: 1px solid #176246;
+  background: #176246;
+  color: #ffffff;
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    opacity 150ms ease;
+}
+
+.stock-index__action:hover:not(:disabled) {
+  background: #12513a;
+  border-color: #12513a;
+}
+
+.stock-index__action:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* Success popup (ToastProvider): a clear "done" after Receive delivery, Add product and other saves. */
+.received-popup {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(19, 50, 42, 0.45);
+  animation: received-fade 180ms ease-out;
+}
+
+.received-popup__card {
+  width: min(420px, 100%);
+  padding: 28px 24px 22px;
+  border-radius: 20px;
+  background: #fffef8;
+  box-shadow: 0 24px 60px rgba(19, 50, 42, 0.3);
+  text-align: center;
+  animation: received-pop 320ms cubic-bezier(0.2, 0.9, 0.3, 1.25);
+}
+
+.received-popup__check {
+  width: 76px;
+  height: 76px;
+  margin: 0 auto 10px;
+  fill: none;
+  stroke: #176246;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* The ring draws itself, then the tick. */
+.received-popup__check circle {
+  fill: #e4f2e9;
+  stroke-dasharray: 151;
+  stroke-dashoffset: 151;
+  animation: received-draw 450ms ease-out 120ms forwards;
+}
+
+.received-popup__check path {
+  stroke-dasharray: 36;
+  stroke-dashoffset: 36;
+  animation: received-draw 300ms ease-out 520ms forwards;
+}
+
+.received-popup h3 {
+  margin: 0 0 6px;
+  color: #13322a;
+  font-size: 1.35rem;
+}
+
+.received-popup__main {
+  margin: 0 0 12px;
+  color: #3d4f45;
+  line-height: 1.45;
+}
+
+.received-popup__notes {
+  display: grid;
+  gap: 4px;
+  margin: 0 0 18px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #f3f6ee;
+  color: #4a5d52;
+  font-size: 0.86rem;
+  list-style: none;
+  text-align: left;
+}
+
+.received-popup__card .stock-index__action {
+  min-width: 140px;
+}
+
+@keyframes received-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes received-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.85) translateY(12px);
+  }
+}
+
+@keyframes received-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .received-popup,
+  .received-popup__card {
+    animation: none;
+  }
+
+  .received-popup__check circle,
+  .received-popup__check path {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}
+
+.stock-index__tile:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+  transform: none;
+}
+
+.stock-index__health {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: #f2f8f4;
+  border: 1px solid #cfe1d6;
+}
+
+.stock-index__stat span {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #5d7367;
+}
+
+.stock-index__stat strong {
+  display: block;
+  margin: 2px 0 8px;
+  font-size: 1.35rem;
+  color: #141414;
+}
+
+.stock-index__bar {
+  height: 8px;
+  border-radius: 999px;
+  background: #e3ece5;
+  overflow: hidden;
+}
+
+.stock-index__bar i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+}
+
+.stock-index__stat--ok .stock-index__bar i {
+  background: #176246;
+}
+
+.stock-index__stat--low .stock-index__bar i {
+  background: #d99a1c;
+}
+
+.stock-index__stat--out .stock-index__bar i {
+  background: #b4463a;
+}
+
+.stock-index__note {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 0.85rem;
+  color: #5d7367;
+}
+
+/* Return stocks and Adjustments: one small form that writes the movement. */
+
+.stock-index__form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 16px 18px;
+  border: 1px solid #cfe1d6;
+  border-radius: 14px;
+  background: #f7fbf8;
+}
+
+.stock-index__form-title {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #3d5a4c;
+}
+
+.stock-index__form-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.stock-index__form-grid label,
+.stock-index__form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #5d7367;
+}
+
+.stock-index__form-grid select,
+.stock-index__form-grid input {
+  appearance: none;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #cfe1d6;
+  border-radius: 10px;
+  background: #ffffff;
+  font: inherit;
+  font-size: 0.95rem;
+  color: #141414;
+}
+
+.stock-index__form-grid select:focus,
+.stock-index__form-grid input:focus {
+  outline: 2px solid rgba(23, 98, 70, 0.28);
+  outline-offset: 1px;
+  border-color: #176246;
+}
+
+.stock-index__field-wide {
+  grid-column: span 2;
+}
+
+@media (max-width: 900px) {
+  .stock-index__form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .stock-index__field-wide {
+    grid-column: span 1;
+  }
+}
+
+@media (max-width: 640px) {
+  .stock-index,
+  .stock-index__panel {
+    padding: 14px 12px 16px;
+  }
+
+  .stock-index__panel {
+    overflow-x: auto;
+  }
+
+  .stock-index__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stock-index__health {
+    grid-template-columns: 1fr;
+  }
+
+  .stock-index__tile {
+    min-height: 6.4rem;
+    padding-top: 26px;
+  }
+
+  .stock-index__tile strong {
+    font-size: 0.92rem;
+    white-space: normal;
+  }
+}
+
+/* Pieces used inside the task panels. */
+.stock-index__subhead {
+  margin: 4px 0 -4px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #6a7b71;
+}
+
+.stock-index__status--watch {
+  background: #eef1e4;
+  color: #55664f;
+}
+
+.stock-index__chips span.is-out {
+  border-color: #efc7c1;
+  background: #fbebe8;
+  color: #8f2f25;
+}
+
+.stock-index__chips span.is-out b {
+  color: #a2372c;
+}
+
+.stock-index__chips span.is-low {
+  border-color: #ecd49c;
+  background: #fbf2db;
+  color: #7f5609;
+}
+
+.stock-index__chips span.is-low b {
+  color: #8a5f0c;
+}
+
+.stock-index__tag {
+  display: inline-flex;
+  margin-left: 6px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  border: 1px solid #b7cbb8;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #176246;
+  white-space: nowrap;
+}
+
+.stock-index__link {
+  appearance: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 800;
+  color: #a2372c;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.stock-index__link:hover {
+  color: #7d2a21;
+}
+
+.stock-index__warn {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid #ecd49c;
+  background: #fbf2db;
+  font-size: 0.86rem;
+  color: #6f4b08;
+}
+
+.stock-index__picks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.stock-index__pick {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 10px 14px;
+  appearance: none;
+  border: 1px solid #efc7c1;
+  border-radius: 10px;
+  background: #fdf3f1;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.stock-index__pick strong {
+  font-size: 0.9rem;
+  color: #13322a;
+}
+
+.stock-index__pick small {
+  font-size: 0.78rem;
+  color: #8f2f25;
+}
+
+.stock-index__pick:hover {
+  border-color: #d99a90;
+}
+
+.stock-index__pick.is-picked {
+  border-color: #a2372c;
+  box-shadow: inset 0 0 0 1px #a2372c;
+}
+
+.stock-index__pick:focus-visible,
+.stock-index__link:focus-visible {
+  outline: 3px solid #23a26b;
+  outline-offset: 2px;
+}
+
+/* Receive stock as a popup: big and roomy, so typing a product name and every field is easy. */
+.cashier-shell .pos-payment-modal.receive-modal,
+.pos-payment-modal.receive-modal {
+  width: min(100%, 1040px);
+  max-height: min(96dvh, 1100px);
+  padding: 28px 32px 26px;
+}
+
+.receive-modal h2 {
+  font-size: 1.6rem;
+}
+
+.receive-modal .stock-index__form {
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.receive-modal .stock-index__form-title {
+  font-size: 0.95rem;
+}
+
+.receive-modal .stock-index__form-grid {
+  gap: 16px 18px;
+}
+
+.receive-modal .stock-index__form-grid label {
+  gap: 8px;
+  font-size: 0.86rem;
+}
+
+.receive-modal .stock-index__form-grid input,
+.receive-modal .stock-index__form-grid select,
+.receive-modal .piece-sale input {
+  min-height: 48px;
+  padding: 12px 14px;
+  font-size: 1.05rem;
+}
+
+/* The product search: a full row on its own, larger, with a tall list of matches. */
+.receive-modal .receive-product {
+  grid-column: 1 / -1;
+}
+
+.receive-modal .receive-product input {
+  min-height: 56px;
+  font-size: 1.15rem;
+}
+
+.receive-modal .product-picker__list {
+  max-height: min(24rem, 50dvh);
+}
+
+.receive-modal .product-picker__list button {
+  padding: 0.7rem 0.9rem;
+}
+
+.receive-modal .product-picker__list strong {
+  font-size: 1.02rem;
+}
+
+.receive-modal .stock-index__form .stock-index__action[type='submit'] {
+  min-height: 52px;
+  font-size: 1.05rem;
+}
+
+@media (max-width: 640px) {
+  .cashier-shell .pos-payment-modal.receive-modal,
+  .pos-payment-modal.receive-modal {
+    width: 100%;
+    max-height: 100dvh;
+    padding: 20px 16px;
+    border-radius: 18px;
+  }
+}
+
+.stock-index__action.receive-open {
+  margin-bottom: 14px;
+}
+
+/* Receive stock: how the delivery is paid. */
+.receive-pay {
+  margin: 18px 0 6px;
+  padding: 14px 16px 12px;
+  border: 1px solid var(--line, #d9e4dd);
+  border-radius: 12px;
+}
+.receive-pay legend {
+  padding: 0 6px;
+  font-weight: 700;
+}
+.receive-pay__options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px;
+}
+.receive-pay__option {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 10px 12px;
+  border: 1.5px solid var(--line, #d9e4dd);
+  border-radius: 10px;
+  cursor: pointer;
+}
+.receive-pay__option.is-on {
+  border-color: #0b6e4f;
+  background: #eef6f1;
+}
+.receive-pay__option input {
+  margin-top: 4px;
+  min-height: 0;
+}
+.receive-pay__option span {
+  display: grid;
+  gap: 2px;
+}
+.receive-pay__option small {
+  color: #5d6f66;
+}
+.receive-pay__terms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-top: 12px;
+}
+.receive-pay__chip {
+  padding: 8px 14px;
+  border: 1.5px solid var(--line, #d9e4dd);
+  border-radius: 999px;
+  background: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+.receive-pay__chip.is-on {
+  border-color: #0b6e4f;
+  background: #0b6e4f;
+  color: #fff;
+}
+.receive-pay__days {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.receive-pay__days input {
+  width: 72px;
+  min-height: 40px;
+  text-align: center;
+}
+.receive-pay__due {
+  color: #12352a;
+}
+.receive-pay__note {
+  margin: 10px 0 0;
+  color: #4b6358;
+}
+
+/* Suppliers: pay later, consignment and payments made. */
+.payables-total {
+  margin: 0 0 12px;
+}
+.payables-status {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: #e8efe9;
+  color: #2f5a46;
+}
+.payables-status.is-overdue {
+  background: #f8c9c4;
+  color: #8a1c12;
+}
+.payables-status.is-due-soon {
+  background: #fde9a6;
+  color: #6b4e00;
+}
+.payables-note {
+  display: block;
+  color: #5d6f66;
+}
+.payables-table tr.is-voided td {
+  color: #8a968f;
+  text-decoration: line-through;
+}
+.payables-table tr.is-voided td:last-child {
+  text-decoration: none;
+}
+.consignment-list {
+  display: grid;
+  gap: 16px;
+}
+.consignment-card {
+  padding: 14px 16px;
+  border: 1px solid var(--line, #d9e4dd);
+  border-radius: 12px;
+  background: #fbfdfc;
+}
+.consignment-card header,
+.consignment-card footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+}
+.consignment-card header div {
+  display: grid;
+}
+.consignment-card header small,
+.consignment-card__hint {
+  color: #5d6f66;
+}
+.consignment-table {
+  margin: 10px 0;
+}
+.consignment-card__hint {
+  margin: 8px 0 0;
+  font-size: 0.86rem;
+}
+.pay-supplier-modal {
+  display: grid;
+  gap: 12px;
+}
+.pay-supplier-modal__sub {
+  margin: 0;
+  color: #4b6358;
+}
+.pay-supplier-modal__funds {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #fff6dd;
+}
+
+/* Owner dashboard: supplier payments coming due. */
+.supplier-reminder {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  align-items: center;
+  margin: 0 0 16px;
+  padding: 12px 16px;
+  border: 1px solid #f2d27a;
+  border-radius: 12px;
+  background: #fff8e3;
+}
+.supplier-reminder.is-overdue {
+  border-color: #eba59d;
+  background: #fdeceb;
+}
+.supplier-reminder a {
+  margin-left: auto;
+  font-weight: 700;
+  color: #0b6e4f;
+}
+
+/* The form styles above make every label a stacked uppercase field and every input full width:
+   the payment choices are radio cards and chips, so they undo that here. */
+.stock-index__form .receive-pay__option,
+.pay-supplier-modal .receive-pay__option,
+.cashier-shell.is-themed .pos-payment-modal .receive-pay__option {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 10px;
+  text-transform: none;
+  letter-spacing: normal;
+  font-size: 0.95rem;
+  color: #12352a;
+}
+.cashier-shell .receive-pay__option input[type='radio'],
+.cashier-shell.is-themed .pos-payment-modal .receive-pay__option input[type='radio'],
+.stock-index__form .receive-pay__option input[type='radio'] {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  min-height: 0;
+  margin: 3px 0 0;
+  padding: 0;
+  accent-color: #0b6e4f;
+}
+.stock-index__form .receive-pay__option strong {
+  font-size: 0.98rem;
+}
+.stock-index__form .receive-pay__option small {
+  font-size: 0.85rem;
+  text-transform: none;
+  font-weight: 500;
+}
+.stock-index__form .receive-pay__days {
+  flex-direction: row;
+  align-items: center;
+  text-transform: none;
+  letter-spacing: normal;
+  font-size: 0.95rem;
+}
+.cashier-shell.is-themed .pos-payment-modal .receive-pay__days input,
+.stock-index__form .receive-pay__days input {
+  width: 76px;
+  min-height: 40px;
+}
+.stock-index__form .receive-pay__chip,
+.pay-supplier-modal .receive-pay__chip {
+  color: #12352a;
+  background: #fff;
+  min-height: 40px;
+}
+.stock-index__form .receive-pay__chip.is-on,
+.pay-supplier-modal .receive-pay__chip.is-on {
+  color: #fff;
+  background: #0b6e4f;
+}
+/* Native radios draw dark inside on a dark-themed computer; these cards are always light. */
+.receive-pay,
+.pay-supplier-modal .receive-pay__options {
+  color-scheme: light;
+}
+/* A consignment card keeps inside its panel; its table scrolls sideways on a narrow screen. */
+.consignment-card {
+  min-width: 0;
+  overflow-x: auto;
+}
+.consignment-table {
+  width: 100%;
+}
