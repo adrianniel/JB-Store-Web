@@ -1,21 +1,12 @@
-import { BrandMark } from './BrandMark';
-import { pharmacyProfile } from './content';
+import { developerProfile, storeProfile } from './content';
 
 export function LandingFooter() {
   return (
-    <footer className="landing-footer">
-      <div className="landing-footer__inner">
-        <div className="footer-brand">
-          <BrandMark />
-          <span>Inventory &amp; Sales Record System</span>
-        </div>
-        <p>
-          <span>
-            © {new Date().getFullYear()} {pharmacyProfile.name}
-          </span>
-          <span>Designed &amp; Developed by Niel Adrian Garig</span>
-        </p>
-      </div>
+    <footer className="jb-footer">
+      <p>
+        © {new Date().getFullYear()} {storeProfile.name}
+      </p>
+      <p>Designed and developed by {developerProfile.name}</p>
     </footer>
   );
 }
