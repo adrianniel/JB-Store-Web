@@ -1,9 +1,9 @@
 import { Link } from 'react-router-dom';
 
 /** Text logo until the store has its own: "JB" on a price tag, then the word. */
-export function BrandMark() {
+export function BrandLogo() {
   return (
-    <Link className="jb-brand" to="/" aria-label="JB STORE home">
+    <>
       <svg viewBox="0 0 62 40" aria-hidden="true">
         <path
           fillRule="evenodd"
@@ -14,6 +14,14 @@ export function BrandMark() {
         </text>
       </svg>
       <span>STORE</span>
+    </>
+  );
+}
+
+export function BrandMark() {
+  return (
+    <Link className="jb-brand" to="/" aria-label="JB STORE home">
+      <BrandLogo />
     </Link>
   );
 }

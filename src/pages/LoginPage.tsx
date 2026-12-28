@@ -2,7 +2,13 @@ import { FormEvent, useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { PasswordInput } from '../components/PasswordInput';
 import { signIn } from '../data/accountStore';
-import pharmacyLogo from '../assets/logo.png';
+import { BrandLogo } from '../components/landing/BrandMark';
+import './login.css';
+
+const ROLES = [
+  { value: 'CASHIER', label: 'Cashier' },
+  { value: 'ADMIN', label: 'Administrator' },
+] as const;
 
 interface LoginPageProps {
   onClose: () => void;
@@ -86,7 +92,7 @@ export function LoginPage({ onClose, isModal = false }: LoginPageProps) {
 
   return (
     <div
-      className="login-overlay"
+      className="jb-login"
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) onClose();
       }}
@@ -94,29 +100,29 @@ export function LoginPage({ onClose, isModal = false }: LoginPageProps) {
       <section
         aria-labelledby="login-title"
         aria-modal="true"
-        className={`auth-card auth-card--modal${role === 'ADMIN' ? ' auth-card--admin' : ''}`}
+        className="jb-login__card"
         ref={dialogRef}
         role="dialog"
         tabIndex={-1}
       >
-        <button
-          className="login-modal-close"
-          type="button"
-          onClick={onClose}
-          aria-label="Close log in"
-        >
-          <span aria-hidden="true">×</span>
-        </button>
-        <button className="login-modal-brand" type="button" onClick={onClose}>
-          <img src={pharmacyLogo} alt="" aria-hidden="true" />
-          <span className="login-modal-brand__text">
-            <strong>DAGOHOY</strong>
-            <span>PHARMACY</span>
-          </span>
-        </button>
-        <h1 id="login-title">Welcome back!</h1>
-        <p className="muted">Log in with the username and password the owner gave you.</p>
-        <form onSubmit={handleSubmit} className="stack">
+        <header>
+          <p className="jb-brand" role="img" aria-label="JB STORE">
+            <BrandLogo />
+          </p>
+          <button
+            className="jb-login__close"
+            type="button"
+            onClick={onClose}
+            aria-label="Close log in"
+          >
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path d="m3 3 10 10M13 3 3 13" />
+            </svg>
+          </button>
+        </header>
+        <h1 id="login-title">Log in</h1>
+        <p>Use the username and password provided by the store owner.</p>
+        <form onSubmit={handleSubmit}>
           <label htmlFor="username">Username</label>
           <input
             ref={usernameRef}
@@ -126,7 +132,6 @@ export function LoginPage({ onClose, isModal = false }: LoginPageProps) {
             autoComplete="username"
             autoCapitalize="none"
             spellCheck={false}
-            placeholder="Your username"
             required
             aria-invalid={error ? true : undefined}
             aria-describedby={error ? 'login-error' : undefined}
@@ -137,53 +142,41 @@ export function LoginPage({ onClose, isModal = false }: LoginPageProps) {
             id="password"
             name="password"
             autoComplete="current-password"
-            placeholder="••••••••"
             required
             aria-invalid={error ? true : undefined}
             aria-describedby={error ? 'login-error' : undefined}
             onChange={() => setError('')}
           />
-          <fieldset className="login-role-group">
+          <fieldset>
             <legend>Role</legend>
-            <div className="login-role-options">
-              <label className="login-role-option">
-                <input
-                  type="radio"
-                  name="role"
-                  value="CASHIER"
-                  checked={role === 'CASHIER'}
-                  onChange={() => {
-                    setRole('CASHIER');
-                    setError('');
-                  }}
-                />
-                <span>Cashier</span>
-              </label>
-              <label className="login-role-option">
-                <input
-                  type="radio"
-                  name="role"
-                  value="ADMIN"
-                  checked={role === 'ADMIN'}
-                  onChange={() => {
-                    setRole('ADMIN');
-                    setError('');
-                  }}
-                />
-                <span>Administrator</span>
-              </label>
+            <div className="jb-login__roles">
+              {ROLES.map(({ value, label }) => (
+                <label key={value}>
+                  <input
+                    type="radio"
+                    name="role"
+                    value={value}
+                    checked={role === value}
+                    onChange={() => {
+                      setRole(value);
+                      setError('');
+                    }}
+                  />
+                  <span>{label}</span>
+                </label>
+              ))}
             </div>
           </fieldset>
           {error && (
-            <p className="login-error" id="login-error" role="alert">
+            <p className="jb-login__error" id="login-error" role="alert">
               {error}
             </p>
           )}
-          <button className="button" type="submit" disabled={submitting}>
+          <button className="jb-login__submit" type="submit" disabled={submitting}>
             {submitting ? 'Logging in…' : 'Log in'}
           </button>
         </form>
-        <p className="auth-note">Forgot your password? Ask the pharmacy owner to reset it.</p>
+        <p className="jb-login__note">Forgot your password? Ask the store owner to reset it.</p>
       </section>
     </div>
   );
