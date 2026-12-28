@@ -3,6 +3,8 @@
  * and stock arrives through Receive stock.
  */
 
+import type { WholesaleStep } from './wholesale';
+
 export type InventoryProduct = {
   /** Server id. Missing only on products made before the server held the catalog. */
   id?: number;
@@ -33,6 +35,8 @@ export type InventoryProduct = {
   pieceName?: string;
   /** Pieces left from opened units (not counted in stock). */
   loosePieces?: number;
+  /** Lower prices from a set quantity on, smallest quantity first. */
+  wholesale?: WholesaleStep[];
 };
 
 /** What one unit of stock is (the product form's and Receive stock's "Sold per"). */

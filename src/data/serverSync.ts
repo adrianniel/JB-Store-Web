@@ -82,6 +82,7 @@ export function mergeCatalog(server: ApiProduct[]): InventoryProduct[] {
       piecePrice: item.piecePrice ?? undefined,
       pieceName: item.pieceName ?? undefined,
       loosePieces: item.loosePieces || undefined,
+      wholesale: item.wholesale?.length ? item.wholesale : undefined,
     };
   });
 }

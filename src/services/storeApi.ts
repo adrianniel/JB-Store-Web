@@ -1,3 +1,4 @@
+import type { WholesaleStep } from '../data/wholesale';
 import { apiRequest } from './apiClient';
 
 /* Products, suppliers, staff roster and store settings on the server. */
@@ -26,6 +27,8 @@ export type ApiProduct = {
   pieceName?: string | null;
   /** Pieces left from units opened for piece sales (not counted in onHand). */
   loosePieces?: number;
+  /** Lower prices from a set quantity on. */
+  wholesale?: WholesaleStep[];
 };
 
 export type ProductInput = {
@@ -49,6 +52,8 @@ export type ProductInput = {
   piecePrice?: number | null;
   /** What one piece is called (Piece, Sachet); empty: "Piece". */
   pieceName?: string | null;
+  /** Lower prices from a set quantity on; empty: none. */
+  wholesale?: WholesaleStep[];
 };
 
 export const listProducts = () => apiRequest<ApiProduct[]>('/products');
