@@ -4,9 +4,10 @@
  * printed or given to customers. One component, so the record after a sale and the record
  * opened again from Transactions are always the same.
  */
+import { countItems, isMeasured, unitCount } from '../../data/quantity';
 import { readStore } from '../../data/storeInfo';
 
-export type ReceiptLine = { product: string; quantity: number; unitPrice: number };
+export type ReceiptLine = { product: string; quantity: number; unit?: string; unitPrice: number };
 
 export type ReceiptData = {
   receipt: string;
@@ -46,7 +47,7 @@ function dateTime(value: string) {
 
 export function ThermalReceipt({ data }: { data: ReceiptData }) {
   const store = readStore();
-  const itemCount = data.lines.reduce((sum, line) => sum + line.quantity, 0);
+  const itemCount = countItems(data.lines);
   const reference = data.gcashReference
     ? data.gcashReference.length < 13
       ? `…${data.gcashReference}`
@@ -107,7 +108,10 @@ export function ThermalReceipt({ data }: { data: ReceiptData }) {
             <span className="thermal__name">{line.product}</span>
             <span className="thermal__row">
               <span>
-                {line.quantity} x {amount(line.unitPrice)}
+                {line.unit && isMeasured(line.unit)
+                  ? unitCount(line.quantity, line.unit)
+                  : line.quantity}{' '}
+                x {amount(line.unitPrice)}
               </span>
               <span>{amount(line.unitPrice * line.quantity)}</span>
             </span>

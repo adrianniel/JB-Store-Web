@@ -1,3 +1,4 @@
+import { round3 } from '../../data/quantity';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { CashierIcon } from '../../components/cashier/CashierIcon';
 import { StatusBadge } from '../../components/cashier/StatusBadge';
@@ -29,7 +30,7 @@ type Sale = {
   noChargeReason?: string;
   voidReason?: string;
   voidedAt?: string;
-  lines?: Array<{ product: string; quantity: number; unitPrice: number }>;
+  lines?: Array<{ product: string; quantity: number; unit?: string; unitPrice: number }>;
 };
 
 type TransactionView = 'today' | 'week' | 'month' | 'custom' | 'gcash' | 'voided';
@@ -230,7 +231,7 @@ export function CashierTransactionsPage() {
     for (const sale of kept) {
       for (const line of sale.lines ?? []) {
         const row = itemTotals.get(line.product) ?? { quantity: 0, amount: 0 };
-        row.quantity += line.quantity;
+        row.quantity = round3(row.quantity + line.quantity);
         row.amount += line.quantity * line.unitPrice;
         itemTotals.set(line.product, row);
       }

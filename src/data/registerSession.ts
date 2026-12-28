@@ -1,3 +1,4 @@
+import { round3 } from './quantity';
 import {
   closeShift,
   getCurrentShift,
@@ -236,7 +237,7 @@ export function collectShiftDetails(
   for (const sale of charged) {
     for (const line of sale.lines ?? []) {
       const row = items.get(line.product) ?? { product: line.product, quantity: 0, amount: 0 };
-      row.quantity += line.quantity;
+      row.quantity = round3(row.quantity + line.quantity);
       row.amount += line.quantity * line.unitPrice;
       items.set(line.product, row);
     }

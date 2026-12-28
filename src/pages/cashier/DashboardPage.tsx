@@ -1,3 +1,4 @@
+import { round3 } from '../../data/quantity';
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { CashierIcon } from '../../components/cashier/CashierIcon';
@@ -129,7 +130,7 @@ export function CashierDashboardPage() {
       .flatMap((sale) => sale.lines ?? [])
       .reduce<Record<string, { quantity: number; amount: number }>>((acc, line) => {
         acc[line.product] = {
-          quantity: (acc[line.product]?.quantity ?? 0) + line.quantity,
+          quantity: round3((acc[line.product]?.quantity ?? 0) + line.quantity),
           amount: (acc[line.product]?.amount ?? 0) + line.quantity * line.unitPrice,
         };
         return acc;
