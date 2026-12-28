@@ -1,5 +1,6 @@
 import type { InventoryBatch } from './operationsStore';
 import { round3 } from './quantity';
+import { wholesalePrice, type WholesaleStep } from './wholesale';
 
 /** The parts of a product the pricing needs (a Sales Counter item or a product list row). */
 type InventoryProduct = {
@@ -11,12 +12,15 @@ type InventoryProduct = {
   byPiece?: boolean;
   /** Sold from one batch the cashier picked: that batch's price. */
   batchId?: number;
+  /** Lower prices from a set quantity on. */
+  wholesale?: WholesaleStep[];
 };
 
 /**
  * What a quantity of a product costs the customer, the way the server prices a sale: units
  * come from the batches that expire first (expired ones are never sold), and each batch sells
- * at its own price, or at the product's price when it has none. Keep in step with
+ * at its own price, or at the product's price when it has none. With enough units in the sale
+ * each sells at the wholesale price, unless its batch is cheaper. Keep in step with
  * SalesService.create on the server.
  */
 export type PricePart = { quantity: number; price: number };
@@ -54,24 +58,26 @@ export function priceParts(
   product: InventoryProduct,
   quantity: number,
   batches: InventoryBatch[],
+  /** All units of this product in the sale, when its batches are on separate lines. */
+  inSale = quantity,
 ): PricePart[] {
   const base = toAmount(product.price);
-  if (product.unregistered || product.byPiece || product.batchId) {
-    return [{ quantity, price: base }];
-  }
+  if (product.unregistered || product.byPiece) return [{ quantity, price: base }];
+  const wholesale = wholesalePrice(product.wholesale, inSale) ?? Infinity;
+  if (product.batchId) return [{ quantity, price: Math.min(base, wholesale) }];
   const parts: PricePart[] = [];
   let left = quantity;
   for (const batch of sellableBatches(product, batches)) {
     if (left <= 0) break;
     const used = Math.min(batch.stock, left);
-    const price = batch.sellingPrice ?? base;
+    const price = Math.min(batch.sellingPrice ?? base, wholesale);
     const last = parts[parts.length - 1];
     if (last && last.price === price) last.quantity = round3(last.quantity + used);
     else parts.push({ quantity: used, price });
     left = round3(left - used);
   }
   // More than the batches on file (the counter refuses it anyway): show the product price.
-  if (left > 0) parts.push({ quantity: left, price: base });
+  if (left > 0) parts.push({ quantity: left, price: Math.min(base, wholesale) });
   return parts;
 }
 
@@ -95,8 +101,9 @@ export const lineAmount = (
   product: InventoryProduct,
   quantity: number,
   batches: InventoryBatch[],
+  inSale = quantity,
 ) =>
-  priceParts(product, quantity, batches).reduce(
+  priceParts(product, quantity, batches, inSale).reduce(
     (sum, part) => sum + Math.round(part.price * part.quantity * 100) / 100,
     0,
   );
