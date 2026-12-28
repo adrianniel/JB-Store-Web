@@ -1217,15 +1217,19 @@ function SupplierForm({
   );
 }
 const COMMON_CATEGORIES = [
-  'Pain & fever',
-  'Cough & cold',
-  'Vitamins & supplements',
-  'Antibiotics (Rx)',
-  'Maintenance (Rx)',
-  'Stomach & digestion',
-  'Allergy',
-  'First aid',
+  'Rice & grains',
+  'Canned goods',
+  'Drinks',
+  'Snacks',
+  'Cooking needs',
+  'Household',
   'Personal care',
+  'Nails & fasteners',
+  'Tools',
+  'Paint',
+  'Electrical',
+  'Plumbing',
+  'Cement & building',
   'Other',
 ];
 const MARKUPS = [20, 30, 50];
