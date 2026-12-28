@@ -1275,7 +1275,7 @@ function InventoryForm({
   /** Waiting under Needs price: the shelf count may still be corrected while setting the price. */
   const countEditable = !withOpening && Boolean(product?.needsPrice);
   /**
-   * No barcode (cotton, bandages, loose items): only name, cost and selling price are needed;
+   * No barcode (nails, rope, loose items): only name, cost and selling price are needed;
    * details, category, supplier, batch and expiry are optional.
    */
   const [noBarcode, setNoBarcode] = useState(Boolean(product?.noBarcode));

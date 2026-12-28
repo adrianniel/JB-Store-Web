@@ -337,7 +337,7 @@ export function NoBarcodeItem({
             <input
               value={name}
               onChange={(event) => setName(event.target.value)}
-              placeholder="e.g. Cotton balls (small pack)"
+              placeholder="e.g. Nylon rope (small roll)"
               autoFocus
             />
           </label>
