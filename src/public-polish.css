@@ -5,12 +5,12 @@
   grid-template-columns: minmax(0, 1fr) minmax(320px, 460px);
   align-items: center;
   gap: clamp(2rem, 6vw, 7rem);
-  background: radial-gradient(ellipse at top right, #dceee4, transparent 65%), #f2f7f4;
+  background: radial-gradient(ellipse at top right, #dfeaf9, transparent 65%), #f3f6fa;
 }
 
 .auth-introduction {
   max-width: 600px;
-  color: #163e30;
+  color: #1d3659;
 }
 
 .auth-home-link {
@@ -26,9 +26,9 @@
   display: inline-block;
   margin-bottom: 1.25rem;
   padding: 0.5rem 0.8rem;
-  border: 1px solid #c8dfd1;
+  border: 1px solid #c7daf4;
   border-radius: 999px;
-  color: #286448;
+  color: #1e559f;
   font-size: 0.8rem;
 }
 
@@ -41,7 +41,7 @@
 
 .auth-introduction p,
 .auth-introduction li {
-  color: #536d5e;
+  color: #536784;
   line-height: 1.8;
 }
 
@@ -53,9 +53,9 @@
 .auth-card {
   width: 100%;
   padding: clamp(1.5rem, 3vw, 2.5rem);
-  border: 1px solid #d9e7df;
+  border: 1px solid #dbe4ef;
   border-radius: 24px;
-  box-shadow: 0 20px 60px rgb(22 62 48 / 8%);
+  box-shadow: 0 20px 60px rgb(29 54 89 / 8%);
 }
 
 .auth-card h1 {
@@ -83,7 +83,7 @@
   display: grid;
   place-items: center;
   overflow-y: auto;
-  background: rgb(8 35 24 / 42%);
+  background: rgb(11 29 54 / 42%);
   backdrop-filter: blur(10px) saturate(88%);
   scrollbar-width: none;
   animation: login-overlay-in 180ms ease-out both;
@@ -102,11 +102,11 @@
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: none;
-  border: 1px solid #d9e7df;
+  border: 1px solid #dbe4ef;
   border-radius: 24px;
-  background: #fffff0;
-  color: #173b31;
-  box-shadow: 0 28px 90px rgb(8 35 24 / 25%);
+  background: #f5f8fb;
+  color: #1e3452;
+  box-shadow: 0 28px 90px rgb(11 29 54 / 25%);
   animation: login-card-in 220ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
   transition:
     background-color 220ms ease,
@@ -122,17 +122,17 @@
   height: 44px;
   display: grid;
   place-items: center;
-  border: 1px solid #dce8e0;
+  border: 1px solid #dee5f0;
   border-radius: 50%;
-  background: #f5f8f5;
-  color: #28533f;
+  background: #f5f7fb;
+  color: #2b4974;
   cursor: pointer;
   font-size: 1.5rem;
   line-height: 1;
 }
 
 .login-modal-close:hover {
-  background: #e8f1ea;
+  background: #e9eff7;
 }
 
 .login-modal-brand {
@@ -143,7 +143,7 @@
   gap: 0.65rem;
   border: 0;
   background: transparent;
-  color: #176246;
+  color: #0b4da2;
   cursor: pointer;
   text-align: start;
 }
@@ -163,13 +163,13 @@
 }
 
 .login-modal-brand__text strong {
-  color: #176246;
+  color: #0b4da2;
   font-size: 1rem;
   font-weight: 800;
 }
 
 .login-modal-brand__text > span {
-  color: #66776d;
+  color: #697381;
   font-size: 0.62rem;
   font-weight: 650;
   letter-spacing: 0.12em;
@@ -177,7 +177,7 @@
 
 .auth-card--modal .eyebrow {
   margin-bottom: 0.3rem;
-  color: #176246;
+  color: #0b4da2;
   font-size: 0.75rem;
   font-weight: 750;
   letter-spacing: 0.08em;
@@ -186,13 +186,13 @@
 
 .auth-card--modal h1 {
   margin-bottom: 0.35rem;
-  color: #163e30;
+  color: #1d3659;
   font-size: clamp(1.8rem, 6vw, 2.15rem);
 }
 
 .auth-card--modal > .muted {
   margin-bottom: 0.9rem;
-  color: #536d5e;
+  color: #536784;
   font-size: clamp(0.625rem, 3vw, 0.75rem);
   letter-spacing: -0.035em;
   line-height: 1.45;
@@ -205,13 +205,13 @@
 
 .auth-card--modal .stack label {
   margin-top: 0.15rem;
-  color: #304c3a;
+  color: #2f4565;
 }
 
 .auth-card--modal .stack input,
 .auth-card--modal .stack select {
   min-height: 48px;
-  border: 1px solid #8fa596;
+  border: 1px solid #8da0ba;
   background: #fff;
 }
 
@@ -225,7 +225,7 @@
 .login-role-group legend {
   margin-bottom: 0.4rem;
   padding: 0;
-  color: #304c3a;
+  color: #2f4565;
   font-size: 0.85rem;
   font-weight: 650;
 }
@@ -242,10 +242,10 @@
   padding: 0.5rem 0.7rem;
   display: grid;
   place-items: center;
-  border: 1px solid #8fa596;
+  border: 1px solid #8da0ba;
   border-radius: 10px;
-  background: #fbfefc;
-  color: #28533f;
+  background: #fcfdff;
+  color: #2b4974;
   cursor: pointer;
   font-size: 0.85rem;
   font-weight: 650;
@@ -276,20 +276,20 @@
 }
 
 .auth-card--modal .stack .login-role-option:has(input:checked) {
-  border-color: #176246;
-  background: #176246;
+  border-color: #0b4da2;
+  background: #0b4da2;
   color: #ffffff;
-  box-shadow: 0 5px 14px rgb(23 98 70 / 18%);
+  box-shadow: 0 5px 14px rgb(11 77 162 / 18%);
 }
 
 .login-role-option:has(input:focus-visible) {
-  outline: 3px solid rgb(23 98 70 / 30%);
+  outline: 3px solid rgb(11 77 162 / 30%);
   outline-offset: 2px;
 }
 
 .login-role-option:hover:not(:has(input:checked)) {
-  border-color: #8eb7a0;
-  background: #f2f8f4;
+  border-color: #8eaedb;
+  background: #f3f7fc;
 }
 
 .password-field {
@@ -311,7 +311,7 @@
   border: 0;
   border-radius: 8px;
   background: transparent;
-  color: #176246;
+  color: #0b4da2;
   cursor: pointer;
   font: inherit;
   font-size: 0.82rem;
@@ -321,20 +321,20 @@
 }
 
 .password-toggle:hover {
-  background: #eef6f1;
+  background: #eff4fb;
 }
 
 .password-toggle:focus-visible {
-  outline: 3px solid rgb(23 98 70 / 30%);
+  outline: 3px solid rgb(11 77 162 / 30%);
   outline-offset: 0;
 }
 
 .auth-card--admin .password-toggle {
-  color: #176246;
+  color: #0b4da2;
 }
 
 .auth-card--admin .password-toggle:hover {
-  background: #e7f2ec;
+  background: #e9eff9;
 }
 
 .auth-card--modal .stack input[aria-invalid='true'] {
@@ -355,48 +355,48 @@
 .auth-card--modal .stack .button {
   min-height: 48px;
   margin-top: 0.25rem;
-  background: #176246;
+  background: #0b4da2;
 }
 
 .auth-card--modal .stack .button:hover {
-  background: #0d4c35;
+  background: #073d80;
 }
 
 .auth-card--modal .auth-note {
   margin: 0.8rem 0 0;
-  color: #718077;
+  color: #737c89;
   font-size: 0.75rem;
   line-height: 1.5;
   text-align: center;
 }
 
 .auth-card.auth-card--modal.auth-card--admin {
-  border-color: #147765;
-  background: #006451;
-  color: #fffdf1;
+  border-color: #2264bc;
+  background: #0b4da2;
+  color: #fbfdff;
 }
 
 .auth-card--admin .login-modal-close {
-  border-color: #b8d9cd;
-  background: #fffff0;
-  color: #006451;
+  border-color: #bbd2f3;
+  background: #f5f8fb;
+  color: #0b4da2;
 }
 
 .auth-card--admin .login-modal-close:hover {
-  background: #e8f1e7;
+  background: #e7eff9;
 }
 
 .auth-card--admin .login-modal-brand__text strong,
 .auth-card--admin h1,
 .auth-card--admin .stack label,
 .auth-card--admin .login-role-group legend {
-  color: #fffdf1;
+  color: #fbfdff;
 }
 
 .auth-card--admin .login-modal-brand__text > span,
 .auth-card--admin > .muted,
 .auth-card--admin .auth-note {
-  color: #d8e6df;
+  color: #dbe3ee;
 }
 
 .auth-card--admin .login-modal-brand img {
@@ -405,46 +405,46 @@
 
 .auth-card--admin .stack input,
 .auth-card--admin .stack select {
-  border-color: #b8d9cd;
-  background: #fffff8;
-  color: #173b31;
+  border-color: #bbd2f3;
+  background: #fefefe;
+  color: #1e3452;
 }
 
 .auth-card--admin .stack input::placeholder {
-  color: #71877c;
+  color: #72829a;
 }
 
 .auth-card--admin .login-role-option {
-  border-color: #a9d2c4;
+  border-color: #adcaf1;
   background: transparent;
-  color: #f5fff9;
+  color: #fbfcfe;
 }
 
 .auth-card--admin .login-role-option:not(:has(input:checked)) {
-  border-color: #fffff0;
-  background: #fffff0;
-  color: #006451;
+  border-color: #f5f8fb;
+  background: #f5f8fb;
+  color: #0b4da2;
 }
 
 .auth-card--admin .login-role-option:hover:not(:has(input:checked)) {
-  border-color: #e8f1e7;
-  background: #e8f1e7;
+  border-color: #e7eff9;
+  background: #e7eff9;
 }
 
 .auth-card--admin .stack .login-role-option:has(input:checked) {
-  border: 2px solid #fffff0;
-  background: var(--landing-green, #176246);
+  border: 2px solid #f5f8fb;
+  background: var(--landing-green, #0b4da2);
   color: #ffffff;
-  box-shadow: 0 5px 14px rgb(0 35 27 / 18%);
+  box-shadow: 0 5px 14px rgb(9 28 55 / 18%);
 }
 
 .auth-card--admin .stack .button {
-  background: #fffff0;
-  color: #006451;
+  background: #f5f8fb;
+  color: #0b4da2;
 }
 
 .auth-card--admin .stack .button:hover {
-  background: #e8f1e7;
+  background: #e7eff9;
 }
 
 @keyframes login-overlay-in {
@@ -499,7 +499,7 @@
 .landing-page .landing-hero__visual {
   border-radius: 20px;
   overflow: hidden;
-  box-shadow: 0 8px 30px rgb(22 62 48 / 5%);
+  box-shadow: 0 8px 30px rgb(29 54 89 / 5%);
 }
 
 .landing-page .about-section h2 {
