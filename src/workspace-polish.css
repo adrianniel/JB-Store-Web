@@ -1,9 +1,9 @@
 /* Shared owner/cashier presentation, including operations and checkout screens. */
 .cashier-shell {
-  --cashier-page: #f2f6f5;
-  --cashier-ink: #183d32;
-  --cashier-muted: #586d63;
-  --cashier-line: #dfe9e4;
+  --cashier-page: #f3f5f8;
+  --cashier-ink: #1f3655;
+  --cashier-muted: #5d6879;
+  --cashier-line: #e1e7ef;
   font-variant-numeric: tabular-nums;
   scroll-padding-block-start: 5.5rem;
 }
@@ -13,7 +13,7 @@ html:has(.cashier-shell) {
 }
 
 .cashier-sidebar {
-  background: linear-gradient(165deg, #123d32, #082e25);
+  background: linear-gradient(165deg, #1c3557, #122744);
   border-inline-end: 1px solid rgb(255 255 255 / 8%);
   border-right: 0;
 }
@@ -90,7 +90,7 @@ html:has(.cashier-shell) {
 }
 
 .cashier-page-heading > div > span {
-  color: #586d63;
+  color: #5d6879;
   font-size: 0.875rem;
   line-height: 1.6;
 }
@@ -101,8 +101,8 @@ html:has(.cashier-shell) {
   border-color: var(--cashier-line);
   border-radius: 18px;
   box-shadow:
-    0 2px 3px rgb(16 52 39 / 2%),
-    0 10px 28px rgb(16 52 39 / 4%);
+    0 2px 3px rgb(22 45 76 / 2%),
+    0 10px 28px rgb(22 45 76 / 4%);
 }
 
 .cashier-panel__heading {
@@ -118,18 +118,18 @@ html:has(.cashier-shell) {
 
 .cashier-panel__heading p,
 .cashier-summary-card span {
-  color: #586d63;
+  color: #5d6879;
   font-size: 0.78rem;
   line-height: 1.5;
 }
 
 .cashier-summary-card {
   padding: 1.3rem;
-  background: linear-gradient(145deg, #fff 75%, #f3faf6);
+  background: linear-gradient(145deg, #fff 75%, #f4f8fe);
 }
 
 .cashier-summary-card p {
-  color: #52685d;
+  color: #53637b;
   font-size: 0.8rem;
 }
 
@@ -154,7 +154,7 @@ html:has(.cashier-shell) {
 
 .cashier-table-wrap {
   min-width: 0;
-  scrollbar-color: #8caa98 #e9f0eb;
+  scrollbar-color: #8ba3c5 #eaeef5;
 }
 
 .cashier-table-wrap:focus-visible {
@@ -164,22 +164,22 @@ html:has(.cashier-shell) {
 
 .cashier-table th {
   padding: 0.95rem 1rem;
-  background: #f3f7f5;
-  color: #52685d;
+  background: #f4f6f9;
+  color: #53637b;
   font-size: 0.7rem;
   letter-spacing: 0.04em;
 }
 
 .cashier-table td {
   padding: 1rem;
-  color: #354d41;
+  color: #364861;
   font-size: 0.82rem;
   line-height: 1.5;
 }
 
 .cashier-table td small,
 .cashier-table-footer {
-  color: #5b7064;
+  color: #5b6b83;
   font-size: 0.73rem;
 }
 
@@ -202,8 +202,8 @@ html:has(.cashier-shell) {
 
 .cashier-view-button:hover:not(:disabled),
 .cashier-filter-button:hover {
-  background: #edf6f0;
-  border-color: #91b8a3;
+  background: #eef4fc;
+  border-color: #91afda;
 }
 
 .cashier-shell button:disabled {
@@ -218,11 +218,11 @@ html:has(.cashier-shell) {
 .pos-payment-modal input:focus-visible,
 .settings-form input:focus-visible {
   outline-offset: 2px;
-  border-color: #4d9c78;
+  border-color: #4189ea;
 }
 
 .pos-order-panel {
-  border-top: 3px solid #16815b;
+  border-top: 3px solid #1d6acd;
 }
 
 .inventory-form-note {
