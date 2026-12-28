@@ -195,9 +195,9 @@
     display: block;
     margin-bottom: 10px;
     padding: 12px 14px;
-    border: 1px solid #dfe3cf;
+    border: 1px solid #dbe1e8;
     border-radius: 14px;
-    background: #fffef8;
+    background: #fdfeff;
   }
 
   .cashier-shell .cashier-content table.cashier-table td,
@@ -218,7 +218,7 @@
     content: attr(data-label);
     flex: 0 0 auto;
     max-width: 45%;
-    color: #6a7b71;
+    color: #6d7785;
     font-size: 0.78rem;
     font-weight: 600;
     text-align: left;
