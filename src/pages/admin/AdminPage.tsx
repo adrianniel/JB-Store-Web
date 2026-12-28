@@ -124,7 +124,7 @@ function supplierNames(): string[] {
   }
 }
 const SETTINGS_KEY = 'jbstore_settings';
-type PharmacySettings = {
+type StoreSettings = {
   name: string;
   phone: string;
   address: string;
@@ -134,8 +134,8 @@ type PharmacySettings = {
   gcashNumber?: string;
   gcashQrUrl?: string;
 };
-const defaultSettings: PharmacySettings = {
-  name: 'Dagohoy Pharmacy',
+const defaultSettings: StoreSettings = {
+  name: 'JB STORE',
   phone: '',
   address: '',
   email: '',
@@ -188,7 +188,7 @@ export function AdminPage({ section }: { section: AdminSection }) {
   }, [section, supplierTab]);
   const [settingsTab, setSettingsTab] = useState<SettingsTab>('details');
   const { showToast, showSuccess } = useToast();
-  const [pharmacySettings, setPharmacySettings] = useState<PharmacySettings>(() =>
+  const [storeSettings, setStoreSettings] = useState<StoreSettings>(() =>
     loadLocalValue(SETTINGS_KEY, defaultSettings),
   );
   /** Settings › Opening hours, read from the server (the landing page shows the same). */
@@ -231,9 +231,7 @@ export function AdminPage({ section }: { section: AdminSection }) {
     setProducts(getInventory());
   }
   const restockThreshold =
-    Number(pharmacySettings.threshold) > 0
-      ? Number(pharmacySettings.threshold)
-      : getLowStockThreshold();
+    Number(storeSettings.threshold) > 0 ? Number(storeSettings.threshold) : getLowStockThreshold();
   const restockProducts = useMemo(
     () => products.filter((product) => !product.unregistered && product.stock <= restockThreshold),
     [products, restockThreshold],
@@ -378,7 +376,7 @@ export function AdminPage({ section }: { section: AdminSection }) {
     {
       key: 'details',
       icon: 'store',
-      title: 'Pharmacy details',
+      title: 'Store details',
       hint: 'Name and contact',
       tone: 'forest',
       about:
@@ -397,7 +395,7 @@ export function AdminPage({ section }: { section: AdminSection }) {
       key: 'alerts',
       icon: 'inventory',
       title: 'Stock alerts',
-      hint: `Low stock at ${pharmacySettings.threshold || '—'} or below`,
+      hint: `Low stock at ${storeSettings.threshold || '—'} or below`,
       tone: 'amber',
       about: 'A product is marked low stock when its count is this number or below.',
     },
@@ -405,9 +403,9 @@ export function AdminPage({ section }: { section: AdminSection }) {
       key: 'gcash',
       icon: 'phone',
       title: 'GCash payment',
-      hint: pharmacySettings.gcashNumber ? 'Number is set' : 'Number not set',
+      hint: storeSettings.gcashNumber ? 'Number is set' : 'Number not set',
       tone: 'blue',
-      alert: !pharmacySettings.gcashNumber,
+      alert: !storeSettings.gcashNumber,
       about: 'The GCash number and QR the cashier shows the customer at checkout.',
     },
   ];
@@ -415,23 +413,23 @@ export function AdminPage({ section }: { section: AdminSection }) {
   async function saveSettings() {
     try {
       const saved = await saveStoreSettings({
-        name: pharmacySettings.name,
-        address: pharmacySettings.address,
-        phone: pharmacySettings.phone,
-        email: pharmacySettings.email ?? '',
-        businessHours: pharmacySettings.businessHours ?? '',
+        name: storeSettings.name,
+        address: storeSettings.address,
+        phone: storeSettings.phone,
+        email: storeSettings.email ?? '',
+        businessHours: storeSettings.businessHours ?? '',
         // The server stores the week and the public page reads it from there.
         openingHours: hours.map((row) => ({
           day: row.day,
           opensAt: row.open ? row.opensAt : null,
           closesAt: row.open ? row.closesAt : null,
         })),
-        lowStockThreshold: Number(pharmacySettings.threshold),
-        gcashNumber: pharmacySettings.gcashNumber ?? '',
-        gcashQrUrl: pharmacySettings.gcashQrUrl ?? '',
+        lowStockThreshold: Number(storeSettings.threshold),
+        gcashNumber: storeSettings.gcashNumber ?? '',
+        gcashQrUrl: storeSettings.gcashQrUrl ?? '',
       });
       cacheSettings(saved);
-      setPharmacySettings(loadLocalValue(SETTINGS_KEY, defaultSettings));
+      setStoreSettings(loadLocalValue(SETTINGS_KEY, defaultSettings));
       showSuccess({ title: 'Settings saved', message: 'The store details are up to date.' });
     } catch (caught) {
       showToast(caught instanceof Error ? caught.message : 'Could not save the settings.', 'error');
@@ -852,7 +850,7 @@ export function AdminPage({ section }: { section: AdminSection }) {
               title={supplierTab === 'list' ? 'Supplier list' : 'Archived suppliers'}
               about={
                 supplierTab === 'list'
-                  ? 'Everyone the pharmacy buys stock from.'
+                  ? 'Everyone the store buys stock from.'
                   : 'Suppliers no longer used. Restore one to pick it again when stock is delivered.'
               }
             >
@@ -1006,29 +1004,29 @@ export function AdminPage({ section }: { section: AdminSection }) {
               {settingsTab === 'details' && (
                 <>
                   <label>
-                    Pharmacy name
+                    Store name
                     <input
-                      value={pharmacySettings.name}
+                      value={storeSettings.name}
                       onChange={(event) =>
-                        setPharmacySettings({ ...pharmacySettings, name: event.target.value })
+                        setStoreSettings({ ...storeSettings, name: event.target.value })
                       }
                     />
                   </label>
                   <label>
                     Contact number
                     <input
-                      value={pharmacySettings.phone}
+                      value={storeSettings.phone}
                       onChange={(event) =>
-                        setPharmacySettings({ ...pharmacySettings, phone: event.target.value })
+                        setStoreSettings({ ...storeSettings, phone: event.target.value })
                       }
                     />
                   </label>
                   <label>
                     Address
                     <input
-                      value={pharmacySettings.address}
+                      value={storeSettings.address}
                       onChange={(event) =>
-                        setPharmacySettings({ ...pharmacySettings, address: event.target.value })
+                        setStoreSettings({ ...storeSettings, address: event.target.value })
                       }
                     />
                   </label>
@@ -1036,11 +1034,11 @@ export function AdminPage({ section }: { section: AdminSection }) {
                     Email
                     <input
                       type="email"
-                      value={pharmacySettings.email ?? ''}
+                      value={storeSettings.email ?? ''}
                       onChange={(event) =>
-                        setPharmacySettings({ ...pharmacySettings, email: event.target.value })
+                        setStoreSettings({ ...storeSettings, email: event.target.value })
                       }
-                      placeholder="Pharmacy email address"
+                      placeholder="Store email address"
                     />
                   </label>
                 </>
@@ -1096,9 +1094,9 @@ export function AdminPage({ section }: { section: AdminSection }) {
                   <input
                     type="number"
                     min="1"
-                    value={pharmacySettings.threshold}
+                    value={storeSettings.threshold}
                     onChange={(event) =>
-                      setPharmacySettings({ ...pharmacySettings, threshold: event.target.value })
+                      setStoreSettings({ ...storeSettings, threshold: event.target.value })
                     }
                   />
                 </label>
@@ -1113,10 +1111,10 @@ export function AdminPage({ section }: { section: AdminSection }) {
                     GCash number
                     <input
                       inputMode="tel"
-                      value={pharmacySettings.gcashNumber ?? ''}
+                      value={storeSettings.gcashNumber ?? ''}
                       onChange={(event) =>
-                        setPharmacySettings({
-                          ...pharmacySettings,
+                        setStoreSettings({
+                          ...storeSettings,
                           gcashNumber: event.target.value,
                         })
                       }
@@ -1127,9 +1125,9 @@ export function AdminPage({ section }: { section: AdminSection }) {
                     GCash QR image URL
                     <input
                       type="url"
-                      value={pharmacySettings.gcashQrUrl ?? ''}
+                      value={storeSettings.gcashQrUrl ?? ''}
                       onChange={(event) =>
-                        setPharmacySettings({ ...pharmacySettings, gcashQrUrl: event.target.value })
+                        setStoreSettings({ ...storeSettings, gcashQrUrl: event.target.value })
                       }
                       placeholder="https://…"
                     />
