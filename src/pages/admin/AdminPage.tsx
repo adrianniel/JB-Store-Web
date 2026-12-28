@@ -637,9 +637,11 @@ export function AdminPage({ section }: { section: AdminSection }) {
                               {product.unregistered ? '—' : product.stock}
                               {product.loosePieces ? (
                                 <small className="product-piece-note">
-                                  + {product.loosePieces} loose{' '}
-                                  {(product.pieceName || 'piece').toLowerCase()}
-                                  {product.loosePieces === 1 ? '' : 's'}
+                                  +{' '}
+                                  {unitCount(
+                                    product.loosePieces,
+                                    `loose ${product.pieceName || 'piece'}`,
+                                  )}
                                 </small>
                               ) : null}
                             </td>
