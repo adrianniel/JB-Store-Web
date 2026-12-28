@@ -456,7 +456,7 @@ export function AdminPage({ section }: { section: AdminSection }) {
                   <ScanInput
                     value={query}
                     onChange={setQuery}
-                    placeholder="Search a name, generic, brand, or scan the barcode"
+                    placeholder="Search a name, brand, or scan the barcode"
                     inputProps={{ 'aria-label': 'Search or scan a product' }}
                     onEnter={(code) => {
                       // A scanned barcode opens that product, or New product when it is new.
@@ -1276,7 +1276,7 @@ function InventoryForm({
   const countEditable = !withOpening && Boolean(product?.needsPrice);
   /**
    * No barcode (cotton, bandages, loose items): only name, cost and selling price are needed;
-   * generic, category, supplier, batch and expiry are optional.
+   * details, category, supplier, batch and expiry are optional.
    */
   const [noBarcode, setNoBarcode] = useState(Boolean(product?.noBarcode));
   const [supplier, setSupplier] = useState('');
@@ -1335,7 +1335,7 @@ function InventoryForm({
         setLookupNote(
           `Details filled in${
             found.strength ? ` (strength ${found.strength})` : ''
-          }. Check the name and add the generic name before saving.`,
+          }. Check the details before saving.`,
         );
       } else if (result.status === 'in_catalog') {
         setLookupNote('');
@@ -1502,7 +1502,7 @@ function InventoryForm({
         </h2>
         <p className="inventory-form-note">
           {isNew
-            ? 'For a medicine or item that is not in the list yet.'
+            ? 'For an item that is not in the list yet.'
             : registering
               ? 'Sold at the Sales Counter before it was on the list. Check the details, then fill in what is missing: cost, units on the shelf now, batch number and expiry date.'
               : 'Change the details and prices.'}
@@ -1628,15 +1628,15 @@ function InventoryForm({
               <input
                 value={name}
                 onChange={(event) => setName(event.target.value)}
-                placeholder="e.g. Biogesic 500mg"
+                placeholder="e.g. Sardines 155 g"
               />
             </label>
             <label>
-              Generic / brand (optional)
+              Brand / details (optional)
               <input
                 value={detail}
                 onChange={(event) => setDetail(event.target.value)}
-                placeholder="e.g. Paracetamol / Unilab"
+                placeholder="e.g. In tomato sauce"
               />
             </label>
             <label>

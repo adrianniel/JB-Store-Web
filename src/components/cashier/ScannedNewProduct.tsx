@@ -132,11 +132,11 @@ export function ScannedNewProduct({
                 </select>
               </label>
               <label className="is-wide">
-                Generic / brand
+                Brand / details
                 <input
                   value={detail}
                   onChange={(event) => setDetail(event.target.value)}
-                  placeholder="e.g. Paracetamol / Unilab"
+                  placeholder="e.g. In tomato sauce"
                 />
               </label>
               <label className="is-wide pos-new-product__price">
