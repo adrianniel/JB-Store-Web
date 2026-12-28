@@ -1847,7 +1847,12 @@ function InventoryForm({
             </>
           ) : (
             <p className="product-form__stock">
-              <strong>{unitCount(product.stock, product.unit)} on hand</strong>
+              <strong>
+                {unitCount(product.stock, product.unit)} on hand
+                {product.loosePieces
+                  ? ` + ${unitCount(product.loosePieces, `loose ${product.pieceName || 'piece'}`)}`
+                  : ''}
+              </strong>
               <span>
                 To change the stock, use Receive stock (a delivery) or Adjustments (damaged, missing
                 or a recount) in the Stock control center, so every change is recorded.
