@@ -719,7 +719,7 @@
   grid-template-columns: 1fr 1fr;
 }
 
-/* Pharmacy operations refresh */
+/* Workspace refresh */
 .cashier-shell {
   --cashier-sidebar: 258px;
   --cashier-green: #0b4da2;
