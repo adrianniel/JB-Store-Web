@@ -12,7 +12,7 @@ import { useToast } from '../toast';
 const TEMPLATE_HEADERS = [
   'Barcode',
   'Product name',
-  'Generic / brand',
+  'Brand / details',
   'Category',
   'Unit',
   'Selling price',
@@ -24,14 +24,14 @@ const TEMPLATE_HEADERS = [
 
 const TEMPLATE_EXAMPLE = [
   '4800016642012',
-  'Biogesic 500mg',
-  'Paracetamol / Unilab',
-  'Pain & fever',
-  'Tablet',
-  '5.50',
-  '3.60',
+  'Sardines 155 g',
+  'In tomato sauce',
+  'Canned goods',
+  'Piece',
+  '28.00',
+  '21.00',
   '100',
-  'BGC-250114',
+  'SRD-250114',
   '2027-12-31',
 ];
 
@@ -39,7 +39,7 @@ const TEMPLATE_EXAMPLE = [
 const HEADER_ALIASES: Record<keyof ImportRow | 'generic' | 'brand', string[]> = {
   barcode: ['barcode', 'sku', 'upc', 'ean', 'code', 'itemcode'],
   name: ['productname', 'name', 'product', 'item', 'itemname'],
-  detail: ['genericbrand', 'detail', 'description'],
+  detail: ['branddetails', 'genericbrand', 'detail', 'description'],
   generic: ['generic', 'genericname'],
   brand: ['brand', 'brandname', 'manufacturer'],
   category: ['category'],
