@@ -1166,6 +1166,7 @@
 
 .product-import__table td small {
   display: block;
+  white-space: normal;
   color: #6d7785;
 }
 
