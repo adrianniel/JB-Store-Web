@@ -1,5 +1,5 @@
 import { unitCount } from '../data/quantity';
-import { rankProducts } from '../data/productSearch';
+import { clearBest, exactName, rankProducts } from '../data/productSearch';
 import { useId, useRef, useState, type InputHTMLAttributes, type KeyboardEvent } from 'react';
 import type { InventoryProduct } from '../data/inventoryStore';
 
@@ -115,9 +115,11 @@ export function ProductPicker({
 
   function enter(code: string) {
     if (!code) return;
-    const exact = products.find((product) => product.barcode === code);
+    const exact =
+      products.find((product) => product.barcode === code) ??
+      exactName(products, code) ??
+      clearBest(rankProducts(products, code));
     if (exact) return choose(exact);
-    if (matches.length === 1) return choose(matches[0]);
     setNotFound(code);
   }
 

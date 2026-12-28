@@ -103,6 +103,10 @@ export function rankProducts<T extends Searchable>(products: T[], query: string)
   );
 }
 
+/** The product with exactly this name (loose items are typed, they have no barcode to scan). */
+export const exactName = <T extends Searchable>(products: T[], typed: string) =>
+  products.find((item) => item.product.toLowerCase() === typed.trim().toLowerCase());
+
 /** The product Enter should add: the only result, or the only one matching every word. */
 export function clearBest<T>(hits: SearchHit<T>[]): T | undefined {
   if (hits.length === 1) return hits[0].product;
