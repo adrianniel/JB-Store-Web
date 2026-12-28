@@ -2,7 +2,8 @@ import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from 're
 import { CashierIcon } from '../cashier/CashierIcon';
 import { ProductPicker } from '../ScanInput';
 import { ExpiryInput, UNFINISHED_EXPIRY, UNFINISHED_EXPIRY_MESSAGE } from '../ExpiryInput';
-import { getInventory, UNITS } from '../../data/inventoryStore';
+import { canExpire, getInventory, UNITS } from '../../data/inventoryStore';
+import { isMeasured, plural, quantityHint, readQuantity, unitCount } from '../../data/quantity';
 import type { InventoryProduct } from '../../data/inventoryStore';
 import {
   InventoryBatch,
@@ -23,6 +24,7 @@ import {
 import {
   PieceSaleFields,
   pieceSettingChanged,
+  pieceSettingFor,
   pieceSettingOf,
   readPieceSetting,
   type PieceSetting,
@@ -47,15 +49,9 @@ type PanelKey =
 /** A delivery just saved, for the "Delivery received" popup. */
 type Received = { product: string; units: string; notes: string[] };
 
-/** Box → Boxes, Sachet → Sachets. */
-const plural = (word: string) => (/(x|s|ch|sh)$/i.test(word) ? `${word}es` : `${word}s`);
-
-/** Stock of a barcoded product received without its batch number (TBD- or NO-BATCH). */
-const needsDetails = (batch: InventoryBatch) =>
-  batch.stock > 0 &&
-  batch.barcode !== '' &&
-  !batch.barcode.startsWith('NB-') &&
-  (batch.lot === 'NO-BATCH' || batch.lot.startsWith('TBD-'));
+/** Food and drinks on the shelf with no expiry date yet. Nails and paint are never asked for. */
+const needsExpiry = (batch: InventoryBatch, category?: string) =>
+  batch.stock > 0 && !batch.expiry && batch.lot === 'NO-BATCH' && canExpire(category);
 
 type StockControlCenterProps = {
   products: InventoryProduct[];
@@ -220,9 +216,10 @@ export function StockControlCenter({
         movement.kind === 'Damaged' ||
         movement.kind === 'Customer return',
     );
+    const categoryOf = new Map(products.map((product) => [product.barcode, product.category]));
     return {
       allBatches,
-      needsDetails: allBatches.filter(needsDetails),
+      needsExpiry: allBatches.filter((batch) => needsExpiry(batch, categoryOf.get(batch.barcode))),
       lots,
       expired,
       soon,
@@ -271,17 +268,16 @@ export function StockControlCenter({
       count: data.receivedToday.length,
       hint: 'Deliveries today',
       about:
-        'Record a supplier delivery. Each delivery adds units to the shelf and saves its batch number and expiry date.',
+        'Record a supplier delivery. Each delivery adds units to the shelf and keeps its cost, and its expiry date if it has one.',
     },
     {
       key: 'details',
       icon: 'batches',
-      title: 'Needs details',
-      count: data.needsDetails.length,
-      hint: 'Batch number to fill in',
-      alert: data.needsDetails.length > 0,
+      title: 'Expiry to add',
+      count: data.needsExpiry.length,
+      hint: 'Food with no expiry date',
       about:
-        'Stock received without its batch number. When you have time, copy the batch number and expiry date from the box.',
+        'Canned goods, drinks, snacks and cooking needs received without an expiry date. Add it when you have time, so Expiry check can warn you. Hardware is never listed here.',
     },
     {
       key: 'expiry',
@@ -536,7 +532,7 @@ export function StockControlCenter({
         )}
 
         {active === 'details' && (
-          <NeedsDetails batches={data.needsDetails} onSaved={handleStockSaved} />
+          <ExpiryToAdd batches={data.needsExpiry} onSaved={handleStockSaved} />
         )}
 
         {active === 'expiry' && (
@@ -821,10 +817,10 @@ const peso = (amount: number) =>
   new Intl.NumberFormat('en-PH', { style: 'currency', currency: 'PHP' }).format(amount);
 
 /**
- * Needs details: stock received without its batch number. Fill in copies the batch number and
- * expiry from the box; the server keeps the ledger as it is.
+ * Expiry to add: food and drinks received without an expiry date. The batch number may be
+ * filled in too, if the box has one; the server keeps the ledger as it is.
  */
-function NeedsDetails({ batches, onSaved }: { batches: InventoryBatch[]; onSaved: () => void }) {
+function ExpiryToAdd({ batches, onSaved }: { batches: InventoryBatch[]; onSaved: () => void }) {
   const { showToast, showSuccess } = useToast();
   const [open, setOpen] = useState<InventoryBatch | null>(null);
   const [lot, setLot] = useState('');
@@ -841,17 +837,17 @@ function NeedsDetails({ batches, onSaved }: { batches: InventoryBatch[]; onSaved
     event.preventDefault();
     if (!open || saving) return;
     const code = lot.trim().toUpperCase();
-    if (!code) {
-      showToast('Enter the batch number printed on the box.', 'error');
-      return;
-    }
     if (expiry === UNFINISHED_EXPIRY) {
       showToast(UNFINISHED_EXPIRY_MESSAGE, 'error');
       return;
     }
+    if (!expiry) {
+      showToast('Enter the expiry date.', 'error');
+      return;
+    }
     setSaving(true);
     try {
-      await fillLotDetails(Number(open.id), { lot: code, expiry: expiry || undefined });
+      await fillLotDetails(Number(open.id), { lot: code || undefined, expiry });
       await syncAfterStockChange();
     } catch (caught) {
       showToast(caught instanceof Error ? caught.message : 'Could not save the details.', 'error');
@@ -859,7 +855,10 @@ function NeedsDetails({ batches, onSaved }: { batches: InventoryBatch[]; onSaved
     } finally {
       setSaving(false);
     }
-    showSuccess({ title: 'Batch details saved', message: `${open.product}: batch ${code}.` });
+    showSuccess({
+      title: 'Expiry date saved',
+      message: `${open.product} expires ${shortDate(expiry)}.`,
+    });
     setOpen(null);
     onSaved();
   }
@@ -867,7 +866,7 @@ function NeedsDetails({ batches, onSaved }: { batches: InventoryBatch[]; onSaved
   if (!batches.length) {
     return (
       <p className="stock-index__empty">
-        Every delivery has its batch number. Stock received without one shows here.
+        All food and drinks on the shelf have an expiry date. Stock received without one shows here.
       </p>
     );
   }
@@ -882,23 +881,22 @@ function NeedsDetails({ batches, onSaved }: { batches: InventoryBatch[]; onSaved
           </p>
           <div className="stock-index__form-grid">
             <label>
-              Batch number
+              Expiry date
+              <ExpiryInput value={expiry} onChange={setExpiry} />
+            </label>
+            <label>
+              Batch number (optional)
               <input
                 value={lot}
                 onChange={(event) => setLot(cleanBatch(event.target.value))}
-                placeholder="e.g. BGC-250114"
+                placeholder="e.g. LOT-2501"
                 title="Letters, numbers and - only"
-                autoFocus
               />
-            </label>
-            <label>
-              Expiry date (optional)
-              <ExpiryInput value={expiry} onChange={setExpiry} />
             </label>
           </div>
           <div className="stock-index__actions">
             <button className="stock-index__action" type="submit" disabled={saving}>
-              {saving ? 'Saving…' : 'Save details'}
+              {saving ? 'Saving…' : 'Save expiry date'}
             </button>
             <button className="cashier-view-button" type="button" onClick={() => setOpen(null)}>
               Cancel
@@ -912,8 +910,7 @@ function NeedsDetails({ batches, onSaved }: { batches: InventoryBatch[]; onSaved
             <th>Product</th>
             <th>On hand</th>
             <th>Received</th>
-            <th>Expiry</th>
-            <th>Fill in</th>
+            <th>Add</th>
           </tr>
         </thead>
         <tbody>
@@ -924,14 +921,13 @@ function NeedsDetails({ batches, onSaved }: { batches: InventoryBatch[]; onSaved
               </td>
               <td>{batch.stock}</td>
               <td>{batch.receivedAt ? shortDateTime(batch.receivedAt) : '—'}</td>
-              <td>{batch.expiry ? shortDate(batch.expiry) : 'Not set'}</td>
               <td>
                 <button
                   className="cashier-primary-action"
                   type="button"
                   onClick={() => start(batch)}
                 >
-                  Fill in
+                  Add expiry
                 </button>
               </td>
             </tr>
@@ -1018,7 +1014,7 @@ function ReceiveForm({
   const currentPrice = priceValue(products.find((item) => item.barcode === barcode)?.price);
   const costValue = Number(cost);
   const sellingValue = Number(selling);
-  const qtyValue = Number(quantity);
+  const qtyValue = readQuantity(quantity, unit) ?? 0;
   const hasCost = cost.trim() !== '' && Number.isFinite(costValue) && costValue > 0;
   const hasSelling = selling.trim() !== '' && Number.isFinite(sellingValue) && sellingValue > 0;
   const profit = hasCost && hasSelling ? sellingValue - costValue : null;
@@ -1044,18 +1040,19 @@ function ReceiveForm({
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (saving) return;
-    const qty = Number(quantity);
+    const qty = readQuantity(quantity, unit);
     const product = getInventory().find((item) => item.barcode === barcode);
     if (!product?.id) {
       showToast('Pick the product that arrived.', 'error');
       return;
     }
-    if (!Number.isInteger(qty) || qty <= 0) {
-      showToast('Enter how many units arrived, as a whole number.', 'error');
+    if (qty === null) {
+      showToast(`Enter how many ${plural(unitName)} arrived: ${quantityHint(unit)}.`, 'error');
       return;
     }
     // Only the product and the units are needed. Blank (or ₱0) cost and price are set later on
-    // the product (Needs cost / Needs price); a blank batch is filled in under Needs details.
+    // the product (Needs cost / Needs price); food without
+    // an expiry date is listed under Expiry to add.
     if (cost.trim() !== '' && !Number.isFinite(costValue)) {
       showToast('Type the cost as a number, like 8.75, or leave it blank.', 'error');
       return;
@@ -1088,7 +1085,8 @@ function ReceiveForm({
     const newPrice = Math.round(sellingValue * 100) / 100;
     const priceChanged = hasSelling && Math.abs(newPrice - priceValue(product.price)) >= 0.005;
     const lotCode = lot.trim().toUpperCase();
-    const pieceFields = readPieceSetting(pieces);
+    const piecesNow = pieceSettingFor(pieces, unit);
+    const pieceFields = readPieceSetting(piecesNow);
     if (typeof pieceFields === 'string') {
       showToast(pieceFields, 'error');
       return;
@@ -1099,7 +1097,7 @@ function ReceiveForm({
       // Sold per and selling by piece are settings of the product: saved on it first.
       const productChanges = {
         ...(unit !== product.unit ? { unit } : {}),
-        ...(pieceSettingChanged(pieces, product) ? pieceFields : {}),
+        ...(pieceSettingChanged(piecesNow, product) ? pieceFields : {}),
       };
       if (Object.keys(productChanges).length) await updateProduct(product.id, productChanges);
       // The server saves the delivery, the lot and the ledger entry together.
@@ -1130,14 +1128,14 @@ function ReceiveForm({
     const noPrice = !priceChanged && !priceValue(product.price);
     onSaved({
       product: product.product,
-      units: `${qty} ${unitName}${qty === 1 ? '' : 's'}`,
+      units: unitCount(qty, unit),
       notes: [
-        lotCode
-          ? `Batch ${lotCode}`
-          : product.noBarcode
-            ? ''
-            : 'No batch number yet: fill it in under Needs details',
-        expiry ? `Expires ${shortDate(expiry)}` : '',
+        lotCode ? `Batch ${lotCode}` : '',
+        expiry
+          ? `Expires ${shortDate(expiry)}`
+          : canExpire(product.category)
+            ? 'No expiry date yet: add it under Expiry to add'
+            : '',
         unitCost !== undefined ? `Cost ${peso(unitCost)} each` : 'Cost not set yet',
         priceChanged ? `This batch sells at ${peso(newPrice)}` : '',
         noPrice ? 'No selling price yet: find it under Needs price' : '',
@@ -1162,8 +1160,8 @@ function ReceiveForm({
     <form className="stock-index__form" onSubmit={submit}>
       <p className="stock-index__form-title">
         Only the product and the units received are needed. Everything else can be left blank and
-        filled in later: a missing batch number or expiry under Needs details, a missing selling
-        price under Needs price.
+        filled in later: the expiry date of food under Expiry to add, a missing selling price under
+        Needs price.
       </p>
       <div className="stock-index__form-grid">
         <label className="receive-product">
@@ -1210,12 +1208,12 @@ function ReceiveForm({
           {picked ? `${plural(unit)} received` : 'Units received'}
           <input
             type="number"
-            min="1"
-            step="1"
+            min="0"
+            step={isMeasured(unit) ? '0.001' : '1'}
             required
             value={quantity}
             onChange={(event) => setQuantity(event.target.value)}
-            placeholder="e.g. 100"
+            placeholder={isMeasured(unit) ? 'e.g. 25.5' : 'e.g. 100'}
           />
         </label>
         <label>
@@ -1249,7 +1247,7 @@ function ReceiveForm({
           <input
             value={lot}
             onChange={(event) => setLot(cleanBatch(event.target.value))}
-            placeholder="e.g. BGC-250114"
+            placeholder="e.g. LOT-2501"
             title="Letters, numbers and - only"
           />
         </label>
@@ -1452,13 +1450,16 @@ export function StockWriteOffForm({
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (saving) return;
-    const qty = Number(quantity);
+    const qty = readQuantity(quantity, product?.unit);
     if (!product?.id) {
       showToast('Pick a product first.', 'error');
       return;
     }
-    if (!Number.isInteger(qty) || qty <= 0) {
-      showToast('Enter how many units, as a whole number.', 'error');
+    if (qty === null) {
+      showToast(
+        `Enter how many ${plural(product.unit.toLowerCase())}: ${quantityHint(product.unit)}.`,
+        'error',
+      );
       return;
     }
     if (!reason.trim()) {
@@ -1495,7 +1496,7 @@ export function StockWriteOffForm({
     showSuccess({
       title: isReturn ? 'Return saved' : 'Stock updated',
       message: isReturn
-        ? `${qty} unit(s) of ${product.product} returned to the supplier.`
+        ? `${product.product}: ${unitCount(qty, product.unit)} returned to the supplier.`
         : `${change > 0 ? '+' : ''}${change} ${product.product} (${adds ? 'added' : 'taken out'}).`,
     });
     onSaved();
@@ -1550,11 +1551,12 @@ export function StockWriteOffForm({
           </select>
         </label>
         <label>
-          {adds ? 'Units to add' : isReturn ? 'Units going back' : 'Units to take out'}
+          {product ? plural(product.unit) : 'Units'}{' '}
+          {adds ? 'to add' : isReturn ? 'going back' : 'to take out'}
           <input
             type="number"
-            min="1"
-            step="1"
+            min="0"
+            step={isMeasured(product?.unit) ? '0.001' : '1'}
             required
             value={quantity}
             onChange={(event) => setQuantity(event.target.value)}
@@ -1572,7 +1574,7 @@ export function StockWriteOffForm({
                 ? 'e.g. Batch expired, supplier agreed to take it back'
                 : type === 'customer-return'
                   ? 'e.g. Unopened box, from sale JB-123456'
-                  : 'e.g. 3 blister packs crushed in storage'
+                  : 'e.g. 3 cans dented, 1 sack wet'
             }
           />
         </label>

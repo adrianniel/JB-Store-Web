@@ -11,7 +11,7 @@ const shortDate = (date: string) =>
     ? new Intl.DateTimeFormat('en-PH', { dateStyle: 'medium' }).format(new Date(`${date}T12:00:00`))
     : 'No expiry';
 
-const lotName = (lot: string) => (lot.startsWith('TBD-') ? 'No batch no. yet' : lot);
+const lotName = (lot: string) => (lot === 'NO-BATCH' ? 'No batch no.' : lot);
 
 /**
  * The batches of one product, under its row in the product list: how many units each has,
