@@ -1198,7 +1198,7 @@ function SupplierForm({
           autoFocus
           value={name}
           onChange={(event) => setName(event.target.value)}
-          placeholder="e.g. Unilab, Inc."
+          placeholder="e.g. Sample Grocery Supply"
         />
       </label>
       <label>
