@@ -123,11 +123,6 @@
   letter-spacing: 0.01em;
 }
 
-.cashier-shell.is-themed :where(.cashier-sidebar__brand small) {
-  color: #c9dfff;
-  letter-spacing: 0.16em;
-}
-
 .cashier-shell.is-themed :where(.cashier-nav-group > p) {
   color: rgb(245 248 251 / 48%);
   font-size: 0.64rem;

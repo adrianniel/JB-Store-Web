@@ -88,13 +88,6 @@
 .cashier-sidebar.is-collapsed .cashier-sidebar__workspace {
   display: none;
 }
-.cashier-sidebar__brand img {
-  width: 40px;
-  height: 40px;
-  flex: 0 0 auto;
-  object-fit: contain;
-  filter: brightness(0) invert(1);
-}
 .cashier-sidebar__brand > span {
   display: grid;
   gap: 1px;
@@ -105,12 +98,6 @@
   font-style: italic;
   letter-spacing: 0.02em;
   text-transform: uppercase;
-}
-.cashier-sidebar__brand small {
-  color: #9ac4ff;
-  font-size: 0.57rem;
-  font-weight: 750;
-  letter-spacing: 0.16em;
 }
 .cashier-sidebar__nav {
   flex: 1;
@@ -747,12 +734,6 @@
 .cashier-sidebar {
   background: #0b3f80;
   border-right: 0;
-}
-.cashier-sidebar__brand img {
-  width: 36px;
-  height: 36px;
-  filter: none;
-  border-radius: 10px;
 }
 .cashier-header {
   min-height: 72px;
@@ -1597,10 +1578,6 @@
 /* Sidebar: landing blue, roomier rows */
 .cashier-sidebar {
   background: linear-gradient(180deg, #0b4da2, #183966);
-}
-.cashier-sidebar__brand small {
-  color: #cde2ff;
-  font-size: 0.68rem;
 }
 .cashier-nav-group > p {
   color: rgb(239 246 255 / 62%);

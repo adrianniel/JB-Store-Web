@@ -1,8 +1,8 @@
 import { NavLink, useNavigate } from 'react-router-dom';
-import pharmacyLogo from '../../assets/logo.png';
 import { ADMIN_NAV_ITEMS, CASHIER_NAV_ITEMS } from '../../constants/navigation';
 import { getCurrentAccount, getWorkspaceProfile, signOut } from '../../data/accountStore';
 import { useStoreStatusRefresh } from '../../data/useStoreStatusRefresh';
+import { BrandTag } from '../landing/BrandMark';
 import { CashierIcon } from './CashierIcon';
 
 interface CashierSidebarProps {
@@ -42,10 +42,9 @@ export function CashierSidebar({
         className={`cashier-sidebar${collapsed ? ' is-collapsed' : ''}${mobileOpen ? ' is-mobile-open' : ''}`}
       >
         <div className="cashier-sidebar__brand">
-          <img src={pharmacyLogo} alt="" />
+          <BrandTag />
           <span>
-            <strong>Dagohoy</strong>
-            <small>PHARMACY</small>
+            <strong>STORE</strong>
           </span>
         </div>
         <p className="cashier-sidebar__workspace">{workspaceLabel}</p>

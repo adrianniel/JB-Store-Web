@@ -71,18 +71,27 @@ body:has(.cashier-shell) {
   border-color: var(--hm-sidebar-line);
 }
 
-.cashier-sidebar__brand img {
-  filter: brightness(0) invert(1);
+/* The landing page's logo in reverse: white tag, blue letters. */
+.cashier-sidebar__brand svg {
+  flex: none;
+  width: 3.1rem;
+  fill: #fff;
+}
+
+.cashier-sidebar__brand text {
+  fill: var(--hm-accent);
+  font-size: 23px;
+}
+
+.cashier-sidebar__brand :is(text, strong) {
+  font-family: 'Archivo', 'Segoe UI', sans-serif;
+  font-stretch: 112%;
+  font-weight: 800;
 }
 
 .cashier-sidebar__brand strong {
   color: var(--hm-sidebar-text);
   font-style: normal;
-  letter-spacing: normal;
-}
-
-.cashier-sidebar__brand small {
-  color: var(--hm-sidebar-muted);
   letter-spacing: normal;
 }
 
