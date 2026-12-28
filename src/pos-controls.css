@@ -2881,6 +2881,19 @@
   .product-form__grid--three {
     grid-template-columns: minmax(0, 1fr);
   }
+
+  /* Three buttons do not fit side by side: Save gets its own full line. */
+  .product-form__actions {
+    flex-wrap: wrap;
+  }
+
+  .product-form__actions > button {
+    flex: 1 1 auto;
+  }
+
+  .product-form__actions > .product-form__save {
+    flex-basis: 100%;
+  }
 }
 
 .product-form__grid > label {
