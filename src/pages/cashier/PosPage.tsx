@@ -325,7 +325,6 @@ export function CashierPosPage() {
       return { number: '', qrUrl: '' };
     }
   });
-  const [expandedProduct, setExpandedProduct] = useState<CatalogProduct | null>(null);
   const [selectedLine, setSelectedLine] = useState<string | null>(null);
   /** A scanned barcode that is not on the product list: the new-product popup is open. */
   const [newScan, setNewScan] = useState('');
@@ -626,7 +625,6 @@ export function CashierPosPage() {
     setAddPulse((count) => count + 1);
     playSound('tap');
     setQuery('');
-    setExpandedProduct(null);
     window.requestAnimationFrame(() =>
       document.querySelector<HTMLInputElement>('input[name="product-search"]')?.focus(),
     );
