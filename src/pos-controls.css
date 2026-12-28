@@ -1522,7 +1522,7 @@
   align-self: flex-start;
   font-size: 0.95rem;
   font-weight: 700;
-  color: #13322a;
+  color: #082f5e;
   cursor: pointer;
 }
 
@@ -1533,7 +1533,7 @@
   min-height: 0;
   margin: 0;
   padding: 0;
-  accent-color: #176246;
+  accent-color: #0b4da2;
   color-scheme: light;
   cursor: pointer;
 }
@@ -1543,8 +1543,8 @@
   margin-top: auto;
   border: 0;
   border-radius: 10px;
-  background: #176246;
-  color: #fffdf1;
+  background: #0b4da2;
+  color: #fbfdff;
   font: inherit;
   font-size: 1.05rem;
   font-weight: 800;
@@ -1553,13 +1553,13 @@
 }
 
 .pos-pay__submit:hover:not(:disabled) {
-  background: #11513a;
+  background: #0c4286;
 }
 
 .cashier-shell .pos-pay__submit:disabled {
   opacity: 1;
-  background: #d9dfd3;
-  color: #8a978f;
+  background: #d5dde8;
+  color: #8c949f;
   cursor: not-allowed;
 }
 
@@ -1568,13 +1568,13 @@
   min-height: 1.2em;
   font-size: 0.8rem;
   text-align: center;
-  color: #6a7b71;
+  color: #6d7785;
 }
 
 .pos-pay__method:focus-visible,
 .pos-pay__quick button:focus-visible,
 .pos-pay__submit:focus-visible {
-  outline: 3px solid #23a26b;
+  outline: 3px solid #3d88ee;
   outline-offset: 2px;
 }
 
@@ -1604,7 +1604,7 @@
   max-width: none;
   max-height: calc(100dvh - 2rem);
   overflow-y: auto;
-  background: #e9ecdf;
+  background: #e6ebef;
 }
 
 .pos-done {
@@ -1624,13 +1624,13 @@
 
 .pos-done__check strong {
   font-size: 1.15rem;
-  color: #13322a;
+  color: #082f5e;
 }
 
 .pos-done__change {
   font-size: 0.95rem;
   font-weight: 700;
-  color: #176246;
+  color: #0b4da2;
 }
 
 .pos-done__badge {
@@ -1639,7 +1639,7 @@
   width: 3.4rem;
   height: 3.4rem;
   border-radius: 50%;
-  background: #1f9a63;
+  background: #3681e6;
   color: #fff;
   animation: pos-done-pop 260ms cubic-bezier(0.2, 1.4, 0.4, 1) both;
 }
@@ -1768,7 +1768,7 @@
   line-height: 1.4;
   box-shadow:
     0 1px 2px rgba(0, 0, 0, 0.08),
-    0 8px 18px rgba(19, 50, 42, 0.12);
+    0 8px 18px rgba(8, 47, 94, 0.12);
 }
 
 .thermal::after {
@@ -1914,27 +1914,27 @@
 
 .pos-done__print {
   border: 0;
-  background: #176246;
-  color: #fffdf1;
+  background: #0b4da2;
+  color: #fbfdff;
 }
 
 .pos-done__print:hover {
-  background: #11513a;
+  background: #0c4286;
 }
 
 .pos-done__close {
-  border: 1px solid #c9cfbe;
+  border: 1px solid #c2cddc;
   background: #fff;
-  color: #13322a;
+  color: #082f5e;
 }
 
 .pos-done__close:hover {
-  background: #f4f6ee;
+  background: #f0f5fc;
 }
 
 .pos-done__print:focus-visible,
 .pos-done__close:focus-visible {
-  outline: 3px solid #23a26b;
+  outline: 3px solid #3d88ee;
   outline-offset: 2px;
 }
 
@@ -1999,20 +1999,20 @@
   margin: 0;
   padding: 0.65rem 0.9rem;
   border-radius: 10px;
-  background: #eef3ea;
+  background: #ecf2fa;
   font-size: 0.86rem;
-  color: #4f6258;
+  color: #535e6d;
 }
 
 .close-shift__who strong {
-  color: #13322a;
+  color: #082f5e;
 }
 
 /* What should be in the drawer, as a short receipt-style sum. */
 .close-shift__lines {
   margin: 0;
   padding: 0.75rem 1rem;
-  border: 1px dashed #cfd6c4;
+  border: 1px dashed #c8d4e4;
   border-radius: 10px;
   background: #fff;
 }
@@ -2023,22 +2023,22 @@
   gap: 1rem;
   padding: 0.18rem 0;
   font-size: 0.9rem;
-  color: #4f6258;
+  color: #535e6d;
 }
 
 .close-shift__lines dd {
   margin: 0;
   font-weight: 700;
-  color: #13322a;
+  color: #082f5e;
 }
 
 .close-shift__lines .close-shift__expected {
   margin-top: 0.4rem;
   padding-top: 0.55rem;
-  border-top: 3px double #c9cfbe;
+  border-top: 3px double #c2cddc;
   font-size: 0.95rem;
   font-weight: 800;
-  color: #13322a;
+  color: #082f5e;
 }
 
 .close-shift__lines .close-shift__expected dd {
@@ -2057,7 +2057,7 @@
   font-weight: 800;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #5d7268;
+  color: #626d7e;
 }
 
 .close-shift__money {
@@ -2065,21 +2065,21 @@
   align-items: center;
   gap: 0.4rem;
   padding: 0 1rem;
-  border: 1px solid #cfd6c4;
+  border: 1px solid #c8d4e4;
   border-radius: 10px;
   background: #fff;
 }
 
 .close-shift__money:focus-within {
-  border-color: #176246;
-  box-shadow: 0 0 0 3px rgba(23, 98, 70, 0.14);
+  border-color: #0b4da2;
+  box-shadow: 0 0 0 3px rgba(11, 77, 162, 0.14);
 }
 
 .close-shift__money i {
   font-style: normal;
   font-size: 1.6rem;
   font-weight: 700;
-  color: #8a978f;
+  color: #8c949f;
 }
 
 .cashier-shell .close-shift .close-shift__money input,
@@ -2094,7 +2094,7 @@
   box-shadow: none;
   font-size: 1.85rem;
   font-weight: 800;
-  color: #13322a;
+  color: #082f5e;
 }
 
 .cashier-shell .close-shift .close-shift__money input:focus {
@@ -2109,8 +2109,8 @@
   min-height: 3.2rem;
   padding: 0.75rem 1rem;
   border-radius: 10px;
-  background: #f1f3ea;
-  color: #5d7268;
+  background: #eff2f5;
+  color: #626d7e;
   font-size: 0.88rem;
 }
 
@@ -2160,10 +2160,10 @@
 .close-shift__empty {
   margin: 0;
   padding: 1rem 1.1rem;
-  border: 1px dashed #cfe1d6;
+  border: 1px dashed #d2ddec;
   border-radius: 12px;
-  background: #f7fbf8;
-  color: #5d7367;
+  background: #f7fafe;
+  color: #5d6e86;
   font-size: 0.92rem;
 }
 
@@ -2185,13 +2185,13 @@
 }
 
 .close-shift__keep {
-  border: 1px solid #c9cfbe;
+  border: 1px solid #c2cddc;
   background: #fff;
-  color: #13322a;
+  color: #082f5e;
 }
 
 .close-shift__keep:hover {
-  background: #f4f6ee;
+  background: #f0f5fc;
 }
 
 .close-shift__submit {
@@ -2207,7 +2207,7 @@
 
 .close-shift__keep:focus-visible,
 .close-shift__submit:focus-visible {
-  outline: 3px solid #23a26b;
+  outline: 3px solid #3d88ee;
   outline-offset: 2px;
 }
 
@@ -2215,7 +2215,7 @@
   margin: -0.3rem 0 0;
   font-size: 0.78rem;
   text-align: center;
-  color: #7a8a80;
+  color: #7c8694;
 }
 
 /* Inside the Cash drawer card the form stays a comfortable width. */
@@ -2231,7 +2231,7 @@
   max-width: none;
   max-height: calc(100dvh - 2rem);
   overflow-y: auto;
-  background: #e9ecdf;
+  background: #e6ebef;
 }
 
 .shift-report-modal__bar {
@@ -2265,30 +2265,30 @@
 
 .shift-report-modal__pdf {
   border: 0;
-  background: #176246;
-  color: #fffdf1;
+  background: #0b4da2;
+  color: #fbfdff;
 }
 
 .shift-report-modal__pdf:hover {
-  background: #11513a;
+  background: #0c4286;
 }
 
 .shift-report-modal__close {
-  border: 1px solid #c9cfbe;
+  border: 1px solid #c2cddc;
   background: #fff;
-  color: #13322a;
+  color: #082f5e;
 }
 
 .shift-report-modal__pdf:focus-visible,
 .shift-report-modal__close:focus-visible {
-  outline: 3px solid #23a26b;
+  outline: 3px solid #3d88ee;
   outline-offset: 2px;
 }
 
 .shift-report-modal__hint {
   margin: 0.4rem 0 0.9rem;
   font-size: 0.8rem;
-  color: #5d7268;
+  color: #626d7e;
 }
 
 .shift-report-modal__paper {
@@ -2302,13 +2302,13 @@
   max-width: 48rem;
   padding: 2rem 2.2rem 1.6rem;
   background: #fff;
-  color: #1b2a24;
+  color: #1f2732;
   font-size: 0.86rem;
   line-height: 1.45;
   font-variant-numeric: tabular-nums;
   box-shadow:
     0 1px 2px rgba(0, 0, 0, 0.06),
-    0 10px 26px rgba(19, 50, 42, 0.12);
+    0 10px 26px rgba(8, 47, 94, 0.12);
 }
 
 .shift-doc__head {
@@ -2317,19 +2317,19 @@
   align-items: flex-start;
   gap: 1rem;
   padding-bottom: 0.9rem;
-  border-bottom: 2px solid #176246;
+  border-bottom: 2px solid #0b4da2;
 }
 
 .shift-doc__head > div:first-child {
   display: flex;
   flex-direction: column;
   font-size: 0.8rem;
-  color: #4f6258;
+  color: #535e6d;
 }
 
 .shift-doc__head > div:first-child strong {
   font-size: 1.15rem;
-  color: #13322a;
+  color: #082f5e;
 }
 
 .shift-doc__title {
@@ -2339,13 +2339,13 @@
 .shift-doc__title h2 {
   margin: 0;
   font-size: 1.35rem;
-  color: #176246;
+  color: #0b4da2;
 }
 
 .shift-doc__title span {
   font-family: ui-monospace, Consolas, monospace;
   font-size: 0.8rem;
-  color: #4f6258;
+  color: #535e6d;
 }
 
 .shift-doc__facts {
@@ -2360,13 +2360,13 @@
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #6a7b71;
+  color: #6d7785;
 }
 
 .shift-doc__facts dd {
   margin: 0.1rem 0 0;
   font-weight: 700;
-  color: #13322a;
+  color: #082f5e;
 }
 
 .shift-doc__badge {
@@ -2400,9 +2400,9 @@
 .shift-doc__section h3 {
   margin: 0 0 0.5rem;
   padding-bottom: 0.25rem;
-  border-bottom: 1px solid #dfe4d6;
+  border-bottom: 1px solid #dae2ef;
   font-size: 0.95rem;
-  color: #13322a;
+  color: #082f5e;
 }
 
 .shift-doc__sum {
@@ -2423,7 +2423,7 @@
 
 .shift-doc__sum .is-total td {
   padding-top: 0.4rem;
-  border-top: 1px solid #c9cfbe;
+  border-top: 1px solid #c2cddc;
   font-weight: 800;
 }
 
@@ -2437,11 +2437,11 @@
 
 .shift-doc__sum .is-note td {
   padding: 0.3rem 0.5rem;
-  background: #f6f7f0;
+  background: #f4f6f9;
   font-size: 0.8rem;
   font-weight: 600;
   text-align: left;
-  color: #4f6258;
+  color: #535e6d;
 }
 
 .shift-doc__stats {
@@ -2453,7 +2453,7 @@
 
 .shift-doc__stats div {
   padding: 0.55rem 0.7rem;
-  border: 1px solid #e1e5d8;
+  border: 1px solid #dce4ef;
   border-radius: 8px;
 }
 
@@ -2461,12 +2461,12 @@
   display: block;
   font-size: 0.7rem;
   font-weight: 700;
-  color: #6a7b71;
+  color: #6d7785;
 }
 
 .shift-doc__stats strong {
   font-size: 1.05rem;
-  color: #13322a;
+  color: #082f5e;
 }
 
 .shift-doc__table {
@@ -2476,18 +2476,18 @@
 
 .shift-doc__table th {
   padding: 0.35rem 0.4rem;
-  border-bottom: 1px solid #c9cfbe;
+  border-bottom: 1px solid #c2cddc;
   font-size: 0.7rem;
   font-weight: 800;
   letter-spacing: 0.06em;
   text-align: left;
   text-transform: uppercase;
-  color: #4f6258;
+  color: #535e6d;
 }
 
 .shift-doc__table td {
   padding: 0.3rem 0.4rem;
-  border-bottom: 1px solid #eef0e6;
+  border-bottom: 1px solid #eceff3;
 }
 
 .shift-doc__table th:last-child,
@@ -2501,7 +2501,7 @@
 }
 
 .shift-doc__table:not(.monthly-doc__table) tfoot td {
-  border-top: 1px solid #13322a;
+  border-top: 1px solid #082f5e;
   font-weight: 800;
 }
 
@@ -2522,7 +2522,7 @@
   padding: 0;
   list-style: none;
   font-size: 0.82rem;
-  color: #4f6258;
+  color: #535e6d;
 }
 
 .shift-doc__flags .is-warn b {
@@ -2532,9 +2532,9 @@
 .shift-doc__missing {
   margin: 1.2rem 0 0;
   padding: 0.8rem 1rem;
-  border: 1px dashed #cfd6c4;
+  border: 1px dashed #c8d4e4;
   border-radius: 8px;
-  color: #5d7268;
+  color: #626d7e;
 }
 
 .shift-doc__sign {
@@ -2550,19 +2550,19 @@
   flex-direction: column;
   gap: 0.3rem;
   font-size: 0.78rem;
-  color: #4f6258;
+  color: #535e6d;
 }
 
 .shift-doc__sign span {
   height: 2rem;
-  border-bottom: 1px solid #1b2a24;
+  border-bottom: 1px solid #1f2732;
 }
 
 .shift-doc__printed {
   margin: 1.2rem 0 0;
   font-size: 0.7rem;
   text-align: center;
-  color: #8a978f;
+  color: #8c949f;
 }
 
 @media (max-width: 700px) {
@@ -2600,13 +2600,13 @@
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #5d7268;
+  color: #626d7e;
 }
 
 .duty-reports__filters select {
   min-height: 2.6rem;
   padding: 0 0.7rem;
-  border: 1px solid #cfd6c4;
+  border: 1px solid #c8d4e4;
   border-radius: 8px;
   background: #fff;
   font: inherit;
@@ -2614,27 +2614,27 @@
   font-weight: 600;
   letter-spacing: 0;
   text-transform: none;
-  color: #13322a;
+  color: #082f5e;
 }
 
 .duty-reports__note {
   display: block;
   margin-top: 0.15rem;
   font-size: 0.76rem;
-  color: #6a7b71;
+  color: #6d7785;
 }
 
 .duty-reports__filters input[type='date'] {
   min-height: 2.6rem;
   padding: 0 0.7rem;
-  border: 1px solid #cfd6c4;
+  border: 1px solid #c8d4e4;
   border-radius: 8px;
   background: #fff;
   font: inherit;
   font-size: 0.92rem;
   letter-spacing: 0;
   text-transform: none;
-  color: #13322a;
+  color: #082f5e;
 }
 
 .duty-reports__filters > button {
@@ -2643,27 +2643,27 @@
 
 /* Monthly sales report (Reports): empty days are dimmed, totals row stands out. */
 .monthly-table tr.is-empty td {
-  color: #a3ada6;
+  color: #a4abb4;
 }
 
 .monthly-table tfoot td,
 .monthly-doc__table tfoot td {
-  border-top: 2px solid #13322a;
+  border-top: 2px solid #082f5e;
   font-weight: 800;
-  color: #13322a;
+  color: #082f5e;
 }
 
 .duty-reports__filters input[type='month'] {
   min-height: 2.6rem;
   padding: 0 0.7rem;
-  border: 1px solid #cfd6c4;
+  border: 1px solid #c8d4e4;
   border-radius: 8px;
   background: #fff;
   font: inherit;
   font-size: 0.92rem;
   letter-spacing: 0;
   text-transform: none;
-  color: #13322a;
+  color: #082f5e;
 }
 
 .monthly-doc__table {
@@ -2671,7 +2671,7 @@
 }
 
 .monthly-doc__table tr.is-empty td {
-  color: #9aa49d;
+  color: #9ba2ab;
 }
 
 /* ------------------------------------------------------------------
@@ -2687,9 +2687,9 @@
 .product-form__section {
   margin: 0 0 1rem;
   padding: 0.9rem 1rem 1rem;
-  border: 1px solid #e1e5d8;
+  border: 1px solid #dce4ef;
   border-radius: 12px;
-  background: #fffef9;
+  background: #ffffff;
 }
 
 .product-form__section legend {
@@ -2698,7 +2698,7 @@
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #176246;
+  color: #0b4da2;
 }
 
 .product-form__grid {
@@ -2720,21 +2720,21 @@
   align-items: center;
   gap: 0.35rem;
   padding: 0 0.85rem;
-  border: 1px solid #cfd6c4;
+  border: 1px solid #c8d4e4;
   border-radius: 10px;
   background: #fff;
 }
 
 .product-form__money:focus-within {
-  border-color: #176246;
-  box-shadow: 0 0 0 3px rgba(23, 98, 70, 0.14);
+  border-color: #0b4da2;
+  box-shadow: 0 0 0 3px rgba(11, 77, 162, 0.14);
 }
 
 .product-form__money i {
   font-style: normal;
   font-size: 1.15rem;
   font-weight: 700;
-  color: #8a978f;
+  color: #8c949f;
 }
 
 .cashier-shell .pos-payment-modal .product-form__money input,
@@ -2749,7 +2749,7 @@
   box-shadow: none;
   font-size: 1.25rem;
   font-weight: 800;
-  color: #13322a;
+  color: #082f5e;
 }
 
 .cashier-shell .pos-payment-modal .product-form__money input:focus {
@@ -2763,23 +2763,23 @@
   gap: 0.4rem;
   margin-top: 0.7rem;
   font-size: 0.82rem;
-  color: #5d7268;
+  color: #626d7e;
 }
 
 .product-form__markups button {
   padding: 0.4rem 0.7rem;
-  border: 1px solid #d5dccb;
+  border: 1px solid #cfdae9;
   border-radius: 8px;
   background: #fff;
   font: inherit;
   font-size: 0.82rem;
   font-weight: 700;
-  color: #176246;
+  color: #0b4da2;
   cursor: pointer;
 }
 
 .product-form__markups button:hover {
-  border-color: #9fb6a0;
+  border-color: #99b1d1;
 }
 
 .product-form__profit {
@@ -2790,9 +2790,9 @@
   margin-top: 0.75rem;
   padding: 0.7rem 0.9rem;
   border-radius: 10px;
-  background: #f1f3ea;
+  background: #eff2f5;
   font-size: 0.86rem;
-  color: #5d7268;
+  color: #626d7e;
 }
 
 .product-form__profit strong {
@@ -2818,7 +2818,7 @@
 .product-form__hint {
   margin: 0.6rem 0 0;
   font-size: 0.82rem;
-  color: #5d7268;
+  color: #626d7e;
 }
 
 .product-form__stock {
@@ -2827,12 +2827,12 @@
   gap: 0.3rem;
   margin: 0;
   font-size: 0.86rem;
-  color: #5d7268;
+  color: #626d7e;
 }
 
 .product-form__stock strong {
   font-size: 1.1rem;
-  color: #13322a;
+  color: #082f5e;
 }
 
 .product-form__actions {
@@ -2853,26 +2853,26 @@
 }
 
 .product-form__cancel {
-  border: 1px solid #c9cfbe;
+  border: 1px solid #c2cddc;
   background: #fff;
-  color: #13322a;
+  color: #082f5e;
 }
 
 .product-form__save {
   flex: 1;
   border: 0;
-  background: #176246;
-  color: #fffdf1;
+  background: #0b4da2;
+  color: #fbfdff;
 }
 
 .product-form__save:hover {
-  background: #11513a;
+  background: #0c4286;
 }
 
 .product-form__markups button:focus-visible,
 .product-form__cancel:focus-visible,
 .product-form__save:focus-visible {
-  outline: 3px solid #23a26b;
+  outline: 3px solid #3d88ee;
   outline-offset: 2px;
 }
 
