@@ -7,6 +7,26 @@ const MEASURED_UNITS = new Set(['kilo', 'meter', 'foot', 'liter']);
 
 export const isMeasured = (unit?: string) => MEASURED_UNITS.has((unit ?? '').trim().toLowerCase());
 
+/** Other ways to write a measured unit, so "kg" is weighed like "Kilo". Same list as the server's. */
+const UNIT_WORDS: Record<string, string> = {
+  kg: 'Kilo',
+  kgs: 'Kilo',
+  kilos: 'Kilo',
+  kilogram: 'Kilo',
+  kilograms: 'Kilo',
+  m: 'Meter',
+  meters: 'Meter',
+  metre: 'Meter',
+  metres: 'Meter',
+  ft: 'Foot',
+  feet: 'Foot',
+  l: 'Liter',
+  liters: 'Liter',
+  litre: 'Liter',
+  litres: 'Liter',
+};
+export const unitWord = (name: string) => UNIT_WORDS[name.trim().toLowerCase()] ?? name.trim();
+
 /** Three decimals at most; also cleans up sums like 0.1 + 0.2. */
 export const round3 = (value: number) => Math.round(value * 1000) / 1000;
 
@@ -30,7 +50,7 @@ export const quantityHint = (unit?: string) =>
 
 /** Box → boxes, Foot → feet, Kilo → kilos. */
 export function plural(word: string) {
-  if (/^foot$/i.test(word)) return word.replace(/oo/i, 'ee');
+  if (/\bfoot$/i.test(word)) return word.replace(/oo/i, 'ee');
   return /(x|s|ch|sh)$/i.test(word) ? `${word}es` : `${word}s`;
 }
 
