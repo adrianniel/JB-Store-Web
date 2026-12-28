@@ -5939,9 +5939,12 @@
 
 .wholesale-step {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 8px 12px;
-  align-items: end;
+}
+
+.wholesale-step:has(.wholesale-step__remove) {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
 }
 
 .wholesale-step > label {
@@ -5964,6 +5967,7 @@
 }
 
 .wholesale-step__remove {
+  align-self: end;
   min-height: 3rem;
 }
 
@@ -5972,7 +5976,7 @@
 }
 
 @media (max-width: 560px) {
-  .wholesale-step {
+  .wholesale-step:has(.wholesale-step__remove) {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
 
