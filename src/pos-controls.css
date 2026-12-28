@@ -5927,6 +5927,65 @@
   font-size: 0.84rem;
 }
 
+.piece-sale__compare.is-loss {
+  color: #a33a2a;
+}
+
+/* Wholesale price by quantity: one row per step, From and Price side by side. */
+.wholesale-steps {
+  display: grid;
+  gap: 12px;
+}
+
+.wholesale-step {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  gap: 8px 12px;
+  align-items: end;
+}
+
+.wholesale-step > label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.wholesale-step__remove,
+.wholesale-steps__add {
+  padding: 0.5rem 0.9rem;
+  border: 1px solid #c8d4e4;
+  border-radius: 10px;
+  background: #fff;
+  color: #4d5968;
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.wholesale-step__remove {
+  min-height: 3rem;
+}
+
+.wholesale-steps__add {
+  justify-self: start;
+}
+
+@media (max-width: 560px) {
+  .wholesale-step {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .wholesale-step__remove {
+    grid-column: 1 / -1;
+    min-height: 0;
+  }
+}
+
+.pos-ticket-line__new.pos-ticket-line__wholesale {
+  background: var(--ticket-green);
+}
+
 .product-form__unit-note {
   display: block;
   margin-top: 4px;

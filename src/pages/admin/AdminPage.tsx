@@ -8,6 +8,8 @@ import {
   round3,
   unitCount,
 } from '../../data/quantity';
+import { WholesaleFields } from '../../components/admin/WholesaleFields';
+import { readWholesale, wholesaleNote, wholesaleSettingOf } from '../../data/wholesale';
 import {
   PieceSaleFields,
   pieceSettingOf,
@@ -632,6 +634,11 @@ export function AdminPage({ section }: { section: AdminSection }) {
                                   per {(product.pieceName || 'piece').toLowerCase()}
                                 </small>
                               )}
+                              {product.wholesale && (
+                                <small className="product-piece-note">
+                                  {wholesaleNote(product.wholesale)}
+                                </small>
+                              )}
                             </td>
                             <td data-label="On hand">
                               {product.unregistered ? '—' : product.stock}
@@ -764,6 +771,7 @@ export function AdminPage({ section }: { section: AdminSection }) {
                   piecesPerUnit: product.piecesPerUnit ?? null,
                   piecePrice: product.piecePrice ?? null,
                   pieceName: product.pieceName ?? null,
+                  wholesale: product.wholesale ?? [],
                 };
                 try {
                   // A supplier (items without a barcode) is recorded through Receive stock.
@@ -1294,6 +1302,7 @@ function InventoryForm({
   const [lot, setLot] = useState('');
   const [expiry, setExpiry] = useState('');
   const [pieces, setPieces] = useState<PieceSetting>(() => pieceSettingOf(product));
+  const [wholesale, setWholesale] = useState(() => wholesaleSettingOf(product?.wholesale));
   const [error, setError] = useState('');
   /** New product: the scanned barcode belongs to a product already on the list. */
   const [existing, setExisting] = useState<InventoryProduct | null>(null);
@@ -1441,6 +1450,11 @@ function InventoryForm({
       setError(pieceFields);
       return;
     }
+    const wholesaleSteps = readWholesale(wholesale, unit, hasPrice ? priceValue : null);
+    if (typeof wholesaleSteps === 'string') {
+      setError(wholesaleSteps);
+      return;
+    }
     if (withOpening && openingQty > 0 && expiry === UNFINISHED_EXPIRY) {
       setError(UNFINISHED_EXPIRY_MESSAGE);
       return;
@@ -1465,6 +1479,7 @@ function InventoryForm({
         piecesPerUnit: pieceFields.piecesPerUnit ?? undefined,
         piecePrice: pieceFields.piecePrice ?? undefined,
         pieceName: pieceFields.pieceName ?? undefined,
+        wholesale: wholesaleSteps.length ? wholesaleSteps : undefined,
       },
       withOpening && openingQty > 0
         ? { lot: lot.trim().toUpperCase(), expiry, supplier: supplier.trim() || undefined }
@@ -1746,6 +1761,15 @@ function InventoryForm({
               value={pieces}
               onChange={setPieces}
               onProductForm
+            />
+          )}
+          {!product?.unregistered && (
+            <WholesaleFields
+              unit={unit}
+              unitPrice={hasPrice ? priceValue : undefined}
+              unitCost={hasCost ? costValue : undefined}
+              value={wholesale}
+              onChange={setWholesale}
             />
           )}
         </fieldset>
