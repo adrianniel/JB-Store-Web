@@ -1,5 +1,5 @@
 /*
- * "Can also be sold by piece": a sachet of 35 tablets sold one tablet at a time, or a box of
+ * "Can also be sold by piece": a pack of 20 sold one piece at a time, or a box of
  * coffee sold per sachet. Stock stays counted in whole units; each has its own price.
  * Used on the product form and on Receive stock.
  */
@@ -51,7 +51,7 @@ export function pieceSettingChanged(setting: PieceSetting, product?: WithPieces 
   );
 }
 
-const PIECE_NAMES = ['Tablet', 'Capsule', 'Sachet', 'Piece', 'Strip', 'Pack'];
+const PIECE_NAMES = ['Piece', 'Sachet', 'Pack', 'Strip', 'Bottle'];
 /** Units that are already single pieces: a product counted in these is not split further. */
 const SMALL_UNITS = ['Tablet', 'Capsule', 'Piece'];
 
@@ -88,8 +88,8 @@ export function PieceSaleFields({
         <span>
           <strong>Can also be sold by piece</strong>
           <small>
-            A {whole} of tablets sold one tablet at a time, or a box sold per sachet. Stock stays
-            counted per {whole}; the system opens one when a piece is sold.
+            A pack sold one piece at a time, or a box sold per sachet. Stock stays counted per{' '}
+            {whole}; the system opens one when a piece is sold.
           </small>
         </span>
       </label>
@@ -108,7 +108,7 @@ export function PieceSaleFields({
               list="piece-sale-names"
               value={value.name}
               onChange={(event) => set({ name: event.target.value.slice(0, 40) })}
-              placeholder="e.g. Tablet, Sachet"
+              placeholder="e.g. Piece, Sachet"
             />
             <datalist id="piece-sale-names">
               {PIECE_NAMES.map((name) => (
