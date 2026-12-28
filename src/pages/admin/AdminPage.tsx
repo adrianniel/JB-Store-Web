@@ -1,7 +1,17 @@
-import { UNITS } from '../../data/inventoryStore';
+import { COMMON_CATEGORIES, UNITS } from '../../data/inventoryStore';
+import {
+  cleanQuantity,
+  isMeasured,
+  plural,
+  quantityHint,
+  readQuantity,
+  round3,
+  unitCount,
+} from '../../data/quantity';
 import {
   PieceSaleFields,
   pieceSettingOf,
+  pieceSettingFor,
   readPieceSetting,
   type PieceSetting,
 } from '../../components/admin/PieceSaleFields';
@@ -777,7 +787,7 @@ export function AdminPage({ section }: { section: AdminSection }) {
                     await updateProduct(editing.id, fields);
                     // Needs price: the shelf count was corrected in the form. Saved as a
                     // count adjustment, so the ledger keeps the change.
-                    const diff = product.stock - editing.stock;
+                    const diff = round3(product.stock - editing.stock);
                     if (editing.needsPrice && diff !== 0) {
                       await adjustStock({
                         productId: editing.id,
@@ -1216,22 +1226,6 @@ function SupplierForm({
     </form>
   );
 }
-const COMMON_CATEGORIES = [
-  'Rice & grains',
-  'Canned goods',
-  'Drinks',
-  'Snacks',
-  'Cooking needs',
-  'Household',
-  'Personal care',
-  'Nails & fasteners',
-  'Tools',
-  'Paint',
-  'Electrical',
-  'Plumbing',
-  'Cement & building',
-  'Other',
-];
 const MARKUPS = [20, 30, 50];
 
 const peso = (amount: number) =>
@@ -1334,7 +1328,7 @@ function InventoryForm({
         setLookupState('found');
         setLookupNote(
           `Details filled in${
-            found.strength ? ` (strength ${found.strength})` : ''
+            found.strength ? ` (size ${found.strength})` : ''
           }. Check the details before saving.`,
         );
       } else if (result.status === 'in_catalog') {
@@ -1393,7 +1387,8 @@ function InventoryForm({
   const hasPrice = price.trim() !== '' && priceValue > 0;
   const profit = hasCost && hasPrice ? priceValue - costValue : null;
   const markup = profit !== null ? (profit / costValue) * 100 : null;
-  const openingQty = Math.max(0, Math.floor(Number(stock) || 0));
+  /** 0 when blank or not a real quantity for this unit (checked again on save). */
+  const openingQty = readQuantity(stock, unit) ?? 0;
   const categories = [
     ...new Set([
       ...COMMON_CATEGORIES,
@@ -1431,13 +1426,15 @@ function InventoryForm({
       return;
     }
     if (
-      countEditable &&
-      (stock.trim() === '' || !Number.isInteger(Number(stock)) || Number(stock) < 0)
+      (countEditable && stock.trim() === '') ||
+      ((countEditable || withOpening) && Number(stock) !== 0 && !openingQty)
     ) {
-      setError('Enter the units on the shelf now, as a whole number (0 or more).');
+      setError(
+        `Type how many ${plural(unit.toLowerCase())} are on the shelf now: 0, or ${quantityHint(unit)}.`,
+      );
       return;
     }
-    const pieceFields = readPieceSetting(pieces);
+    const pieceFields = readPieceSetting(pieceSettingFor(pieces, unit));
     if (typeof pieceFields === 'string') {
       setError(pieceFields);
       return;
@@ -1663,7 +1660,7 @@ function InventoryForm({
               {product && !product.unregistered && unit !== product.unit && product.stock > 0 && (
                 <small className="product-form__unit-note">
                   Only the name changes: the {product.stock} on hand stay {product.stock}, now
-                  counted as {unit.toLowerCase()}s.
+                  counted as {plural(unit.toLowerCase())}.
                 </small>
               )}
             </label>
@@ -1757,12 +1754,12 @@ function InventoryForm({
             <>
               <div className="product-form__grid product-form__grid--three">
                 <label>
-                  Units on the shelf now
+                  {plural(unit)} on the shelf now
                   <input
                     value={stock}
-                    onChange={(event) => setStock(event.target.value.replace(/\D/g, ''))}
+                    onChange={(event) => setStock(cleanQuantity(event.target.value, unit))}
                     placeholder="0"
-                    inputMode="numeric"
+                    inputMode={isMeasured(unit) ? 'decimal' : 'numeric'}
                   />
                 </label>
                 <label>
@@ -1770,7 +1767,7 @@ function InventoryForm({
                   <input
                     value={lot}
                     onChange={(event) => setLot(cleanBatch(event.target.value))}
-                    placeholder="e.g. BGC-250114"
+                    placeholder="e.g. LOT-2501"
                     title="Letters, numbers and - only"
                     disabled={openingQty === 0}
                   />
@@ -1799,7 +1796,7 @@ function InventoryForm({
               )}
               <p className="product-form__hint">
                 {openingQty > 0
-                  ? `${openingQty} ${unit.toLowerCase()}(s) will be added as opening stock${
+                  ? `${unitCount(openingQty, unit)} will be added as opening stock${
                       hasCost ? `, worth ${peso(openingQty * costValue)} at cost` : ''
                     }.`
                   : 'Leave it at 0 if the first delivery has not arrived. Add it later with Receive stock.'}
@@ -1808,12 +1805,12 @@ function InventoryForm({
           ) : countEditable ? (
             <>
               <label>
-                Units on the shelf now
+                {plural(unit)} on the shelf now
                 <input
                   value={stock}
-                  onChange={(event) => setStock(event.target.value.replace(/\D/g, ''))}
+                  onChange={(event) => setStock(cleanQuantity(event.target.value, unit))}
                   placeholder="0"
-                  inputMode="numeric"
+                  inputMode={isMeasured(unit) ? 'decimal' : 'numeric'}
                 />
               </label>
               <p className="product-form__hint">
@@ -1824,9 +1821,7 @@ function InventoryForm({
             </>
           ) : (
             <p className="product-form__stock">
-              <strong>
-                {product.stock} {product.unit.toLowerCase()}(s) on hand
-              </strong>
+              <strong>{unitCount(product.stock, product.unit)} on hand</strong>
               <span>
                 To change the stock, use Receive stock (a delivery) or Adjustments (damaged, missing
                 or a recount) in the Stock control center, so every change is recorded.
@@ -2018,7 +2013,7 @@ function AdminDashboard() {
       const sold = byProduct.get(line.product) ?? { amount: 0, quantity: 0 };
       byProduct.set(line.product, {
         amount: sold.amount + line.quantity * line.unitPrice,
-        quantity: sold.quantity + line.quantity,
+        quantity: round3(sold.quantity + line.quantity),
       });
     }
   }

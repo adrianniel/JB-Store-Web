@@ -10,7 +10,7 @@ export type InventoryProduct = {
   product: string;
   /** Generic / brand, e.g. "Paracetamol / Unilab". */
   detail: string;
-  /** What one piece is sold as: Tablet, Capsule, Bottle… */
+  /** What one piece is sold as: Can, Kilo, Sack… */
   unit: string;
   /** Selling price as shown, e.g. "₱5.50". */
   price: string;
@@ -25,18 +25,66 @@ export type InventoryProduct = {
   needsPrice?: boolean;
   /** No barcode of its own (code NB-000123): found by name. */
   noBarcode?: boolean;
-  /** Also sold by piece: pieces in one unit (35 tablets a sachet). */
+  /** Also sold by piece: pieces in one unit (20 pieces a pack). */
   piecesPerUnit?: number;
   /** Price of one piece; missing: the Sales Counter asks for it. */
   piecePrice?: number;
-  /** What one piece is called (Tablet, Sachet); missing: "Piece". */
+  /** What one piece is called (Piece, Sachet); missing: "Piece". */
   pieceName?: string;
   /** Pieces left from opened units (not counted in stock). */
   loosePieces?: number;
 };
 
 /** What one unit of stock is (the product form's and Receive stock's "Sold per"). */
-export const UNITS = ['Tablet', 'Capsule', 'Sachet', 'Bottle', 'Tube', 'Pack', 'Box', 'Piece'];
+export const UNITS = [
+  'Piece',
+  'Pack',
+  'Sachet',
+  'Can',
+  'Bottle',
+  'Jar',
+  'Bar',
+  'Tube',
+  'Box',
+  'Case',
+  'Tray',
+  'Dozen',
+  'Kilo',
+  'Liter',
+  'Sack',
+  'Bag',
+  'Gallon',
+  'Meter',
+  'Foot',
+  'Roll',
+  'Sheet',
+  'Length',
+  'Bundle',
+  'Pair',
+  'Set',
+];
+
+/** Product categories the forms suggest; others can be typed. */
+export const COMMON_CATEGORIES = [
+  'Rice & grains',
+  'Canned goods',
+  'Drinks',
+  'Snacks',
+  'Cooking needs',
+  'Household',
+  'Personal care',
+  'Nails & fasteners',
+  'Tools',
+  'Paint',
+  'Electrical',
+  'Plumbing',
+  'Cement & building',
+  'Other',
+];
+
+/** Food and drinks: the only stock worth asking an expiry date for. */
+const EXPIRING_CATEGORIES = new Set(['Canned goods', 'Drinks', 'Snacks', 'Cooking needs']);
+export const canExpire = (category?: string) => EXPIRING_CATEGORIES.has(category ?? '');
 
 const INVENTORY_KEY = 'jbstore_inventory';
 
@@ -62,9 +110,9 @@ export function stockStatus(stock: number): InventoryProduct['status'] {
 /** A product is low on stock at this count or below. */
 export function getLowStockThreshold(): number {
   try {
-    const settings = JSON.parse(
-      localStorage.getItem('jbstore_settings') ?? 'null',
-    ) as { threshold?: string } | null;
+    const settings = JSON.parse(localStorage.getItem('jbstore_settings') ?? 'null') as {
+      threshold?: string;
+    } | null;
     const value = Number(settings?.threshold);
     return Number.isFinite(value) && value > 0 ? value : 5;
   } catch {

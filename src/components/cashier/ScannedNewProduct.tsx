@@ -1,5 +1,5 @@
 import { FormEvent, useEffect, useState } from 'react';
-import { getInventory, type InventoryProduct } from '../../data/inventoryStore';
+import { getInventory, UNITS, type InventoryProduct } from '../../data/inventoryStore';
 import { syncCatalog } from '../../data/serverSync';
 import { notifyBillingChanged } from '../../services/useBilling';
 import { createProduct, lookupBarcode, updateProduct } from '../../services/storeApi';
@@ -9,8 +9,6 @@ import { createProduct, lookupBarcode, updateProduct } from '../../services/stor
  * the cashier sets the price, and OK adds it to the sale. It is saved as an unregistered
  * product, listed under Products > Unregistered until someone registers it (cost, stock, batch).
  */
-
-const UNITS = ['Tablet', 'Capsule', 'Sachet', 'Bottle', 'Tube', 'Pack', 'Box', 'Piece'];
 
 export function ScannedNewProduct({
   barcode,

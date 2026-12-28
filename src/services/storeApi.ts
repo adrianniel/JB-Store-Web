@@ -18,11 +18,11 @@ export type ApiProduct = {
   unregistered?: boolean;
   /** Has no barcode of its own (its code is NB-000123); found by name. */
   noBarcode?: boolean;
-  /** Also sold by piece: pieces in one unit (35 tablets a sachet); null: whole units only. */
+  /** Also sold by piece: pieces in one unit (20 pieces a pack); null: whole units only. */
   piecesPerUnit?: number | null;
   /** Price of one piece; null: not set yet. */
   piecePrice?: number | null;
-  /** What one piece is called (Tablet, Sachet); null: "Piece". */
+  /** What one piece is called (Piece, Sachet); null: "Piece". */
   pieceName?: string | null;
   /** Pieces left from units opened for piece sales (not counted in onHand). */
   loosePieces?: number;
@@ -47,7 +47,7 @@ export type ProductInput = {
   piecesPerUnit?: number | null;
   /** Price of one piece; null: set it later. */
   piecePrice?: number | null;
-  /** What one piece is called (Tablet, Sachet); empty: "Piece". */
+  /** What one piece is called (Piece, Sachet); empty: "Piece". */
   pieceName?: string | null;
 };
 
@@ -187,7 +187,7 @@ export const receiveStock = (input: {
   quantity: number;
   /** Leave out when the cost is not known yet. */
   unitCost?: number;
-  /** Empty: its own TBD- batch (NO-BATCH for an item without a barcode). */
+  /** Empty: saved as NO-BATCH. */
   lot?: string;
   /** Empty: the item does not expire. */
   expiry?: string;
@@ -203,8 +203,8 @@ export const receiveStock = (input: {
     body: JSON.stringify(input),
   });
 
-/** Needs details: the batch number (and expiry) of stock received without one. */
-export const fillLotDetails = (batchId: number, input: { lot: string; expiry?: string }) =>
+/** The expiry date (and batch number, if any) of stock received without them. */
+export const fillLotDetails = (batchId: number, input: { lot?: string; expiry?: string }) =>
   apiRequest<{ batchId: number }>(`/stock/lots/${batchId}/details`, {
     method: 'POST',
     body: JSON.stringify(input),
@@ -313,7 +313,13 @@ export type ApiSale = {
   noChargeReason?: string;
   voidedAt?: string;
   voidReason?: string;
-  lines: Array<{ product: string; barcode: string; quantity: number; unitPrice: number }>;
+  lines: Array<{
+    product: string;
+    barcode: string;
+    quantity: number;
+    unit?: string;
+    unitPrice: number;
+  }>;
 };
 
 export type NewSale = {

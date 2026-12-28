@@ -1,3 +1,5 @@
+import { isMeasured, plural } from '../../data/quantity';
+
 /*
  * "Can also be sold by piece": a pack of 20 sold one piece at a time, or a box of
  * coffee sold per sachet. Stock stays counted in whole units; each has its own price.
@@ -20,6 +22,10 @@ export type PieceFields = {
   piecePrice: number | null;
   pieceName: string | null;
 };
+
+/** A kilo or a meter is sold in any part of it, so it has no pieces. */
+export const pieceSettingFor = (setting: PieceSetting, unit: string): PieceSetting =>
+  isMeasured(unit) ? { ...setting, on: false } : setting;
 
 /** The setting checked and ready for the server, or the problem to show. */
 export function readPieceSetting(setting: PieceSetting): PieceFields | string {
@@ -53,7 +59,7 @@ export function pieceSettingChanged(setting: PieceSetting, product?: WithPieces 
 
 const PIECE_NAMES = ['Piece', 'Sachet', 'Pack', 'Strip', 'Bottle'];
 /** Units that are already single pieces: a product counted in these is not split further. */
-const SMALL_UNITS = ['Tablet', 'Capsule', 'Piece'];
+const SMALL_UNITS = ['Piece'];
 
 export function PieceSaleFields({
   unit,
@@ -77,6 +83,14 @@ export function PieceSaleFields({
   const perUnit = Number(value.perUnit);
   const price = Number(value.price);
   const allPieces = perUnit >= 2 && price > 0 ? perUnit * price : null;
+  if (isMeasured(unit)) {
+    return (
+      <p className="product-form__hint">
+        Sold by any weight or length: type 0.35 or 1.75 {plural(whole)} at the Sales Counter. The
+        price is for one {whole}.
+      </p>
+    );
+  }
   return (
     <div className="piece-sale">
       <label className={`product-form__nobarcode${value.on ? ' is-on' : ''}`}>
@@ -97,7 +111,7 @@ export function PieceSaleFields({
         <p className="pos-notice piece-sale__warn" role="alert">
           This product is counted per <b>{whole}</b>, which is already the smallest piece. Change{' '}
           <b>Sold per</b> {onProductForm ? 'above' : 'in Edit product'} to what the stock comes in
-          (Sachet, Box or Bottle), then set the {whole}s inside it here.
+          (Pack, Box or Roll), then set the {plural(whole)} inside it here.
         </p>
       )}
       {value.on && (
@@ -117,11 +131,11 @@ export function PieceSaleFields({
             </datalist>
           </label>
           <label>
-            {`How many ${piece}s in one ${whole}`}
+            {`How many ${plural(piece)} in one ${whole}`}
             <input
               value={value.perUnit}
               onChange={(event) => set({ perUnit: event.target.value.replace(/\D/g, '') })}
-              placeholder="e.g. 35"
+              placeholder="e.g. 20"
               inputMode="numeric"
             />
           </label>
@@ -139,7 +153,7 @@ export function PieceSaleFields({
           </label>
           {allPieces !== null && (
             <p className="piece-sale__compare">
-              {perUnit} {piece}s one by one: <b>₱{allPieces.toFixed(2)}</b>
+              {perUnit} {plural(piece)} one by one: <b>₱{allPieces.toFixed(2)}</b>
               {unitPrice ? (
                 <>
                   {' '}
