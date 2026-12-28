@@ -1,12 +1,12 @@
 .cashier-shell {
   --cashier-sidebar: 244px;
-  --cashier-green: #075c3b;
-  --cashier-green-dark: #06462f;
-  --cashier-green-soft: #e9f4ed;
+  --cashier-green: #00499c;
+  --cashier-green-dark: #003779;
+  --cashier-green-soft: #ebf1fb;
   --cashier-page: #f5f7f5;
-  --cashier-text: #16241d;
-  --cashier-muted: #68766e;
-  --cashier-line: #e2e8e4;
+  --cashier-text: #19212c;
+  --cashier-muted: #6a737e;
+  --cashier-line: #e3e7ec;
   min-height: 100dvh;
   display: grid;
   grid-template-columns: var(--cashier-sidebar) minmax(0, 1fr);
@@ -22,7 +22,7 @@
   transform: translateY(-180%);
   border-radius: 7px;
   background: #fff;
-  box-shadow: 0 8px 24px rgb(8 62 42 / 18%);
+  box-shadow: 0 8px 24px rgb(18 51 96 / 18%);
   color: var(--cashier-green-dark);
   font-size: 0.72rem;
   font-weight: 750;
@@ -60,8 +60,8 @@
   flex-direction: column;
   overflow: hidden;
   border-right: 1px solid rgb(255 255 255 / 8%);
-  background: linear-gradient(180deg, #073d2b, #052f22);
-  color: #eef7f1;
+  background: linear-gradient(180deg, #13335d, #0e2748);
+  color: #eff5fd;
   transition:
     width 180ms ease,
     transform 180ms ease;
@@ -78,7 +78,7 @@
   margin: 0;
   padding: 0.55rem 0.65rem 0.75rem;
   display: block;
-  color: #8fd4a8;
+  color: #9ac4ff;
   font-size: 0.58rem;
   font-weight: 750;
   letter-spacing: 0.16em;
@@ -107,7 +107,7 @@
   text-transform: uppercase;
 }
 .cashier-sidebar__brand small {
-  color: #8fd4a8;
+  color: #9ac4ff;
   font-size: 0.57rem;
   font-weight: 750;
   letter-spacing: 0.16em;
@@ -123,7 +123,7 @@
 .cashier-nav-group > p {
   margin: 0 0 0.35rem;
   padding: 0 0.65rem;
-  color: rgb(228 244 234 / 42%);
+  color: rgb(230 240 254 / 42%);
   font-size: 0.59rem;
   font-weight: 750;
   letter-spacing: 0.16em;
@@ -140,7 +140,7 @@
   border: 0;
   border-radius: 9px;
   background: transparent;
-  color: rgb(239 248 242 / 72%);
+  color: rgb(240 246 254 / 72%);
   cursor: pointer;
   font-size: 0.82rem;
   font-weight: 600;
@@ -161,13 +161,13 @@
   box-shadow: 0 6px 18px rgb(0 0 0 / 14%);
 }
 .cashier-nav-item.is-emphasis:not(.is-active) {
-  color: #9ee1b7;
+  color: #b1d1ff;
 }
 .cashier-nav-item small {
   margin-left: auto;
   padding: 0.2rem 0.38rem;
   border-radius: 999px;
-  background: #169354;
+  background: #2e79de;
   color: #fff;
   font-size: 0.53rem;
   text-transform: uppercase;
@@ -188,8 +188,8 @@
   display: grid;
   place-items: center;
   border-radius: 50%;
-  background: #dceee2;
-  color: #075c3b;
+  background: #deeafa;
+  color: #00499c;
   font-size: 0.69rem;
   font-weight: 800;
 }
@@ -201,7 +201,7 @@
   font-size: 0.75rem;
 }
 .cashier-sidebar__user small {
-  color: #89b89a;
+  color: #87ade3;
   font-size: 0.62rem;
 }
 .cashier-sidebar__collapse {
@@ -213,7 +213,7 @@
   border: 1px solid rgb(255 255 255 / 9%);
   border-radius: 8px;
   background: transparent;
-  color: rgb(239 248 242 / 58%);
+  color: rgb(240 246 254 / 58%);
   cursor: pointer;
   font-size: 0.68rem;
   white-space: nowrap;
@@ -269,7 +269,7 @@
 }
 .cashier-header__title p {
   margin-bottom: 0.2rem;
-  color: #7a8780;
+  color: #7c848f;
   font-size: 0.62rem;
   font-weight: 700;
   letter-spacing: 0.1em;
@@ -325,7 +325,7 @@
   align-items: center;
   gap: 0.55rem;
   border-right: 1px solid var(--cashier-line);
-  color: #64736a;
+  color: #666f7c;
 }
 .cashier-header__date .cashier-icon {
   width: 18px;
@@ -335,7 +335,7 @@
   gap: 1px;
 }
 .cashier-header__date strong {
-  color: #314139;
+  color: #353d4a;
   font-size: 0.7rem;
 }
 .cashier-header__date small {
@@ -353,7 +353,7 @@
   cursor: pointer;
 }
 .cashier-profile-menu:hover {
-  background: #f2f6f3;
+  background: #f2f5f9;
 }
 .cashier-profile-menu__copy {
   min-width: 78px;
@@ -365,18 +365,18 @@
   font-size: 0.72rem;
 }
 .cashier-profile-menu__copy small {
-  color: #7a8780;
+  color: #7c848f;
   font-size: 0.61rem;
 }
 .cashier-profile-menu__chevron {
-  color: #7b8881;
+  color: #7d8590;
 }
 
 .cashier-content {
   min-height: calc(100dvh - 76px);
   padding: clamp(1.25rem, 3vw, 2.25rem);
   background:
-    radial-gradient(circle at 94% 0%, rgb(220 241 229 / 52%), transparent 26rem),
+    radial-gradient(circle at 94% 0%, rgb(224 236 254 / 52%), transparent 26rem),
     var(--cashier-page);
 }
 .cashier-page {
@@ -392,7 +392,7 @@
 }
 .cashier-page-heading p {
   margin-bottom: 0.4rem;
-  color: #176246;
+  color: #0b4da2;
   font-size: 0.62rem;
   font-weight: 800;
   letter-spacing: 0.14em;
@@ -419,7 +419,7 @@
   font-size: 0.79rem;
   font-weight: 750;
   text-decoration: none;
-  box-shadow: 0 7px 18px rgb(7 92 59 / 14%);
+  box-shadow: 0 7px 18px rgb(0 73 156 / 14%);
 }
 .cashier-primary-action:hover {
   background: var(--cashier-green-dark);
@@ -433,7 +433,7 @@
   border: 1px solid var(--cashier-line);
   border-radius: 12px;
   background: #fff;
-  box-shadow: 0 5px 18px rgb(25 55 38 / 3%);
+  box-shadow: 0 5px 18px rgb(25 48 80 / 3%);
 }
 .cashier-panel__heading {
   padding: 1rem 1.1rem;
@@ -480,7 +480,7 @@
   left: 0;
   width: 3px;
   height: 100%;
-  background: #b7c8bc;
+  background: #b9c4d3;
   content: '';
 }
 .cashier-summary-card p {
@@ -495,7 +495,7 @@
   letter-spacing: -0.035em;
 }
 .cashier-summary-card span {
-  color: #869189;
+  color: #878e98;
   font-size: 0.65rem;
 }
 
@@ -505,14 +505,14 @@
   display: flex;
   align-items: center;
   gap: 0.55rem;
-  border: 1px solid #d5ded8;
+  border: 1px solid #d6dce4;
   border-radius: 8px;
   background: #fff;
-  color: #7c8981;
+  color: #7e8691;
 }
 .cashier-search-field:focus-within {
-  border-color: #4c9a70;
-  box-shadow: 0 0 0 3px rgb(22 128 75 / 8%);
+  border-color: #3b86ec;
+  box-shadow: 0 0 0 3px rgb(26 104 203 / 8%);
 }
 .cashier-search-field .cashier-icon {
   width: 17px;
@@ -523,11 +523,11 @@
   border: 0;
   outline: 0;
   background: transparent;
-  color: #28533f;
+  color: #2b4974;
   font-size: 0.84rem;
 }
 .cashier-search-field input::placeholder {
-  color: #698173;
+  color: #697c97;
 }
 .cashier-search-field--wide {
   width: min(100%, 460px);
@@ -546,7 +546,7 @@
   padding: 0.72rem 0.85rem;
   border-bottom: 1px solid var(--cashier-line);
   background: #f8faf8;
-  color: #758079;
+  color: #777d87;
   font-size: 0.6rem;
   font-weight: 750;
   letter-spacing: 0.045em;
@@ -555,8 +555,8 @@
 }
 .cashier-table td {
   padding: 0.78rem 0.85rem;
-  border-bottom: 1px solid #edf1ee;
-  color: #55635b;
+  border-bottom: 1px solid #edf0f4;
+  color: #58606b;
   font-size: 0.7rem;
 }
 .cashier-table tbody tr:last-child td {
@@ -566,17 +566,17 @@
   background: #fbfdfb;
 }
 .cashier-table td strong {
-  color: #203029;
+  color: #242c38;
   font-weight: 700;
 }
 .cashier-table td small {
   margin-top: 2px;
   display: block;
-  color: #8a958e;
+  color: #8c929c;
   font-size: 0.61rem;
 }
 .cashier-mono {
-  color: #64726a !important;
+  color: #666f7a !important;
   font-family: Consolas, monospace;
   font-size: 0.66rem !important;
 }
@@ -584,8 +584,8 @@
   padding: 0.3rem 0.5rem;
   display: inline-flex;
   border-radius: 999px;
-  background: #eef2ef;
-  color: #58675e;
+  background: #eef1f5;
+  color: #5b6370;
   font-size: 0.58rem;
   font-weight: 750;
 }
@@ -631,7 +631,7 @@
   border-bottom: 1px solid var(--cashier-line);
 }
 .product-category-cell small {
-  color: #77847b;
+  color: #79818d;
   font-size: 0.64rem;
 }
 .product-category-cell {
@@ -650,10 +650,10 @@
   display: flex;
   align-items: center;
   gap: 0.55rem;
-  border: 1px solid #d8e0da;
+  border: 1px solid #d9dee6;
   border-radius: 8px;
   background: #fff;
-  color: #536159;
+  color: #565e69;
   cursor: pointer;
   font-size: 0.67rem;
 }
@@ -661,7 +661,7 @@
   width: 16px;
 }
 .cashier-filter-button span {
-  color: #8d9891;
+  color: #8f959f;
 }
 .cashier-table-footer {
   padding: 0.72rem 1rem;
@@ -669,12 +669,12 @@
   justify-content: space-between;
   gap: 1rem;
   border-top: 1px solid var(--cashier-line);
-  color: #89938d;
+  color: #8b9199;
   font-size: 0.6rem;
 }
 .cashier-view-button {
   padding: 0.34rem 0.55rem;
-  border: 1px solid #cfddd3;
+  border: 1px solid #d1dae6;
   border-radius: 6px;
   background: #fff;
   color: var(--cashier-green);
@@ -714,7 +714,7 @@
   font-size: 0.7rem;
 }
 .cashier-profile-status {
-  color: #147644;
+  color: #0c5fc1;
   font-size: 0.63rem;
   font-weight: 700;
 }
@@ -724,7 +724,7 @@
   margin-right: 0.25rem;
   display: inline-block;
   border-radius: 50%;
-  background: #2aa15a;
+  background: #3c87ed;
 }
 .cashier-profile-details {
   margin: 0;
@@ -735,17 +735,17 @@
 /* Pharmacy operations refresh */
 .cashier-shell {
   --cashier-sidebar: 258px;
-  --cashier-green: #176246;
-  --cashier-green-dark: #105c44;
-  --cashier-green-soft: #e8f4ed;
+  --cashier-green: #0b4da2;
+  --cashier-green-dark: #0e4b98;
+  --cashier-green-soft: #eaf1fb;
   --cashier-page: #f5f7f8;
-  --cashier-text: #1d2d27;
-  --cashier-muted: #708078;
-  --cashier-line: #e6ebe8;
+  --cashier-text: #212a35;
+  --cashier-muted: #737c89;
+  --cashier-line: #e7eaee;
   font-family: Inter, 'Segoe UI', ui-sans-serif, system-ui, sans-serif;
 }
 .cashier-sidebar {
-  background: #124d36;
+  background: #0b3f80;
   border-right: 0;
 }
 .cashier-sidebar__brand img {
@@ -756,7 +756,7 @@
 }
 .cashier-header {
   min-height: 72px;
-  box-shadow: 0 3px 18px rgb(20 48 36 / 3%);
+  box-shadow: 0 3px 18px rgb(23 42 69 / 3%);
 }
 .cashier-content {
   padding: clamp(1.1rem, 2.6vw, 2rem) clamp(1rem, 3vw, 2.5rem);
@@ -770,7 +770,7 @@
 .cashier-panel,
 .cashier-summary-card {
   border-radius: 14px;
-  box-shadow: 0 4px 18px rgb(27 57 42 / 3%);
+  box-shadow: 0 4px 18px rgb(29 50 81 / 3%);
 }
 .cashier-summary-card {
   min-height: 133px;
@@ -807,7 +807,7 @@
   align-items: center;
   gap: 0.6rem;
   border-top: 1px solid var(--cashier-line);
-  color: #35463d;
+  color: #394250;
   font-size: 0.72rem;
   font-weight: 650;
   text-decoration: none;
@@ -817,7 +817,7 @@
 }
 .admin-quick-actions > a > span:last-child {
   margin-left: auto;
-  color: #87958d;
+  color: #89929d;
 }
 .admin-quick-actions .cashier-icon {
   width: 17px;
@@ -847,16 +847,16 @@
 .settings-form label {
   display: grid;
   gap: 0.45rem;
-  color: #456353;
+  color: #465c7c;
   font-size: 0.8rem;
 }
 .settings-form input {
   min-height: 42px;
   padding: 0.6rem 0.7rem;
-  border: 1px solid #dce5df;
+  border: 1px solid #dde3eb;
   border-radius: 8px;
-  background: #fbfefc;
-  color: #28533f;
+  background: #fcfdff;
+  color: #2b4974;
   font-size: 0.9rem;
 }
 .settings-form .cashier-primary-action {
@@ -867,7 +867,7 @@
 .settings-form > h3 {
   grid-column: 1 / -1;
   margin: 0;
-  color: #28533f;
+  color: #2b4974;
   font-size: 0.9rem;
 }
 .demo-note {
@@ -894,7 +894,7 @@
   grid-template-columns: repeat(7, minmax(0, 1fr));
   align-items: end;
   gap: 1.1rem;
-  background: repeating-linear-gradient(to bottom, #fff 0, #fff 64px, #edf1ee 65px, #fff 66px);
+  background: repeating-linear-gradient(to bottom, #fff 0, #fff 64px, #edf0f4 65px, #fff 66px);
 }
 .report-chart__column {
   height: 100%;
@@ -908,17 +908,17 @@
   width: min(100%, 58px);
   min-height: 14px;
   border-radius: 7px 7px 2px 2px;
-  background: linear-gradient(180deg, #4caa7a, #176246);
+  background: linear-gradient(180deg, #4994fb, #0b4da2);
 }
 .report-chart__column small {
-  color: #718078;
+  color: #747d89;
   font-size: 0.63rem;
 }
 .auth-card {
   padding: clamp(1.6rem, 4vw, 2.5rem);
-  border-color: #e2ebe5;
+  border-color: #e3e9f1;
   border-radius: 18px;
-  box-shadow: 0 22px 70px rgb(21 59 42 / 10%);
+  box-shadow: 0 22px 70px rgb(25 51 87 / 10%);
 }
 .auth-card h1 {
   margin-bottom: 0.55rem;
@@ -936,7 +936,7 @@
 .auth-card .stack select {
   min-height: 44px;
   padding: 0.68rem 0.75rem;
-  border: 1px solid #d8e3dc;
+  border: 1px solid #dae0ea;
   border-radius: 8px;
   background: #fff;
 }
@@ -944,11 +944,11 @@
   min-height: 46px;
   margin-top: 0.65rem;
   border-radius: 8px;
-  background: #176246;
+  background: #0b4da2;
 }
 .auth-note {
   margin: 1rem 0 0;
-  color: #8a9690;
+  color: #8c939d;
   font-size: 0.65rem;
   line-height: 1.5;
 }
@@ -967,7 +967,7 @@
   min-width: 0;
   display: grid;
   gap: 0.4rem;
-  color: #526158;
+  color: #555d6a;
   font-size: 0.63rem;
   font-weight: 700;
 }
@@ -982,7 +982,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
-  color: #79877f;
+  color: #7b848f;
   font-size: 0.57rem;
   font-weight: 650;
 }
@@ -990,7 +990,7 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #a9b6ae;
+  background: #abb3be;
 }
 .barcode-scanner-input__signal.is-active {
   color: #176246;
@@ -1005,21 +1005,21 @@
   display: flex;
   align-items: center;
   gap: 0.45rem;
-  border: 1px solid #74b28c;
+  border: 1px solid #64a3fa;
   border-radius: 8px;
   background: #fff;
-  box-shadow: 0 0 0 3px rgb(22 128 75 / 7%);
+  box-shadow: 0 0 0 3px rgb(26 104 203 / 7%);
 }
 .barcode-scanner-input__control:focus-within {
-  border-color: #176246;
-  box-shadow: 0 0 0 3px rgb(22 128 75 / 14%);
+  border-color: #0b4da2;
+  box-shadow: 0 0 0 3px rgb(26 104 203 / 14%);
 }
 .barcode-scanner-input__control input {
   min-width: 0;
   padding: 0.45rem 0.4rem;
   border: 0;
   background: transparent;
-  color: #27372f;
+  color: #2b3340;
   font-size: 0.78rem;
 }
 .barcode-scanner-input__control button {
@@ -1028,8 +1028,8 @@
   padding: 0.4rem 0.6rem;
   border: 0;
   border-radius: 6px;
-  background: #e8f4ed;
-  color: #176246;
+  background: #eaf1fb;
+  color: #0b4da2;
   cursor: pointer;
   font-size: 0.65rem;
   font-weight: 750;
@@ -1040,7 +1040,7 @@
 }
 .barcode-scanner-input__status {
   min-height: 0.9rem;
-  color: #7e8d84;
+  color: #808996;
   font-size: 0.57rem;
   font-weight: 500;
 }
@@ -1050,7 +1050,7 @@
   padding: 0;
   border: 0;
   background: transparent;
-  color: #176246;
+  color: #0b4da2;
   cursor: pointer;
   font: inherit;
   font-size: 0.58rem;
@@ -1060,15 +1060,15 @@
 }
 .barcode-scanner__diagnostics-toggle--secondary {
   justify-self: start;
-  color: #63736a;
+  color: #666f7d;
 }
 .scanner-diagnostics {
   padding: 0.85rem;
   display: grid;
   gap: 0.7rem;
-  border: 1px solid #d9e8de;
+  border: 1px solid #dbe4f2;
   border-radius: 9px;
-  background: linear-gradient(135deg, #f7fbf8, #fff);
+  background: linear-gradient(135deg, #f7fafe, #fff);
 }
 .scanner-diagnostics__heading {
   display: flex;
@@ -1078,7 +1078,7 @@
 }
 .scanner-diagnostics__heading p {
   margin: 0 0 0.2rem;
-  color: #176246;
+  color: #0b4da2;
   font-size: 0.57rem;
   font-weight: 800;
   letter-spacing: 0.1em;
@@ -1086,7 +1086,7 @@
 }
 .scanner-diagnostics__heading h2 {
   margin: 0;
-  color: #263b30;
+  color: #27364d;
   font-size: 0.82rem;
 }
 .scanner-diagnostics__grid {
@@ -1099,7 +1099,7 @@
   padding: 0.5rem;
   display: grid;
   gap: 0.2rem;
-  border: 1px solid #e2ece5;
+  border: 1px solid #e3eaf3;
   border-radius: 6px;
   background: #fff;
 }
@@ -1107,7 +1107,7 @@
 .scanner-diagnostics__note,
 .scanner-diagnostics__result {
   margin: 0;
-  color: #77867d;
+  color: #79828f;
   font-size: 0.57rem;
   line-height: 1.45;
 }
@@ -1115,8 +1115,8 @@
   display: inline-flex;
   padding: 0.25rem 0.45rem;
   border-radius: 999px;
-  background: #edf5ef;
-  color: #417054;
+  background: #eef3fb;
+  color: #406598;
   font-size: 0.62rem;
   font-weight: 700;
 }
@@ -1130,27 +1130,27 @@
   text-align: center;
 }
 .expenses-empty-state strong {
-  color: #304438;
+  color: #303f56;
 }
 .expenses-empty-state span {
-  color: #75837b;
+  color: #77808b;
   font-size: 0.74rem;
 }
 .expenses-empty-state button,
 .expenses-empty-state a {
   margin-top: 0.4rem;
   padding: 0.55rem 0.75rem;
-  border: 1px solid #b9d9c4;
+  border: 1px solid #b7d2f8;
   border-radius: 7px;
   background: #fff;
-  color: #176246;
+  color: #0b4da2;
   cursor: pointer;
   font-size: 0.68rem;
   font-weight: 750;
 }
 .scanner-diagnostics__grid strong {
   overflow: hidden;
-  color: #304438;
+  color: #303f56;
   font-size: 0.62rem;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -1168,25 +1168,25 @@
 }
 .scanner-diagnostics__actions button:disabled {
   cursor: wait;
-  color: #87958d;
+  color: #89929d;
 }
 .scanner-diagnostics__test-field {
   display: grid;
   gap: 0.3rem;
-  color: #506157;
+  color: #535d6b;
   font-size: 0.6rem;
 }
 .scanner-diagnostics__test-field input {
   min-height: 37px;
   padding: 0.45rem 0.55rem;
-  border: 1px solid #cdded3;
+  border: 1px solid #cfdae9;
   border-radius: 6px;
-  color: #263b30;
+  color: #27364d;
   font-size: 0.68rem;
 }
 .scanner-diagnostics__result {
   min-height: 0.9rem;
-  color: #176246;
+  color: #0b4da2;
 }
 .pos-order-panel {
   position: sticky;
@@ -1209,7 +1209,7 @@
   padding: 0.65rem 0.8rem;
   border: 1px solid #f0dfb5;
   border-radius: 8px;
-  background: #fff9eb;
+  background: #f6fafe;
   color: #806121;
   font-size: 0.68rem;
 }
@@ -1220,7 +1220,7 @@
   padding: 1rem;
   display: grid;
   place-items: center;
-  background: rgb(10 28 19 / 48%);
+  background: rgb(11 24 42 / 48%);
 }
 .pos-payment-modal {
   position: relative;
@@ -1228,7 +1228,7 @@
   max-height: min(90vh, 820px);
   overflow-y: auto;
   padding: 1.5rem;
-  border: 1px solid #e3eae5;
+  border: 1px solid #e4e8ef;
   border-radius: 16px;
   background: #fff;
   box-shadow: 0 24px 80px rgb(0 0 0 / 20%);
@@ -1246,8 +1246,8 @@
   height: 34px;
   border: 0;
   border-radius: 8px;
-  background: #f1f5f2;
-  color: #47584e;
+  background: #f1f4f8;
+  color: #4a5462;
   cursor: pointer;
   font-size: 1.3rem;
 }
@@ -1255,17 +1255,17 @@
   margin-top: 0.9rem;
   display: grid;
   gap: 0.4rem;
-  color: #456353;
+  color: #465c7c;
   font-size: 0.8rem;
 }
 .pos-payment-modal input,
 .pos-payment-modal select {
   min-height: 43px;
   padding: 0.65rem 0.75rem;
-  border: 1px solid #dce5df;
+  border: 1px solid #dde3eb;
   border-radius: 8px;
-  background: #fbfefc;
-  color: #28533f;
+  background: #fcfdff;
+  color: #2b4974;
   font-size: 0.9rem;
 }
 .pos-payment-modal > .pos-checkout-button {
@@ -1277,7 +1277,7 @@
 }
 .inventory-form-note {
   margin: -0.45rem 0 0.8rem;
-  color: #839087;
+  color: #858d99;
   font-size: 0.64rem;
   line-height: 1.5;
 }
@@ -1298,7 +1298,7 @@
 }
 .operations-empty {
   padding: 2rem !important;
-  color: #7d8982 !important;
+  color: #7f8690 !important;
   text-align: center;
   white-space: normal;
 }
@@ -1317,7 +1317,7 @@
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: #a1aaa4;
+  background: #a2a8b0;
   box-shadow: 0 0 0 4px #f0f2f0;
 }
 .register-state-light.is-open {
@@ -1329,16 +1329,16 @@
   gap: 0.2rem;
 }
 .register-state-card > div strong {
-  color: #283c30;
+  color: #28374e;
   font-size: 0.79rem;
 }
 .register-state-card > div span {
-  color: #7c8981;
+  color: #7e8691;
   font-size: 0.63rem;
 }
 .register-empty {
   padding: 2rem 1rem;
-  color: #819087;
+  color: #838c99;
   font-size: 0.7rem;
   text-align: center;
 }
@@ -1348,7 +1348,7 @@
 }
 .cashier-status--draft {
   background: #f0f2f0;
-  color: #67756c;
+  color: #69727e;
 }
 .cashier-status--received {
   background: #e6f5eb;
@@ -1385,16 +1385,16 @@
 }
 .cashier-profile-details > div {
   padding: 1rem 0.4rem;
-  border-bottom: 1px solid #edf1ee;
+  border-bottom: 1px solid #edf0f4;
 }
 .cashier-profile-details dt {
   margin-bottom: 0.35rem;
-  color: #859088;
+  color: #868d97;
   font-size: 0.6rem;
 }
 .cashier-profile-details dd {
   margin: 0;
-  color: #29372f;
+  color: #2c343f;
   font-size: 0.74rem;
   font-weight: 650;
 }
@@ -1403,7 +1403,7 @@
 }
 .cashier-shift-card > p:first-child {
   margin-bottom: 0.55rem;
-  color: #176246;
+  color: #0b4da2;
   font-size: 0.6rem;
   font-weight: 800;
   letter-spacing: 0.1em;
@@ -1423,10 +1423,10 @@
   display: grid;
   gap: 0.3rem;
   border-radius: 8px;
-  background: #f2f7f3;
+  background: #f2f6fb;
 }
 .cashier-shift-card > div small {
-  color: #839087;
+  color: #858d99;
   font-size: 0.59rem;
 }
 .cashier-shift-card > div strong {
@@ -1434,7 +1434,7 @@
 }
 .cashier-shift-card__note {
   margin: 0.8rem 0 0;
-  color: #929c96;
+  color: #949aa2;
   font-size: 0.58rem;
   line-height: 1.5;
 }
@@ -1479,7 +1479,7 @@
     inset: 0;
     display: block;
     border: 0;
-    background: rgb(5 21 14 / 48%);
+    background: rgb(9 18 29 / 48%);
     opacity: 0;
     pointer-events: none;
     transition: opacity 180ms ease;
@@ -1576,34 +1576,34 @@
   }
 }
 
-/* Readability + brand green pass: bigger type, green taken from the landing page (#176246). */
+/* Readability pass: bigger type, blue taken from the landing page (#0b4da2). */
 .cashier-shell {
   --cashier-sidebar: 268px;
-  --cashier-green: #176246;
-  --cashier-green-dark: #11503a;
-  --cashier-green-soft: #e8f1ea;
-  --cashier-page: #f4f6f1;
-  --cashier-text: #16261d;
-  --cashier-muted: #5c6c62;
-  --cashier-ink: #16261d;
-  --cashier-line: #dfe6dd;
+  --cashier-green: #0b4da2;
+  --cashier-green-dark: #0d4284;
+  --cashier-green-soft: #e9eff7;
+  --cashier-page: #f2f5fa;
+  --cashier-text: #19222f;
+  --cashier-muted: #5f6876;
+  --cashier-ink: #19222f;
+  --cashier-line: #dee4ed;
 }
 .cashier-content {
   padding: clamp(1.5rem, 2.6vw, 2.6rem) clamp(1.35rem, 3vw, 2.75rem);
   background:
-    radial-gradient(circle at 94% 0%, rgb(23 98 70 / 7%), transparent 28rem), var(--cashier-page);
+    radial-gradient(circle at 94% 0%, rgb(11 77 162 / 7%), transparent 28rem), var(--cashier-page);
 }
 
-/* Sidebar: landing green, roomier rows */
+/* Sidebar: landing blue, roomier rows */
 .cashier-sidebar {
-  background: linear-gradient(180deg, #176246, #0f4430);
+  background: linear-gradient(180deg, #0b4da2, #183966);
 }
 .cashier-sidebar__brand small {
-  color: #b6f0cd;
+  color: #cde2ff;
   font-size: 0.68rem;
 }
 .cashier-nav-group > p {
-  color: rgb(233 250 240 / 62%);
+  color: rgb(239 246 255 / 62%);
   font-size: 0.7rem;
 }
 .cashier-nav-item {
@@ -1618,14 +1618,14 @@
 }
 .cashier-nav-item small {
   padding: 0.24rem 0.45rem;
-  background: #2f9d63;
+  background: #3984ea;
   font-size: 0.62rem;
 }
 .cashier-sidebar__user strong {
   font-size: 0.88rem;
 }
 .cashier-sidebar__user small {
-  color: #badfc6;
+  color: #bad6ff;
   font-size: 0.74rem;
 }
 .cashier-sidebar__collapse {
@@ -1677,7 +1677,7 @@
   border: 0;
   cursor: pointer;
   font-size: 0.92rem;
-  box-shadow: 0 8px 20px rgb(23 98 70 / 18%);
+  box-shadow: 0 8px 20px rgb(11 77 162 / 18%);
 }
 .cashier-panel {
   border-radius: 16px;
@@ -1728,13 +1728,13 @@
 /* Tables */
 .cashier-table th {
   padding-block: 0.95rem;
-  color: #55655b;
+  color: #58616f;
   font-size: 0.74rem;
   letter-spacing: 0.05em;
 }
 .cashier-table td {
   padding: 1rem 0.9rem;
-  color: #3f5147;
+  color: #424d5c;
   font-size: 0.88rem;
   line-height: 1.5;
 }
@@ -1830,7 +1830,7 @@
 }
 .admin-quick-actions > a {
   min-height: 50px;
-  color: #2f4436;
+  color: #2e3f58;
   font-size: 0.88rem;
 }
 .register-state-card > div strong {
@@ -1902,9 +1902,9 @@
 }
 .cashier-shift-action {
   padding: 0.55rem 1.05rem;
-  border: 1px solid #176246;
+  border: 1px solid #0b4da2;
   border-radius: 10px;
-  background: #176246;
+  background: #0b4da2;
   color: #fff;
   font-size: 0.82rem;
   font-weight: 700;
@@ -1915,8 +1915,8 @@
     box-shadow 0.15s ease;
 }
 .cashier-shift-action:hover {
-  background: #124a34;
-  box-shadow: 0 6px 14px rgb(23 98 70 / 18%);
+  background: #1b3e6f;
+  box-shadow: 0 6px 14px rgb(11 77 162 / 18%);
 }
 .cashier-shift-action.is-end {
   border-color: #cf7565;
@@ -1934,14 +1934,14 @@
   cursor: not-allowed;
 }
 .cashier-shift-action.is-unavailable:hover {
-  background: #176246;
+  background: #0b4da2;
   box-shadow: none;
 }
 .cashier-shift-action.is-end.is-unavailable:hover {
   background: #fff;
 }
 .cashier-shift-action:focus-visible {
-  outline: 3px solid #23a26b;
+  outline: 3px solid #3d88ee;
   outline-offset: 2px;
 }
 /* Cash drawer: five figures (float, cash sales, utang cash, paid in/out, expected). */
@@ -1963,10 +1963,10 @@
 .register-float-note {
   margin: 0.2rem 0 0.9rem;
   padding: 0.7rem 0.9rem;
-  border-left: 3px solid #176246;
+  border-left: 3px solid #0b4da2;
   border-radius: 8px;
-  background: #f2f8f4;
-  color: #47584e;
+  background: #f3f7fc;
+  color: #4a5462;
   font-size: 0.78rem;
 }
 .cashier-shift-modal {
@@ -1975,7 +1975,7 @@
 .cashier-shift-empty {
   margin: 0;
   padding: 0.4rem;
-  color: #6d7a73;
+  color: #6f7782;
   font-size: 0.85rem;
 }
 .cashier-shift-float {
@@ -1984,7 +1984,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  border: 1px solid #dfe7e1;
+  border: 1px solid #e0e5ed;
   border-radius: 12px;
   background: #fbfdfc;
 }
@@ -1993,28 +1993,28 @@
   gap: 0.2rem;
 }
 .cashier-shift-float__label {
-  color: #6d7a73;
+  color: #6f7782;
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 .cashier-shift-float__value {
-  color: #176246;
+  color: #0b4da2;
   font-size: 1.35rem;
   font-weight: 700;
 }
 .cashier-shift-float__input {
   width: 150px;
   padding: 0.5rem 0.65rem;
-  border: 1px solid #ccd9d0;
+  border: 1px solid #ced6e2;
   border-radius: 9px;
-  color: #176246;
+  color: #0b4da2;
   font-size: 1.2rem;
   font-weight: 700;
 }
 .cashier-shift-float__note {
-  color: #7c8a82;
+  color: #7e8792;
   font-size: 0.76rem;
 }
 .staff-roster__add {
@@ -2029,12 +2029,12 @@
   gap: 0.35rem;
   font-size: 0.85rem;
   font-weight: 600;
-  color: #31413a;
+  color: #353d4a;
 }
 .staff-roster__add input,
 .staff-roster__rename input {
   padding: 0.65rem 0.8rem;
-  border: 1px solid #ccd9d0;
+  border: 1px solid #ced6e2;
   border-radius: 9px;
   font-size: 0.9rem;
 }
@@ -2052,7 +2052,7 @@
   justify-content: space-between;
   gap: 0.75rem;
   flex-wrap: wrap;
-  border: 1px solid #e4ebe6;
+  border: 1px solid #e5e9f0;
   border-radius: 11px;
   background: #fbfdfc;
 }
@@ -2085,7 +2085,7 @@
   display: flex;
   align-items: center;
   gap: 0.7rem;
-  border: 1px solid #e4ebe6;
+  border: 1px solid #e5e9f0;
   border-radius: 11px;
   background: #fbfdfc;
   font-size: 0.9rem;
@@ -2097,7 +2097,7 @@
   display: grid;
   place-items: center;
   border-radius: 50%;
-  background: #176246;
+  background: #0b4da2;
   color: #fff;
   font-size: 0.72rem;
   font-weight: 700;
@@ -2106,8 +2106,8 @@
   margin-left: auto;
   padding: 0.2rem 0.55rem;
   border-radius: 999px;
-  background: #e8f2ec;
-  color: #176246;
+  background: #eaf0f8;
+  color: #0b4da2;
   font-size: 0.72rem;
   font-weight: 700;
 }
@@ -2136,14 +2136,14 @@
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
-  color: #5c6d63;
+  color: #5f6977;
   font-size: 0.72rem;
 }
 .cashier-shift-clock b {
   padding: 0.05rem 0.4rem;
   border-radius: 999px;
-  background: #e8f2ec;
-  color: #176246;
+  background: #eaf0f8;
+  color: #0b4da2;
   font-size: 0.72rem;
   font-variant-numeric: tabular-nums;
   font-weight: 700;
