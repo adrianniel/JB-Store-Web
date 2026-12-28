@@ -1,30 +1,30 @@
-/* Cashier + admin workspace · landing-page theme: warm cream, deep pharmacy green, Poppins type. */
+/* Cashier + admin workspace · JB STORE theme: cool paper, trapal blue, Poppins type. */
 .cashier-shell.is-themed {
-  --cashier-green: #006451;
-  --cashier-green-dark: #073b31;
-  --cashier-green-soft: #e8f1e2;
-  --cashier-page: #fffff0;
-  --cashier-text: #172d24;
-  --cashier-muted: #5d7066;
-  --cashier-line: #e1e5d4;
-  --cashier-line-strong: #cfdbcb;
-  --cashier-cream-soft: #fbfae9;
-  --cashier-paper: #fffef7;
+  --cashier-green: #0b4da2;
+  --cashier-green-dark: #082f5e;
+  --cashier-green-soft: #e4eefd;
+  --cashier-page: #f5f8fb;
+  --cashier-text: #19283d;
+  --cashier-muted: #616c7b;
+  --cashier-line: #dee3e9;
+  --cashier-line-strong: #cdd8e8;
+  --cashier-cream-soft: #edf3f9;
+  --cashier-paper: #ffffff;
   --cashier-radius: 22px;
-  --cashier-shadow: 0 18px 44px rgb(7 59 49 / 7%);
-  --pos-cream: #fffff0;
-  --pos-cream-soft: #fbfae9;
-  --pos-paper: #fffef7;
-  --pos-green: #006451;
-  --pos-green-bright: #087560;
-  --pos-green-deep: #073b31;
-  --pos-ink: #172d24;
-  --pos-muted: #5d7066;
-  --pos-line: #e1e5d4;
-  --pos-line-strong: #cfdbcb;
+  --cashier-shadow: 0 18px 44px rgb(8 47 94 / 7%);
+  --pos-cream: #f5f8fb;
+  --pos-cream-soft: #edf3f9;
+  --pos-paper: #ffffff;
+  --pos-green: #0b4da2;
+  --pos-green-bright: #1a61bc;
+  --pos-green-deep: #082f5e;
+  --pos-ink: #19283d;
+  --pos-muted: #616c7b;
+  --pos-line: #dee3e9;
+  --pos-line-strong: #cdd8e8;
   --pos-radius-lg: 22px;
   --pos-radius-md: 14px;
-  --pos-shadow: 0 18px 44px rgb(7 59 49 / 7%);
+  --pos-shadow: 0 18px 44px rgb(8 47 94 / 7%);
   background: var(--cashier-page);
   color: var(--cashier-text);
   font-family: 'Poppins', sans-serif;
@@ -36,8 +36,8 @@
 
 .cashier-shell.is-themed .cashier-content {
   background:
-    radial-gradient(circle at 96% -4%, rgb(0 100 81 / 9%), transparent 32rem),
-    linear-gradient(180deg, #fffff0 0%, #f7f6e6 100%);
+    radial-gradient(circle at 96% -4%, rgb(11 77 162 / 9%), transparent 32rem),
+    linear-gradient(180deg, #f5f8fb 0%, #f0f6fb 100%);
 }
 
 .cashier-shell.is-themed :is(button, a, input, select, textarea):focus-visible,
@@ -48,8 +48,8 @@
 
 /* Workspace header */
 .cashier-shell.is-themed .cashier-header {
-  border-bottom-color: #e4e8d7;
-  background: rgb(255 255 240 / 94%);
+  border-bottom-color: #e1e6ec;
+  background: rgb(245 248 251 / 94%);
 }
 
 .cashier-shell.is-themed :where(.cashier-header__title p) {
@@ -88,7 +88,7 @@
 }
 
 .cashier-shell.is-themed :where(.cashier-header__date strong) {
-  color: #2b4b3f;
+  color: #2f4462;
 }
 
 .cashier-shell.is-themed :where(.cashier-profile-menu) {
@@ -96,7 +96,7 @@
 }
 
 .cashier-shell.is-themed :where(.cashier-profile-menu:hover) {
-  background: #f2f4e4;
+  background: #eef3f9;
 }
 
 .cashier-shell.is-themed :where(.cashier-profile-menu__copy small) {
@@ -106,67 +106,67 @@
 /* Sidebar */
 .cashier-shell.is-themed .cashier-sidebar {
   border-right: 0;
-  border-inline-end: 1px solid rgb(255 255 240 / 12%);
+  border-inline-end: 1px solid rgb(245 248 251 / 12%);
   background:
-    radial-gradient(circle at 18% 0%, rgb(255 255 240 / 9%), transparent 18rem),
-    linear-gradient(166deg, #0a7059 0%, #006451 48%, #053f34 100%);
-  color: #fffff0;
+    radial-gradient(circle at 18% 0%, rgb(245 248 251 / 9%), transparent 18rem),
+    linear-gradient(166deg, #165cb6 0%, #0b4da2 48%, #18355d 100%);
+  color: #f5f8fb;
 }
 
 .cashier-shell.is-themed :where(.cashier-sidebar__brand) {
-  border-bottom-color: rgb(255 255 240 / 14%);
+  border-bottom-color: rgb(245 248 251 / 14%);
 }
 
 .cashier-shell.is-themed :where(.cashier-sidebar__brand strong) {
-  color: #fffff0;
+  color: #f5f8fb;
   font-style: normal;
   letter-spacing: 0.01em;
 }
 
 .cashier-shell.is-themed :where(.cashier-sidebar__brand small) {
-  color: #cce8b7;
+  color: #c9dfff;
   letter-spacing: 0.16em;
 }
 
 .cashier-shell.is-themed :where(.cashier-nav-group > p) {
-  color: rgb(255 255 240 / 48%);
+  color: rgb(245 248 251 / 48%);
   font-size: 0.64rem;
   font-weight: 700;
   letter-spacing: 0.16em;
 }
 
 .cashier-shell.is-themed :where(.cashier-nav-group + .cashier-nav-group) {
-  border-top-color: rgb(255 255 240 / 12%);
+  border-top-color: rgb(245 248 251 / 12%);
 }
 
 .cashier-shell.is-themed .cashier-nav-item {
   border-radius: 12px;
-  color: rgb(255 255 240 / 78%);
+  color: rgb(245 248 251 / 78%);
   font-weight: 500;
 }
 
 .cashier-shell.is-themed .cashier-nav-item:hover {
-  background: rgb(255 255 240 / 12%);
-  color: #fffff0;
+  background: rgb(245 248 251 / 12%);
+  color: #f5f8fb;
 }
 
 .cashier-shell.is-themed .cashier-nav-item.is-active {
   margin-inline-end: 0;
   padding-inline-end: 0.7rem;
   border-radius: 12px;
-  background: #fffff0;
+  background: #f5f8fb;
   color: var(--cashier-green);
   font-weight: 700;
-  box-shadow: 0 12px 26px rgb(3 43 35 / 18%);
+  box-shadow: 0 12px 26px rgb(14 36 65 / 18%);
 }
 
 .cashier-shell.is-themed .cashier-nav-item.is-emphasis:not(.is-active) {
-  color: #cce8b7;
+  color: #c9dfff;
 }
 
 .cashier-shell.is-themed .cashier-nav-item small {
-  background: #cce8b7;
-  color: #073b31;
+  background: #c9dfff;
+  color: #082f5e;
   font-weight: 800;
 }
 
@@ -176,30 +176,30 @@
 }
 
 .cashier-shell.is-themed :where(.cashier-sidebar__user) {
-  border-top-color: rgb(255 255 240 / 14%);
+  border-top-color: rgb(245 248 251 / 14%);
 }
 
 .cashier-shell.is-themed :where(.cashier-sidebar__user strong) {
-  color: #fffff0;
+  color: #f5f8fb;
 }
 
 .cashier-shell.is-themed :where(.cashier-sidebar__user small) {
-  color: #cce8b7;
+  color: #c9dfff;
 }
 
 .cashier-shell.is-themed :where(.cashier-avatar) {
-  background: #fffff0;
+  background: #f5f8fb;
   color: var(--cashier-green);
 }
 
 .cashier-shell.is-themed :where(.cashier-sidebar__collapse) {
-  border-color: rgb(255 255 240 / 16%);
-  color: rgb(255 255 240 / 72%);
+  border-color: rgb(245 248 251 / 16%);
+  color: rgb(245 248 251 / 72%);
 }
 
 .cashier-shell.is-themed :where(.cashier-sidebar__collapse:hover) {
-  background: rgb(255 255 240 / 10%);
-  color: #fffff0;
+  background: rgb(245 248 251 / 10%);
+  color: #f5f8fb;
 }
 
 /* Page headings */
@@ -273,11 +273,11 @@
   gap: 0.55rem;
   border: 0;
   border-radius: 999px;
-  background: linear-gradient(145deg, #087560, #006451);
+  background: linear-gradient(145deg, #1a61bc, #0b4da2);
   box-shadow:
-    0 12px 24px rgb(0 100 81 / 20%),
+    0 12px 24px rgb(11 77 162 / 20%),
     inset 0 1px 0 rgb(255 255 255 / 18%);
-  color: #fffdf1;
+  color: #fbfdff;
   cursor: pointer;
   font-size: 0.88rem;
   font-weight: 700;
@@ -285,8 +285,8 @@
 }
 
 .cashier-shell.is-themed .cashier-primary-action:hover {
-  background: linear-gradient(145deg, #09836b, #005344);
-  box-shadow: 0 16px 30px rgb(0 100 81 / 24%);
+  background: linear-gradient(145deg, #206dd0, #0e4488);
+  box-shadow: 0 16px 30px rgb(11 77 162 / 24%);
   transform: translateY(-1px);
 }
 
@@ -300,8 +300,8 @@
 
 .cashier-shell.is-themed :where(.cashier-panel__heading) {
   padding: 1.4rem 1.55rem;
-  border-bottom: 1px solid #e9ecd9;
-  background: linear-gradient(180deg, #fffff0, var(--cashier-paper));
+  border-bottom: 1px solid #e4eaf1;
+  background: linear-gradient(180deg, #f5f8fb, var(--cashier-paper));
 }
 
 .cashier-shell.is-themed :where(.cashier-panel__heading h3) {
@@ -336,7 +336,7 @@
   flex-direction: column;
   border: 1px solid var(--cashier-line);
   border-radius: var(--cashier-radius);
-  background: linear-gradient(150deg, #fffef7, var(--cashier-cream-soft));
+  background: linear-gradient(150deg, #ffffff, var(--cashier-cream-soft));
   box-shadow: var(--cashier-shadow);
 }
 
@@ -366,7 +366,7 @@
 
 .cashier-shell.is-themed :where(.cashier-summary-card span) {
   margin-top: auto;
-  color: #6d7d72;
+  color: #6f7987;
   font-size: 0.76rem;
   line-height: 1.5;
 }
@@ -379,22 +379,22 @@
 .cashier-shell.is-themed :where(.cashier-list-toolbar) {
   gap: 0.75rem;
   padding: 1.1rem 1.4rem;
-  border-bottom: 1px solid #e9ecd9;
+  border-bottom: 1px solid #e4eaf1;
   background: var(--cashier-paper);
 }
 
 .cashier-shell.is-themed :where(.cashier-search-field) {
   min-height: 48px;
   padding: 0 0.95rem;
-  border: 1.5px solid #d5dfc9;
+  border: 1.5px solid #c9dcf7;
   border-radius: 12px;
   background: #fff;
-  color: #6e8074;
+  color: #707c8c;
 }
 
 .cashier-shell.is-themed :where(.cashier-search-field:focus-within) {
   border-color: var(--cashier-green);
-  box-shadow: 0 0 0 4px rgb(0 100 81 / 10%);
+  box-shadow: 0 0 0 4px rgb(11 77 162 / 10%);
 }
 
 .cashier-shell.is-themed :where(.cashier-search-field .cashier-icon) {
@@ -407,23 +407,23 @@
 }
 
 .cashier-shell.is-themed :where(.cashier-search-field input::placeholder) {
-  color: #87958a;
+  color: #88929f;
 }
 
 .cashier-shell.is-themed :where(.cashier-filter-button) {
   min-height: 48px;
   padding: 0.65rem 0.9rem;
-  border: 1.5px solid #d5dfc9;
+  border: 1.5px solid #c9dcf7;
   border-radius: 12px;
   background: var(--cashier-paper);
-  color: #355347;
+  color: #384d6a;
   font-size: 0.8rem;
   font-weight: 600;
 }
 
 .cashier-shell.is-themed :where(.cashier-filter-button:hover) {
   border-color: var(--cashier-green);
-  background: #f5f6e6;
+  background: #f0f5fb;
 }
 
 .cashier-shell.is-themed :where(.cashier-filter-button .cashier-icon) {
@@ -443,15 +443,15 @@
 
 .cashier-shell.is-themed :where(.cashier-view-button:hover:not(:disabled)) {
   border-color: var(--cashier-green);
-  background: #f2f4e3;
+  background: #edf3f9;
 }
 
 /* Tables */
 .cashier-shell.is-themed :where(.cashier-table th) {
   padding: 0.9rem 1rem;
-  border-bottom: 1px solid #e5e8d8;
-  background: #f7f7e8;
-  color: #5d7066;
+  border-bottom: 1px solid #e1e7ec;
+  background: #f1f6fc;
+  color: #616c7b;
   font-size: 0.71rem;
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -460,14 +460,14 @@
 
 .cashier-shell.is-themed :where(.cashier-table td) {
   padding: 0.95rem 1rem;
-  border-bottom: 1px solid #eef0e1;
-  color: #43564b;
+  border-bottom: 1px solid #eaeff4;
+  color: #465261;
   font-size: 0.82rem;
   line-height: 1.5;
 }
 
 .cashier-shell.is-themed :where(.cashier-table tbody tr:hover) {
-  background: #f6f8e8;
+  background: #f2f7fd;
 }
 
 .cashier-shell.is-themed :where(.cashier-table td strong) {
@@ -475,20 +475,20 @@
 }
 
 .cashier-shell.is-themed :where(.cashier-table td small) {
-  color: #75877b;
+  color: #778393;
 }
 
 .cashier-shell.is-themed :where(.cashier-mono) {
-  color: #6b7a70 !important;
+  color: #6d7684 !important;
   font-family: Consolas, monospace;
   font-size: 0.76rem !important;
 }
 
 .cashier-shell.is-themed :where(.cashier-table-footer) {
   padding: 0.85rem 1.4rem;
-  border-top: 1px solid #e9ecd9;
+  border-top: 1px solid #e4eaf1;
   background: var(--cashier-cream-soft);
-  color: #75877b;
+  color: #778393;
   font-size: 0.7rem;
 }
 
@@ -521,8 +521,8 @@
 }
 
 .cashier-shell.is-themed :where(.cashier-status--draft) {
-  background: #f0f2e6;
-  color: #65715f;
+  background: #edf1f5;
+  color: #5d6e85;
 }
 
 .cashier-shell.is-themed :where(.cashier-status--received) {
@@ -706,8 +706,8 @@
 .cashier-shell.is-themed :where(.register-state-light) {
   width: 10px;
   height: 10px;
-  background: #b3bbb2;
-  box-shadow: 0 0 0 4px #eef0e3;
+  background: #b2b9c2;
+  box-shadow: 0 0 0 4px #ebeff4;
 }
 
 .cashier-shell.is-themed :where(.register-state-light.is-open) {
@@ -728,7 +728,7 @@
 
 .cashier-shell.is-themed :where(.register-empty) {
   padding: 2.5rem 1rem;
-  color: #75877b;
+  color: #778393;
   font-size: 0.82rem;
 }
 
@@ -755,7 +755,7 @@
 }
 
 .cashier-shell.is-themed :where(.barcode-scanner-input__signal) {
-  color: #75877b;
+  color: #778393;
   font-size: 0.66rem;
   font-weight: 600;
   letter-spacing: 0;
@@ -768,12 +768,12 @@
   border: 1.5px solid var(--cashier-line-strong);
   border-radius: 14px;
   background: #fff;
-  box-shadow: inset 0 1px 2px rgb(7 59 49 / 5%);
+  box-shadow: inset 0 1px 2px rgb(8 47 94 / 5%);
 }
 
 .cashier-shell.is-themed :where(.barcode-scanner-input__control:focus-within) {
   border-color: var(--cashier-green);
-  box-shadow: 0 0 0 4px rgb(0 100 81 / 10%);
+  box-shadow: 0 0 0 4px rgb(11 77 162 / 10%);
 }
 
 .cashier-shell.is-themed :where(.barcode-scanner-input__control input) {
@@ -782,7 +782,7 @@
 }
 
 .cashier-shell.is-themed :where(.barcode-scanner-input__control input::placeholder) {
-  color: #87958a;
+  color: #88929f;
 }
 
 .cashier-shell.is-themed :where(.barcode-scanner-input__control button) {
@@ -791,18 +791,18 @@
   padding: 0.5rem 0.85rem;
   border: 0;
   border-radius: 10px;
-  background: linear-gradient(145deg, #087560, #006451);
-  color: #fffdf1;
+  background: linear-gradient(145deg, #1a61bc, #0b4da2);
+  color: #fbfdff;
   font-size: 0.8rem;
   font-weight: 700;
 }
 
 .cashier-shell.is-themed :where(.barcode-scanner-input__control button:hover:not(:disabled)) {
-  background: linear-gradient(145deg, #09836b, #005344);
+  background: linear-gradient(145deg, #206dd0, #0e4488);
 }
 
 .cashier-shell.is-themed :where(.barcode-scanner-input__status) {
-  color: #75877b;
+  color: #778393;
   font-size: 0.68rem;
 }
 
@@ -824,15 +824,15 @@
 .cashier-shell.is-themed :where(.cashier-profile-card__identity) {
   padding-bottom: 1.4rem;
   gap: 1rem;
-  border-bottom: 1px solid #e9ecd9;
+  border-bottom: 1px solid #e4eaf1;
 }
 
 .cashier-shell.is-themed :where(.cashier-avatar--large) {
   width: 64px;
   height: 64px;
-  background: linear-gradient(145deg, #087560, #006451);
-  box-shadow: 0 10px 24px rgb(0 100 81 / 22%);
-  color: #fffff0;
+  background: linear-gradient(145deg, #1a61bc, #0b4da2);
+  box-shadow: 0 10px 24px rgb(11 77 162 / 22%);
+  color: #f5f8fb;
   font-size: 1.1rem;
 }
 
@@ -851,23 +851,23 @@
 .cashier-shell.is-themed :where(.cashier-profile-status) {
   padding: 0.3rem 0.7rem;
   border-radius: 999px;
-  background: #e8f3e5;
-  color: #0e6b42;
+  background: #e6f0fe;
+  color: #0055b4;
   font-size: 0.7rem;
   font-weight: 700;
 }
 
 .cashier-shell.is-themed :where(.cashier-profile-status i) {
-  background: #0e8a5f;
+  background: #2672d6;
 }
 
 .cashier-shell.is-themed :where(.cashier-profile-details > div) {
   padding: 1rem 0.2rem;
-  border-bottom: 1px solid #eef0e1;
+  border-bottom: 1px solid #eaeff4;
 }
 
 .cashier-shell.is-themed :where(.cashier-profile-details dt) {
-  color: #75877b;
+  color: #778393;
   font-size: 0.68rem;
   font-weight: 600;
   letter-spacing: 0.06em;
@@ -884,45 +884,45 @@
   padding: 1.6rem;
   border-color: transparent;
   background:
-    radial-gradient(circle at 88% 8%, rgb(255 255 240 / 16%), transparent 11rem),
-    linear-gradient(145deg, #087560 0%, #006451 58%, #054437 100%);
-  box-shadow: 0 20px 44px rgb(0 100 81 / 22%);
-  color: #fffff0;
+    radial-gradient(circle at 88% 8%, rgb(245 248 251 / 16%), transparent 11rem),
+    linear-gradient(145deg, #1a61bc 0%, #0b4da2 58%, #193965 100%);
+  box-shadow: 0 20px 44px rgb(11 77 162 / 22%);
+  color: #f5f8fb;
 }
 
 .cashier-shell.is-themed .cashier-shift-card > p:first-child {
-  color: #cce8b7;
+  color: #c9dfff;
 }
 
 .cashier-shell.is-themed :where(.cashier-shift-card h3) {
-  color: #fffff0;
+  color: #f5f8fb;
   font-size: 1.4rem;
   font-weight: 800;
   letter-spacing: -0.03em;
 }
 
 .cashier-shell.is-themed :where(.cashier-shift-card > span) {
-  color: rgb(255 255 240 / 78%);
+  color: rgb(245 248 251 / 78%);
   font-size: 0.8rem;
 }
 
 .cashier-shell.is-themed :where(.cashier-shift-card > div) {
-  border: 1px solid rgb(255 255 240 / 14%);
-  background: rgb(255 255 240 / 12%);
+  border: 1px solid rgb(245 248 251 / 14%);
+  background: rgb(245 248 251 / 12%);
 }
 
 .cashier-shell.is-themed :where(.cashier-shift-card > div small) {
-  color: #cce8b7;
+  color: #c9dfff;
   font-size: 0.68rem;
 }
 
 .cashier-shell.is-themed :where(.cashier-shift-card > div strong) {
-  color: #fffff0;
+  color: #f5f8fb;
   font-size: 0.92rem;
 }
 
 .cashier-shell.is-themed :where(.cashier-shift-card__note) {
-  color: rgb(255 255 240 / 64%);
+  color: rgb(245 248 251 / 64%);
   font-size: 0.7rem;
 }
 
@@ -1023,19 +1023,19 @@
 }
 
 .cashier-pos-page {
-  --pos-cream: #fffff0;
-  --pos-cream-soft: #fbfae9;
-  --pos-paper: #fffef7;
-  --pos-green: #006451;
-  --pos-green-bright: #087560;
-  --pos-green-deep: #073b31;
-  --pos-ink: #172d24;
-  --pos-muted: #5d7066;
-  --pos-line: #e1e5d4;
-  --pos-line-strong: #cfdbcb;
+  --pos-cream: #f5f8fb;
+  --pos-cream-soft: #edf3f9;
+  --pos-paper: #ffffff;
+  --pos-green: #0b4da2;
+  --pos-green-bright: #1a61bc;
+  --pos-green-deep: #082f5e;
+  --pos-ink: #19283d;
+  --pos-muted: #616c7b;
+  --pos-line: #dee3e9;
+  --pos-line-strong: #cdd8e8;
   --pos-radius-lg: 22px;
   --pos-radius-md: 14px;
-  --pos-shadow: 0 18px 44px rgb(7 59 49 / 7%);
+  --pos-shadow: 0 18px 44px rgb(8 47 94 / 7%);
 
   color: var(--pos-ink);
   font-family: 'Poppins', sans-serif;
@@ -1118,9 +1118,9 @@
 /* Current sale: the primary work surface */
 .cashier-pos-page .pos-order-panel {
   position: static;
-  border: 1px solid #cfe0d3;
+  border: 1px solid #d1dcec;
   background: var(--pos-paper);
-  box-shadow: 0 24px 56px rgb(0 100 81 / 11%);
+  box-shadow: 0 24px 56px rgb(11 77 162 / 11%);
 }
 
 .cashier-pos-page .pos-order-panel > .cashier-panel__heading {
@@ -1130,21 +1130,21 @@
     145deg,
     var(--pos-green-bright) 0%,
     var(--pos-green) 62%,
-    #005344 100%
+    #0e4488 100%
   );
-  color: #fffdf1;
+  color: #fbfdff;
 }
 
 .cashier-pos-page .pos-order-panel > .cashier-panel__heading h3 {
   margin-bottom: 0.3rem;
-  color: #fffdf1;
+  color: #fbfdff;
   font-size: clamp(1.35rem, 2vw, 1.6rem);
   font-weight: 800;
   letter-spacing: -0.02em;
 }
 
 .cashier-pos-page .pos-order-panel > .cashier-panel__heading p {
-  color: rgb(255 255 240 / 78%);
+  color: rgb(245 248 251 / 78%);
   font-size: 0.9rem;
 }
 
@@ -1157,16 +1157,16 @@
   border-radius: var(--pos-radius-md);
   background: linear-gradient(145deg, var(--pos-green-bright), var(--pos-green));
   box-shadow:
-    0 12px 24px rgb(0 100 81 / 22%),
+    0 12px 24px rgb(11 77 162 / 22%),
     inset 0 1px 0 rgb(255 255 255 / 20%);
-  color: #fffdf1;
+  color: #fbfdff;
   font-size: 0.98rem;
   font-weight: 700;
 }
 
 .cashier-pos-page .pos-order-panel > .pos-checkout-button:hover:not(:disabled) {
-  background: linear-gradient(145deg, #09836b, #005344);
-  box-shadow: 0 16px 30px rgb(0 100 81 / 26%);
+  background: linear-gradient(145deg, #206dd0, #0e4488);
+  box-shadow: 0 16px 30px rgb(11 77 162 / 26%);
   transform: translateY(-1px);
 }
 
@@ -1177,15 +1177,15 @@
 
 /* Payment dialog */
 .cashier-shell.is-themed .pos-modal-backdrop {
-  background: rgb(6 32 25 / 55%);
+  background: rgb(11 27 48 / 55%);
   backdrop-filter: blur(3px);
 }
 
 .cashier-shell.is-themed .pos-payment-modal {
-  border: 1px solid #dce3d0;
+  border: 1px solid #d5e1f2;
   border-radius: 24px;
   background: var(--pos-cream);
-  box-shadow: 0 30px 90px rgb(7 59 49 / 30%);
+  box-shadow: 0 30px 90px rgb(8 47 94 / 30%);
   color: var(--pos-ink);
 }
 
@@ -1210,17 +1210,17 @@
 
 .cashier-shell.is-themed .pos-modal-close {
   border-radius: 999px;
-  background: #f1f2e2;
+  background: #ecf1f7;
   color: var(--pos-green);
 }
 
 .cashier-shell.is-themed .pos-modal-close:hover {
   background: var(--pos-green);
-  color: #fffff0;
+  color: #f5f8fb;
 }
 
 .cashier-shell.is-themed .pos-payment-modal > label {
-  color: #355347;
+  color: #384d6a;
   font-size: 0.84rem;
   font-weight: 600;
 }
@@ -1228,9 +1228,9 @@
 .cashier-shell.is-themed .pos-payment-modal input,
 .cashier-shell.is-themed .pos-payment-modal select {
   min-height: 48px;
-  border: 1px solid #dbe3d3;
+  border: 1px solid #d6e1ef;
   border-radius: 10px;
-  background: #fffefa;
+  background: #fefefe;
   color: var(--pos-green-deep);
   font-size: 0.95rem;
 }
@@ -1255,8 +1255,8 @@
   margin-top: 1.2rem;
   border-radius: var(--pos-radius-md);
   background: linear-gradient(145deg, var(--pos-green-bright), var(--pos-green));
-  box-shadow: 0 12px 24px rgb(0 100 81 / 22%);
-  color: #fffdf1;
+  box-shadow: 0 12px 24px rgb(11 77 162 / 22%);
+  color: #fbfdff;
   font-size: 0.95rem;
   font-weight: 700;
 }
@@ -1430,18 +1430,18 @@
 @keyframes pos-success-ring {
   0% {
     box-shadow:
-      0 0 0 0 rgba(150, 191, 138, 0.85),
-      0 10px 22px rgba(23, 98, 70, 0.22);
+      0 0 0 0 rgba(126, 179, 254, 0.85),
+      0 10px 22px rgba(11, 77, 162, 0.22);
   }
   60% {
     box-shadow:
-      0 0 0 16px rgba(150, 191, 138, 0),
-      0 16px 32px rgba(23, 98, 70, 0.3);
+      0 0 0 16px rgba(126, 179, 254, 0),
+      0 16px 32px rgba(11, 77, 162, 0.3);
   }
   100% {
     box-shadow:
-      0 0 0 0 rgba(150, 191, 138, 0),
-      0 14px 30px rgba(23, 98, 70, 0.28);
+      0 0 0 0 rgba(126, 179, 254, 0),
+      0 14px 30px rgba(11, 77, 162, 0.28);
   }
 }
 
