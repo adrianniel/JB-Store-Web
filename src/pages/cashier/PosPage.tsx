@@ -880,13 +880,20 @@ export function CashierPosPage() {
             : { payment: 'credit', customerName: creditCustomer.trim(), downPayment: paid }),
       });
     } catch (error) {
-      // Nothing was saved (the server records all of a sale or none of it): fix and try again.
+      // The server records all of a sale or none of it. If only its answer was lost, pressing the
+      // button again brings back the same sale (see apiClient), never a second one.
       showToast(error instanceof Error ? error.message : 'The sale was not saved.', 'error');
       return;
     } finally {
       setSaving(false);
     }
-    setCompletedSale(shownSale(sale, saleLines));
+    const shown = shownSale(sale, saleLines);
+    // The change for the cash just typed, also when an earlier try had already saved the sale.
+    setCompletedSale(
+      paymentMethod === 'Cash'
+        ? { ...shown, change: Math.max(0, Math.round((paid - sale.total) * 100) / 100) }
+        : shown,
+    );
     setCart([]);
     setTendered('');
     setCreditCustomer('');
@@ -1537,7 +1544,7 @@ export function CashierPosPage() {
                 <textarea
                   value={noChargeReason}
                   onChange={(event) => setNoChargeReason(event.target.value)}
-                  placeholder="Example: owner's personal use, staff medical kit"
+                  placeholder="Example: owner's personal use, used in the store"
                   rows={3}
                   required
                 />

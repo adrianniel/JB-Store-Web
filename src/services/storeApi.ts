@@ -269,6 +269,8 @@ export const importProducts = (rows: ImportRow[], dryRun: boolean) =>
   apiRequest<ImportResult[]>('/products/import', {
     method: 'POST',
     body: JSON.stringify({ rows, dryRun }),
+    // A long list takes longer than the usual limit.
+    signal: AbortSignal.timeout(5 * 60_000),
   });
 
 /* ---- Details for a newly scanned product ---- */
@@ -345,8 +347,14 @@ export const listSales = () => apiRequest<ApiSale[]>('/sales');
 export const listSalesBetween = (from: string, to: string) =>
   apiRequest<ApiSale[]>(`/sales?from=${from}&to=${to}`);
 
+/** The cash received does not make it another sale: sent again after a dropped connection, the
+ * sale already saved comes back. */
 export const createSale = (input: NewSale) =>
-  apiRequest<ApiSale>('/sales', { method: 'POST', body: JSON.stringify(input) });
+  apiRequest<ApiSale>(
+    '/sales',
+    { method: 'POST', body: JSON.stringify(input) },
+    JSON.stringify({ ...input, amountTendered: undefined }),
+  );
 
 export const voidSale = (id: number, reason: string) =>
   apiRequest<ApiSale>(`/sales/${id}/void`, { method: 'POST', body: JSON.stringify({ reason }) });
