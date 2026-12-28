@@ -22,7 +22,7 @@ export class ErrorScreen extends Component<{ children: ReactNode }, { error: Err
           margin: '12vh auto',
           padding: '24px 20px',
           fontFamily: 'Poppins, system-ui, sans-serif',
-          color: '#13322a',
+          color: '#082f5e',
         }}
       >
         <h1 style={{ fontSize: '1.4rem', margin: '0 0 8px' }}>
@@ -38,7 +38,7 @@ export class ErrorScreen extends Component<{ children: ReactNode }, { error: Err
             wordBreak: 'break-word',
             padding: 12,
             borderRadius: 10,
-            background: '#f3f5ef',
+            background: '#f5f8fb',
             fontSize: '0.8rem',
           }}
         >
@@ -52,7 +52,7 @@ export class ErrorScreen extends Component<{ children: ReactNode }, { error: Err
             padding: '10px 18px',
             border: 0,
             borderRadius: 10,
-            background: '#1d5c46',
+            background: '#0b4da2',
             color: '#fff',
             fontWeight: 600,
             cursor: 'pointer',
