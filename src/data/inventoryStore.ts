@@ -8,7 +8,7 @@ export type InventoryProduct = {
   id?: number;
   barcode: string;
   product: string;
-  /** Generic / brand, e.g. "Paracetamol / Unilab". */
+  /** Details / brand, e.g. "In tomato sauce / Sample". */
   detail: string;
   /** What one piece is sold as: Can, Kilo, Sack… */
   unit: string;
