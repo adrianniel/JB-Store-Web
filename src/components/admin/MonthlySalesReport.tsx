@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { readStore } from '../../data/storeInfo';
 import { downloadPdf } from '../../lib/pdf';
 import { downloadXlsx } from '../../lib/xlsx';
 import { getDailyCosts, listSalesBetween, type ApiDayCost } from '../../services/storeApi';
@@ -51,23 +52,6 @@ const money = (amount: number) =>
 const round = (amount: number) => Math.round(amount * 100) / 100;
 
 const localDay = (iso: string) => new Date(iso).toLocaleDateString('en-CA');
-
-function readStore() {
-  try {
-    const settings = JSON.parse(localStorage.getItem('jbstore_settings') ?? '{}') as {
-      name?: string;
-      address?: string;
-      phone?: string;
-    };
-    return {
-      name: settings.name?.trim() || 'Dagohoy Pharmacy',
-      address: settings.address?.trim() || '',
-      phone: settings.phone?.trim() || '',
-    };
-  } catch {
-    return { name: 'Dagohoy Pharmacy', address: '', phone: '' };
-  }
-}
 
 function monthLabel(month: string) {
   const [year, index] = month.split('-').map(Number);

@@ -4,6 +4,7 @@
  * printed or given to customers. One component, so the record after a sale and the record
  * opened again from Transactions are always the same.
  */
+import { readStore } from '../../data/storeInfo';
 
 export type ReceiptLine = { product: string; quantity: number; unitPrice: number };
 
@@ -43,26 +44,8 @@ function dateTime(value: string) {
   })} ${date.toLocaleTimeString('en-PH', { hour: '2-digit', minute: '2-digit', hour12: true })}`;
 }
 
-/** Store details shown on the record header, from Owner → Settings. */
-function readStoreDetails() {
-  try {
-    const settings = JSON.parse(localStorage.getItem('jbstore_settings') ?? '{}') as {
-      name?: string;
-      address?: string;
-      phone?: string;
-    };
-    return {
-      name: settings.name?.trim() || 'Dagohoy Pharmacy',
-      address: settings.address?.trim() || '',
-      phone: settings.phone?.trim() || '',
-    };
-  } catch {
-    return { name: 'Dagohoy Pharmacy', address: '', phone: '' };
-  }
-}
-
 export function ThermalReceipt({ data }: { data: ReceiptData }) {
-  const store = readStoreDetails();
+  const store = readStore();
   const itemCount = data.lines.reduce((sum, line) => sum + line.quantity, 0);
   const reference = data.gcashReference
     ? data.gcashReference.length < 13

@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ControlDeck, ControlPanel, type ControlItem } from '../../components/ControlDeck';
 import { getCurrentAccount } from '../../data/accountStore';
+import { readStore } from '../../data/storeInfo';
 import { downloadXlsx } from '../../lib/xlsx';
 import { ShiftReportModal } from '../../components/cashier/ShiftReport';
 import {
@@ -300,22 +301,13 @@ function DutyReports({ onOpen }: { onOpen: (shift: ShiftRecord) => void }) {
   const netDifference = rows.reduce((sum, shift) => sum + shiftVariance(shift).variance, 0);
 
   function exportExcel() {
-    let pharmacy = 'Dagohoy Pharmacy';
-    try {
-      const settings = JSON.parse(
-        localStorage.getItem('jbstore_settings') ?? '{}',
-      ) as { name?: string };
-      pharmacy = settings.name?.trim() || pharmacy;
-    } catch {
-      // keep the default name
-    }
     const periodLabel = period === 'all' ? 'All saved shifts' : `Last ${period} days`;
     const round = (value: number) => Math.round(value * 100) / 100;
     downloadXlsx(`jbstore-duty-reports-${new Date().toLocaleDateString('en-CA')}.xlsx`, [
       {
         name: 'Duty reports',
         title: [
-          pharmacy,
+          readStore().name,
           `Duty reports: ${cashier === 'all' ? 'Everyone' : cashier} · ${periodLabel}`,
           `Generated ${new Date().toLocaleString('en-PH')}`,
         ],

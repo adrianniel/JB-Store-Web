@@ -1,4 +1,6 @@
-/** Pharmacy name, address and phone from the saved settings, for printed documents. */
+const DEFAULT_NAME = 'JB STORE';
+
+/** Store name, address and phone from the saved settings, for printed documents. */
 export function readStore() {
   try {
     const settings = JSON.parse(localStorage.getItem('jbstore_settings') ?? '{}') as {
@@ -7,11 +9,11 @@ export function readStore() {
       phone?: string;
     };
     return {
-      name: settings.name?.trim() || 'Dagohoy Pharmacy',
+      name: settings.name?.trim() || DEFAULT_NAME,
       address: settings.address?.trim() || '',
       phone: settings.phone?.trim() || '',
     };
   } catch {
-    return { name: 'Dagohoy Pharmacy', address: '', phone: '' };
+    return { name: DEFAULT_NAME, address: '', phone: '' };
   }
 }

@@ -6,6 +6,7 @@ import { downloadJpg } from '../../lib/pdf';
 import { downloadXlsx } from '../../lib/xlsx';
 import { ThermalReceipt } from '../../components/cashier/ThermalReceipt';
 import { getCurrentAccount } from '../../data/accountStore';
+import { readStore } from '../../data/storeInfo';
 import { listSalesBetween } from '../../services/storeApi';
 
 const SALES_KEY = 'jbstore_sales';
@@ -50,17 +51,6 @@ const isPendingGcash = (sale: { payment: string; status: string; paymentStatus?:
   sale.status !== 'Voided' &&
   (sale.status === 'Pending GCash' ||
     (sale.paymentStatus !== undefined && sale.paymentStatus !== 'Paid'));
-
-function readPharmacyName() {
-  try {
-    const settings = JSON.parse(localStorage.getItem('jbstore_settings') ?? '{}') as {
-      name?: string;
-    };
-    return settings.name?.trim() || 'Dagohoy Pharmacy';
-  } catch {
-    return 'Dagohoy Pharmacy';
-  }
-}
 
 export function CashierTransactionsPage() {
   const isOwner = getCurrentAccount()?.role === 'ADMIN';
@@ -230,7 +220,7 @@ export function CashierTransactionsPage() {
   function exportExcel() {
     const generated = new Date().toLocaleString('en-PH');
     const title = [
-      readPharmacyName(),
+      readStore().name,
       `Transactions: ${VIEW_LABELS[view]} (${rangeLabel()})`,
       `Generated ${generated}${query.trim() ? ` · record search “${query.trim()}”` : ''}`,
     ];
