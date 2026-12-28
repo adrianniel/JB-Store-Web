@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { getInventory } from '../../data/inventoryStore';
+import { round3 } from '../../data/quantity';
 import { downloadPdf } from '../../lib/pdf';
 import { downloadXlsx } from '../../lib/xlsx';
 import { listSalesBetween, type ApiSale } from '../../services/storeApi';
@@ -46,8 +47,25 @@ const longDate = (day: string) =>
 
 /** Short unit words as written in the booklet. */
 const UNIT_SHORT: Record<string, string> = {
-  Tablet: 'tab',
-  Capsule: 'cap',
+  Kilo: 'kg',
+  Meter: 'm',
+  Foot: 'ft',
+  Liter: 'L',
+  Sack: 'sack',
+  Bag: 'bag',
+  Can: 'can',
+  Jar: 'jar',
+  Bar: 'bar',
+  Case: 'case',
+  Tray: 'tray',
+  Dozen: 'doz',
+  Gallon: 'gal',
+  Roll: 'roll',
+  Sheet: 'sht',
+  Length: 'lgth',
+  Bundle: 'bdl',
+  Pair: 'pair',
+  Set: 'set',
   Bottle: 'bot',
   Sachet: 'sach',
   Tube: 'tube',
@@ -92,12 +110,12 @@ function buildDays(sales: ApiSale[], mode: Mode): Day[] {
             const key = `${line.product}|${line.unitPrice}`;
             const item = byItem.get(key) ?? {
               qty: 0,
-              unit: UNIT_SHORT[unitOf.get(line.barcode) ?? ''] ?? 'pc',
+              unit: UNIT_SHORT[line.unit ?? unitOf.get(line.barcode) ?? ''] ?? 'pc',
               description: line.product,
               unitPrice: line.unitPrice,
               amount: 0,
             };
-            item.qty += line.quantity;
+            item.qty = round3(item.qty + line.quantity);
             item.amount = round(item.amount + line.quantity * line.unitPrice);
             byItem.set(key, item);
           }
@@ -184,7 +202,7 @@ function InvoicePage({ day, page, index }: { day: Day; page: Page; index: number
             <td>{money(page.total)}</td>
           </tr>
           <tr>
-            <td colSpan={4}>Less: SC/PWD Discount</td>
+            <td colSpan={4}>Less: Discount</td>
             <td>{page.discount ? money(page.discount) : ''}</td>
           </tr>
           <tr className="is-due">
@@ -259,7 +277,7 @@ export function InvoiceGuide() {
         }
         rows.push([day.date, index + 1, '', '', 'Total Sales', '', page.total]);
         if (page.discount)
-          rows.push([day.date, index + 1, '', '', 'Less: SC/PWD Discount', '', page.discount]);
+          rows.push([day.date, index + 1, '', '', 'Less: Discount', '', page.discount]);
         rows.push([day.date, index + 1, '', '', 'TOTAL AMOUNT DUE', '', page.due]);
       });
     }
