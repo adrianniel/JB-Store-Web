@@ -1287,7 +1287,7 @@ function InventoryForm({
   );
   const [detail, setDetail] = useState(product?.detail ?? '');
   const [category, setCategory] = useState(product?.category ?? '');
-  const [unit, setUnit] = useState(product?.unit ?? 'Tablet');
+  const [unit, setUnit] = useState(product?.unit ?? 'Piece');
   const [cost, setCost] = useState(product?.cost ? String(product.cost) : '');
   const [price, setPrice] = useState(
     product && !product.needsPrice ? product.price.replace(/[₱,]/g, '') : '',

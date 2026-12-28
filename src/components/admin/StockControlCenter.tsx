@@ -1011,7 +1011,7 @@ function ReceiveForm({
   const picked = products.find((item) => item.barcode === barcode);
   const [pieces, setPieces] = useState<PieceSetting>(() => pieceSettingOf(picked));
   /** "Sold per": what one unit is; changing it renames the unit, the count stays. */
-  const [unit, setUnit] = useState(picked?.unit ?? 'Tablet');
+  const [unit, setUnit] = useState(picked?.unit ?? 'Piece');
   const unitName = unit.toLowerCase();
 
   const expiryDays = expiry && expiry !== UNFINISHED_EXPIRY ? daysUntil(expiry) : null;
