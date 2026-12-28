@@ -329,6 +329,14 @@ export function CashierPosPage() {
       // Storage full or blocked: the sale still works, it is just not kept.
     }
   }, [cart, discountInput]);
+
+  // A discount belongs to one sale: once the sale is saved, cleared or emptied, it is gone.
+  const saleIsEmpty = cart.length === 0;
+  const [wasEmpty, setWasEmpty] = useState(saleIsEmpty);
+  if (saleIsEmpty !== wasEmpty) {
+    setWasEmpty(saleIsEmpty);
+    if (saleIsEmpty) setDiscountInput('0');
+  }
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>('Cash');
   const [tendered, setTendered] = useState('');
   const [creditCustomer, setCreditCustomer] = useState('');
