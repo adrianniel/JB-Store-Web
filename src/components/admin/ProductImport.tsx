@@ -235,7 +235,8 @@ export function ProductImport({
         <ol className="product-import__steps">
           <li>
             <strong>Download the template</strong> and fill it in (Excel or Google Sheets). One
-            product per row. Opening stock needs a batch and an expiry date.
+            product per row. The batch and expiry date may be left blank. Kilos and meters may have
+            decimals (2.5).
             <button className="start-shift__secondary" type="button" onClick={downloadTemplate}>
               Download template (CSV)
             </button>
