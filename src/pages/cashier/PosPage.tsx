@@ -5,6 +5,16 @@ import { isSoundEnabled, playSound, setSoundEnabled } from '../../lib/sound';
 import { CashierIcon } from '../../components/cashier/CashierIcon';
 import { getInventory } from '../../data/inventoryStore';
 import {
+  cleanQuantity,
+  countItems,
+  isMeasured,
+  plural,
+  quantityHint,
+  readQuantity,
+  round3,
+  unitCount,
+} from '../../data/quantity';
+import {
   NoBarcodeItem,
   ScannedNewProduct,
   SetPriceItem,
@@ -163,7 +173,13 @@ type StoredSale = {
   cashier?: string;
   customer?: string;
   noChargeReason?: string;
-  lines?: Array<{ product: string; barcode: string; quantity: number; unitPrice: number }>;
+  lines?: Array<{
+    product: string;
+    barcode: string;
+    quantity: number;
+    unit?: string;
+    unitPrice: number;
+  }>;
 };
 
 const VOID_REASONS = ['Wrong item', 'Wrong quantity', 'Wrong price', 'Customer cancelled'];
@@ -358,7 +374,9 @@ export function CashierPosPage() {
     lineAmount(product, quantity, batches);
   const unitPriceOf = (product: PosProduct) => nextUnitPrice(product, batches);
   const subtotal = cart.reduce((total, line) => total + amountOf(line.product, line.quantity), 0);
-  const totalItems = cart.reduce((total, line) => total + line.quantity, 0);
+  const totalItems = countItems(
+    cart.map((line) => ({ quantity: line.quantity, unit: line.product.unit })),
+  );
   // The cashier works out the amount off on a calculator and types it in pesos.
   const discountTyped = Math.max(0, Math.round((Number(discountInput) || 0) * 100) / 100);
   const discount = Math.min(discountTyped, subtotal);
@@ -442,7 +460,7 @@ export function CashierPosPage() {
       setQuery('');
       return;
     }
-    if (!pick.unregistered && pick.stock < 1) {
+    if (!pick.unregistered && pick.stock <= 0) {
       showToast(`${pick.product} is out of stock.`, 'error');
       setQuery('');
       return;
@@ -487,7 +505,7 @@ export function CashierPosPage() {
       playSound('tap');
       return;
     }
-    if (!product.unregistered && product.stock < 1) {
+    if (!product.unregistered && product.stock <= 0) {
       showToast(`${product.product} is out of stock.`, 'error');
       return;
     }
@@ -603,30 +621,43 @@ export function CashierPosPage() {
     }
     // An unregistered product has no counted stock yet: it is sold without a stock limit.
     if (product.unregistered) product = { ...product, stock: undefined };
-    if (product.stock !== undefined && product.stock < 1) {
+    if (product.stock !== undefined && product.stock <= 0) {
       showToast(`${product.product} is out of stock.`, 'error');
       return;
     }
     const existing = cart.find((line) => matchesCartLine(line.product, product));
-    if (existing && product.stock !== undefined && existing.quantity >= product.stock) {
-      showToast(`Only ${product.stock} ${product.unit.toLowerCase()}s are available.`, 'error');
+    // Weighed or measured: the cashier types how much, so adding it again only reopens the box.
+    const measured = isMeasured(product.unit);
+    if (
+      !measured &&
+      existing &&
+      product.stock !== undefined &&
+      existing.quantity >= product.stock
+    ) {
+      showToast(`Only ${unitCount(product.stock, product.unit)} left.`, 'error');
       return;
     }
     setCart((current) =>
       current.some((line) => matchesCartLine(line.product, product))
         ? current.map((line) =>
             matchesCartLine(line.product, product)
-              ? { ...line, quantity: line.quantity + 1 }
+              ? { ...line, quantity: measured ? line.quantity : line.quantity + 1 }
               : line,
           )
-        : [...current, { product, quantity: 1 }],
+        : [...current, { product, quantity: Math.min(1, product.stock ?? 1) }],
     );
     setLastAdded(product.barcode);
     setAddPulse((count) => count + 1);
     playSound('tap');
     setQuery('');
     window.requestAnimationFrame(() =>
-      document.querySelector<HTMLInputElement>('input[name="product-search"]')?.focus(),
+      document
+        .querySelector<HTMLInputElement>(
+          measured
+            ? '.pos-ticket-line.is-latest .pos-ticket-qty__input'
+            : 'input[name="product-search"]',
+        )
+        ?.focus(),
     );
   }
 
@@ -634,17 +665,14 @@ export function CashierPosPage() {
     setCart((current) =>
       current.flatMap((line) => {
         if (line.product.barcode !== barcodeValue) return [line];
-        const quantity = line.quantity + delta;
-        if (quantity < 1) return [];
+        const quantity = round3(line.quantity + delta);
+        if (quantity <= 0) return [];
         if (
           !line.product.unregistered &&
           line.product.stock !== undefined &&
           quantity > line.product.stock
         ) {
-          showToast(
-            `Only ${line.product.stock} ${line.product.unit.toLowerCase()}s are available.`,
-            'error',
-          );
+          showToast(`Only ${unitCount(line.product.stock, line.product.unit)} left.`, 'error');
           return [line];
         }
         return [{ ...line, quantity }];
@@ -661,7 +689,7 @@ export function CashierPosPage() {
         ? line.product.stock
         : Infinity;
     if (typed > max) {
-      showToast(`Only ${max} ${line.product.unit.toLowerCase()}s are available.`, 'error');
+      showToast(`Only ${unitCount(max, line.product.unit)} left.`, 'error');
     }
     changeQuantity(barcodeValue, Math.min(typed, max) - line.quantity);
   }
@@ -692,7 +720,8 @@ export function CashierPosPage() {
       showToast('Select an item in the current sale first.', 'info');
       return;
     }
-    changeQuantity(selectedLine, delta);
+    const line = cart.find((item) => item.product.barcode === selectedLine);
+    changeQuantity(selectedLine, delta * stepOf(line?.product.unit));
   }
 
   function openVoidDialog() {
@@ -958,13 +987,13 @@ export function CashierPosPage() {
                       setChecked(product);
                       setQuery('');
                     }}
-                    disabled={!priceCheck && !product.unregistered && product.stock < 1}
+                    disabled={!priceCheck && !product.unregistered && product.stock <= 0}
                   >
                     <span>
                       <strong>{product.product}</strong>
                       <small>
                         {product.byPiece
-                          ? `${product.piecesPerUnit} ${product.unit.toLowerCase()}s in one ${product.packUnit?.toLowerCase()}`
+                          ? `${unitCount(product.piecesPerUnit ?? 0, product.unit)} in one ${product.packUnit?.toLowerCase()}`
                           : (product.batchNote ??
                             `${product.detail} · ${product.noBarcode ? 'No barcode' : product.barcode}`)}
                       </small>
@@ -979,7 +1008,7 @@ export function CashierPosPage() {
                         {product.unregistered
                           ? 'New · not registered'
                           : product.stock > 0
-                            ? `${product.stock}${product.byPiece ? ` ${product.unit.toLowerCase()}s` : ''} left${product.batchId ? ' in batch' : ''}`
+                            ? `${product.byPiece || isMeasured(product.unit) ? unitCount(product.stock, product.unit) : product.stock} left${product.batchId ? ' in batch' : ''}`
                             : 'Out of stock'}
                       </small>
                     </span>
@@ -1000,7 +1029,7 @@ export function CashierPosPage() {
                       <small>
                         {checked.barcode.replace(PIECE_CODE, '')} ·{' '}
                         {checked.stock > 0
-                          ? `${checked.stock} ${checked.unit.toLowerCase()}s left`
+                          ? `${unitCount(checked.stock, checked.unit)} left`
                           : 'Out of stock'}
                       </small>
                     </div>
@@ -1009,7 +1038,7 @@ export function CashierPosPage() {
                       <small>per {checked.unit.toLowerCase()}</small>
                       <button
                         type="button"
-                        disabled={checked.stock < 1}
+                        disabled={checked.stock <= 0}
                         onClick={() => addProduct(checked)}
                       >
                         Add to sale
@@ -1060,7 +1089,7 @@ export function CashierPosPage() {
                     {priceParts(product, quantity, batches)
                       .map(
                         (part) =>
-                          `${part.quantity > 1 || quantity > 1 ? `${part.quantity} × ` : ''}${formatMoney(part.price)}`,
+                          `${part.quantity !== 1 || quantity !== 1 ? `${part.quantity} × ` : ''}${formatMoney(part.price)}`,
                       )
                       .join(' + ')}{' '}
                     / {product.unit}
@@ -1072,22 +1101,31 @@ export function CashierPosPage() {
                     aria-label={`Decrease ${product.product}`}
                     onClick={(event) => {
                       event.stopPropagation();
-                      changeQuantity(product.barcode, -1);
+                      changeQuantity(product.barcode, -stepOf(product.unit));
                     }}
                   >
                     −
                   </button>
                   <QuantityInput
                     quantity={quantity}
-                    label={`Quantity of ${product.product}`}
+                    unit={product.unit}
+                    label={
+                      isMeasured(product.unit)
+                        ? `${plural(product.unit)} of ${product.product}`
+                        : `Quantity of ${product.product}`
+                    }
                     onCommit={(typed) => setQuantity(product.barcode, typed)}
+                    onScan={(code) => onScan.current(code)}
+                    onProblem={() =>
+                      showToast(`Type the quantity as ${quantityHint(product.unit)}.`, 'error')
+                    }
                   />
                   <button
                     type="button"
                     aria-label={`Increase ${product.product}`}
                     onClick={(event) => {
                       event.stopPropagation();
-                      changeQuantity(product.barcode, 1);
+                      changeQuantity(product.barcode, stepOf(product.unit));
                     }}
                   >
                     +
@@ -1413,7 +1451,10 @@ export function CashierPosPage() {
                         {(sale.lines ?? []).map((line) => (
                           <li key={line.barcode}>
                             <span>
-                              {line.quantity} × {line.product}
+                              {line.unit && isMeasured(line.unit)
+                                ? unitCount(line.quantity, line.unit)
+                                : line.quantity}{' '}
+                              × {line.product}
                             </span>
                             <b>{formatMoney(line.quantity * line.unitPrice)}</b>
                           </li>
@@ -1916,47 +1957,60 @@ function SaleComplete({ sale, onDone }: { sale: CompletedSale; onDone: () => voi
     </div>
   );
 }
+/** One press of − or +: a quarter kilo or meter, or one whole item. */
+const stepOf = (unit?: string) => (isMeasured(unit) ? 0.25 : 1);
+
 /**
  * The quantity of a sale line, typed in (the − and + buttons still work). Saved on Enter or
- * when leaving the box; blank or 0 goes back to the old number (− removes the item).
+ * when leaving the box; blank or 0 goes back to the old number (− removes the item). A barcode
+ * scanned while the box is open is sold as an item, never taken as the quantity.
  */
 function QuantityInput({
   quantity,
+  unit,
   label,
   onCommit,
+  onScan,
+  onProblem,
 }: {
   quantity: number;
+  unit: string;
   label: string;
   onCommit: (quantity: number) => void;
+  onScan: (code: string) => void;
+  onProblem: () => void;
 }) {
   const [draft, setDraft] = useState<string | null>(null);
   const cancelled = useRef(false);
   const commit = () => {
-    const typed = Number(draft);
+    const text = draft ?? '';
     setDraft(null);
     if (cancelled.current) {
       cancelled.current = false;
       return;
     }
-    if (draft !== null && Number.isInteger(typed) && typed >= 1 && typed !== quantity) {
-      onCommit(typed);
-    }
+    if (/^\d{8,}$/.test(text)) return onScan(text);
+    const typed = readQuantity(text, unit);
+    if (typed !== null && typed < 100_000) {
+      if (typed !== quantity) onCommit(typed);
+    } else if (text && Number(text) !== 0) onProblem();
   };
   return (
     <input
       className="pos-ticket-qty__input"
-      inputMode="numeric"
+      inputMode={isMeasured(unit) ? 'decimal' : 'numeric'}
       aria-label={label}
       value={draft ?? String(quantity)}
       onFocus={(event) => event.currentTarget.select()}
       onClick={(event) => event.stopPropagation()}
-      onChange={(event) => setDraft(event.target.value.replace(/\D/g, '').slice(0, 5))}
+      onChange={(event) => setDraft(cleanQuantity(event.target.value, unit).slice(0, 24))}
       onBlur={commit}
       onKeyDown={(event) => {
         // Enter saves the number here; it does not open the payment.
         if (event.key === 'Enter') {
           event.preventDefault();
           event.currentTarget.blur();
+          document.querySelector<HTMLInputElement>('input[name="product-search"]')?.focus();
         } else if (event.key === 'Escape') {
           cancelled.current = true;
           event.currentTarget.blur();

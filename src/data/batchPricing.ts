@@ -1,4 +1,5 @@
 import type { InventoryBatch } from './operationsStore';
+import { round3 } from './quantity';
 
 /** The parts of a product the pricing needs (a Sales Counter item or a product list row). */
 type InventoryProduct = {
@@ -65,9 +66,9 @@ export function priceParts(
     const used = Math.min(batch.stock, left);
     const price = batch.sellingPrice ?? base;
     const last = parts[parts.length - 1];
-    if (last && last.price === price) last.quantity += used;
+    if (last && last.price === price) last.quantity = round3(last.quantity + used);
     else parts.push({ quantity: used, price });
-    left -= used;
+    left = round3(left - used);
   }
   // More than the batches on file (the counter refuses it anyway): show the product price.
   if (left > 0) parts.push({ quantity: left, price: base });
@@ -89,12 +90,16 @@ export function batchChoices(
   return prices.size > 1 ? sellable : [];
 }
 
+/** Each part is rounded to centavos, as the server saves it. */
 export const lineAmount = (
   product: InventoryProduct,
   quantity: number,
   batches: InventoryBatch[],
 ) =>
-  priceParts(product, quantity, batches).reduce((sum, part) => sum + part.price * part.quantity, 0);
+  priceParts(product, quantity, batches).reduce(
+    (sum, part) => sum + Math.round(part.price * part.quantity * 100) / 100,
+    0,
+  );
 
 /** The price of the next unit sold: the first batch's, or the product's. */
 export const nextUnitPrice = (product: InventoryProduct, batches: InventoryBatch[]) =>
