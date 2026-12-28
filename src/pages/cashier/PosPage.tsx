@@ -23,6 +23,7 @@ import {
 import { CATALOG_SYNCED, syncAfterSale } from '../../data/serverSync';
 import { initialBatches, loadBatches } from '../../data/operationsStore';
 import { batchChoices, lineAmount, nextUnitPrice, priceParts } from '../../data/batchPricing';
+import { wholesaleNote, wholesalePrice } from '../../data/wholesale';
 import { receivedNote, type InventoryBatch } from '../../data/operationsStore';
 import { createSale, voidSale, type ApiSale, type NewSale } from '../../services/storeApi';
 import { getSession, STORE_STATUS_CHANGE_EVENT } from '../../data/registerSession';
@@ -65,6 +66,8 @@ function pieceRow(product: CatalogProduct): PieceRow {
     needsPrice: product.piecePrice === undefined || undefined,
     stock: round3(product.stock * perUnit + (product.loosePieces ?? 0)),
     byPiece: true,
+    // The wholesale price is for whole units.
+    wholesale: undefined,
   };
 }
 
@@ -383,8 +386,21 @@ export function CashierPosPage() {
   const transactionActive = cart.length > 0;
   // Each batch may sell at its own price; the batches reload with the products after a sync.
   const batches = useMemo(() => loadBatches(initialBatches), [products]);
+  /** All whole units of a product in the sale: the wholesale price goes by this. */
+  const unitsInSale = (product: PosProduct) =>
+    round3(
+      cart.reduce(
+        (sum, line) =>
+          line.product.id === product.id && !line.product.byPiece ? sum + line.quantity : sum,
+        0,
+      ),
+    );
+  const isWholesale = (product: PosProduct) =>
+    !product.byPiece &&
+    !product.unregistered &&
+    wholesalePrice(product.wholesale, unitsInSale(product)) !== null;
   const amountOf = (product: PosProduct, quantity: number) =>
-    lineAmount(product, quantity, batches);
+    lineAmount(product, quantity, batches, unitsInSale(product));
   const unitPriceOf = (product: PosProduct) => nextUnitPrice(product, batches);
   const subtotal = cart.reduce((total, line) => total + amountOf(line.product, line.quantity), 0);
   const totalItems = countItems(
@@ -1038,6 +1054,7 @@ export function CashierPosPage() {
                           ? `${unitCount(product.piecesPerUnit ?? 0, product.unit)} in one ${product.packUnit?.toLowerCase()}`
                           : (product.batchNote ??
                             `${product.detail} · ${product.noBarcode ? 'No barcode' : product.barcode}`)}
+                        {product.wholesale ? ` · ${wholesaleNote(product.wholesale)}` : ''}
                       </small>
                     </span>
                     <span>
@@ -1078,6 +1095,9 @@ export function CashierPosPage() {
                     <div className="pos-price-card__price">
                       <b>{formatMoney(unitPriceOf(checked))}</b>
                       <small>per {checked.unit.toLowerCase()}</small>
+                      {checked.wholesale && (
+                        <small>Wholesale: {wholesaleNote(checked.wholesale)}</small>
+                      )}
                       <button
                         type="button"
                         disabled={checked.stock <= 0}
@@ -1125,10 +1145,18 @@ export function CashierPosPage() {
                         New
                       </span>
                     )}
+                    {isWholesale(product) && (
+                      <span
+                        className="pos-ticket-line__new pos-ticket-line__wholesale"
+                        title={wholesaleNote(product.wholesale)}
+                      >
+                        Wholesale
+                      </span>
+                    )}
                   </strong>
                   <small>
                     {/* Units from batches with different prices: show each price. */}
-                    {priceParts(product, quantity, batches)
+                    {priceParts(product, quantity, batches, unitsInSale(product))
                       .map(
                         (part) =>
                           `${part.quantity !== 1 || quantity !== 1 ? `${part.quantity} × ` : ''}${formatMoney(part.price)}`,
