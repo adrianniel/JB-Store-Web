@@ -1,8 +1,9 @@
-import { isMeasured, plural } from '../../data/quantity';
+import { isMeasured, plural, unitWord } from '../../data/quantity';
 
 /*
- * "Can also be sold by piece": a pack of 20 sold one piece at a time, or a box of
- * coffee sold per sachet. Stock stays counted in whole units; each has its own price.
+ * "Can also be sold by the kilo": a sack of rice sold whole or by weight, a roll of wire by the
+ * meter, a pack of 20 one piece at a time. Stock stays counted in whole units (sacks); each way
+ * has its own price.
  * Used on the product form and on Receive stock.
  */
 
@@ -32,16 +33,17 @@ export function readPieceSetting(setting: PieceSetting): PieceFields | string {
   if (!setting.on) return { piecesPerUnit: null, piecePrice: null, pieceName: null };
   const perUnit = Number(setting.perUnit);
   if (!Number.isInteger(perUnit) || perUnit < 2) {
-    return 'Sold by piece: type how many pieces are in one unit (2 or more).';
+    const name = plural((unitWord(setting.name) || 'piece').toLowerCase());
+    return `Type how many ${name} are in one whole unit: a whole number, 2 or more.`;
   }
   const price = Number(setting.price);
   if (setting.price.trim() !== '' && !(price > 0)) {
-    return 'Type the price per piece as a number, like 6.50, or leave it blank.';
+    return `Type the price per ${(unitWord(setting.name) || 'piece').toLowerCase()} as a number, like 6.50, or leave it blank.`;
   }
   return {
     piecesPerUnit: perUnit,
     piecePrice: setting.price.trim() ? Math.round(price * 100) / 100 : null,
-    pieceName: setting.name.trim() || null,
+    pieceName: unitWord(setting.name) || null,
   };
 }
 
@@ -52,12 +54,23 @@ export function pieceSettingChanged(setting: PieceSetting, product?: WithPieces 
     setting.on !== before.on ||
     (setting.on &&
       (Number(setting.perUnit) !== Number(before.perUnit) ||
-        setting.name.trim() !== before.name ||
+        unitWord(setting.name) !== before.name ||
         Number(setting.price || 0) !== Number(before.price || 0)))
   );
 }
 
-const PIECE_NAMES = ['Piece', 'Sachet', 'Pack', 'Strip', 'Bottle'];
+const PIECE_NAMES = ['Kilo', 'Meter', 'Foot', 'Liter', 'Piece', 'Sachet', 'Pack', 'Bottle', 'Can'];
+/** What a whole unit is usually opened into. */
+const OPENED_INTO: Record<string, string> = {
+  Sack: 'Kilo',
+  Bag: 'Kilo',
+  Roll: 'Meter',
+  Length: 'Meter',
+  Gallon: 'Liter',
+};
+/** "by the kilo" for a weight or a length, "by piece" or "by sachet" for what is counted. */
+const soldBy = (name: string) =>
+  isMeasured(name) ? `by the ${name.toLowerCase()}` : `by ${name.toLowerCase()}`;
 /** Units that are already single pieces: a product counted in these is not split further. */
 const SMALL_UNITS = ['Piece'];
 
@@ -78,7 +91,9 @@ export function PieceSaleFields({
   onProductForm?: boolean;
 }) {
   const set = (changes: Partial<PieceSetting>) => onChange({ ...value, ...changes });
-  const piece = (value.name.trim() || 'piece').toLowerCase();
+  const usual = OPENED_INTO[unit] ?? 'Piece';
+  const pieceName = unitWord(value.name) || (value.on ? 'Piece' : usual);
+  const piece = pieceName.toLowerCase();
   const whole = unit.toLowerCase();
   const perUnit = Number(value.perUnit);
   const price = Number(value.price);
@@ -97,13 +112,21 @@ export function PieceSaleFields({
         <input
           type="checkbox"
           checked={value.on}
-          onChange={(event) => set({ on: event.target.checked })}
+          onChange={(event) =>
+            set({
+              on: event.target.checked,
+              // A sack is opened into kilos: filled in, and still free to change.
+              ...(event.target.checked && !value.name.trim() ? { name: usual } : {}),
+            })
+          }
         />
         <span>
-          <strong>Can also be sold by piece</strong>
+          <strong>Can also be sold {soldBy(pieceName)}</strong>
           <small>
-            A pack sold one piece at a time, or a box sold per sachet. Stock stays counted per{' '}
-            {whole}; the system opens one when a piece is sold.
+            {isMeasured(pieceName)
+              ? `Sell the whole ${whole}, or any amount from an open one, like 0.35 or 1.5 ${plural(piece)}.`
+              : `Sell the whole ${whole}, or one ${piece} at a time.`}{' '}
+            Stock stays counted per {whole}; the system opens the next one when it is needed.
           </small>
         </span>
       </label>
@@ -117,12 +140,12 @@ export function PieceSaleFields({
       {value.on && (
         <div className="product-form__grid product-form__grid--three">
           <label>
-            One piece is a
+            Also sold by
             <input
               list="piece-sale-names"
               value={value.name}
               onChange={(event) => set({ name: event.target.value.slice(0, 40) })}
-              placeholder="e.g. Piece, Sachet"
+              placeholder="e.g. Kilo, Piece, Sachet"
             />
             <datalist id="piece-sale-names">
               {PIECE_NAMES.map((name) => (
@@ -135,7 +158,7 @@ export function PieceSaleFields({
             <input
               value={value.perUnit}
               onChange={(event) => set({ perUnit: event.target.value.replace(/\D/g, '') })}
-              placeholder="e.g. 20"
+              placeholder={isMeasured(pieceName) ? 'e.g. 25 or 50' : 'e.g. 20'}
               inputMode="numeric"
             />
           </label>
@@ -153,7 +176,8 @@ export function PieceSaleFields({
           </label>
           {allPieces !== null && (
             <p className="piece-sale__compare">
-              {perUnit} {plural(piece)} one by one: <b>₱{allPieces.toFixed(2)}</b>
+              {perUnit} {plural(piece)} {isMeasured(pieceName) ? 'sold loose' : 'one by one'}:{' '}
+              <b>₱{allPieces.toFixed(2)}</b>
               {unitPrice ? (
                 <>
                   {' '}
