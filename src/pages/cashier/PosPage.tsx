@@ -32,7 +32,7 @@ type PosProduct = Omit<CatalogProduct, 'stock' | 'status'> & {
   stock?: number;
   localProductId?: number;
   localProductUnitId?: number | null;
-  /** The "(per piece)" row of a product also sold by piece: quantity and price are pieces. */
+  /** The "(per piece)" or "(per kilo)" row of a product: quantity and price are pieces or kilos. */
   byPiece?: boolean;
   /** For a piece row: what one whole unit is (Sachet, Bottle). */
   packUnit?: string;
@@ -49,8 +49,8 @@ type PieceRow = CatalogProduct & Pick<PosProduct, 'byPiece' | 'packUnit' | 'batc
 const BATCH_CODE = '#batch';
 
 /**
- * A product also sold by piece, as its own row: price per piece, and the pieces there are
- * (loose pieces plus every whole unit opened). The server opens a unit when needed.
+ * A product also sold by piece (or a sack by the kilo), as its own row: price per piece, and the
+ * pieces there are (loose pieces plus every whole unit opened). The server opens a unit when needed.
  */
 function pieceRow(product: CatalogProduct): PieceRow {
   const perUnit = product.piecesPerUnit ?? 1;
@@ -63,7 +63,7 @@ function pieceRow(product: CatalogProduct): PieceRow {
     packUnit: product.unit,
     price: `₱${(product.piecePrice ?? 0).toFixed(2)}`,
     needsPrice: product.piecePrice === undefined || undefined,
-    stock: product.stock * perUnit + (product.loosePieces ?? 0),
+    stock: round3(product.stock * perUnit + (product.loosePieces ?? 0)),
     byPiece: true,
   };
 }
@@ -448,6 +448,26 @@ export function CashierPosPage() {
     setGcashPaid(false);
   }
 
+  /**
+   * Whole or by the kilo: true when the cashier has to pick a row. Always when the name was typed
+   * (a sack must not be added when a kilo was meant), and for a scan when no whole one is left
+   * but an open one still has some.
+   */
+  function askWholeOrPiece(product: CatalogProduct, typed: boolean) {
+    if (!product.piecesPerUnit || product.unregistered) return false;
+    const whole = product.unit.toLowerCase();
+    const piece = (product.pieceName || 'Piece').toLowerCase();
+    if (product.stock <= 0) {
+      if (!product.loosePieces) return false;
+      showToast(`No whole ${whole} left. Pick it per ${piece}.`, 'info');
+    } else {
+      if (!typed) return false;
+      showToast(`Pick the whole ${whole}, or per ${piece}.`, 'info');
+    }
+    setQuery(product.product);
+    return true;
+  }
+
   /** Enter in the search: add the scanned product, or the only match of a typed name. */
   function scanOrPick(code: string) {
     if (!code) return;
@@ -473,6 +493,7 @@ export function CashierPosPage() {
       setQuery('');
       return;
     }
+    if (askWholeOrPiece(pick, !exact)) return;
     if (!pick.unregistered && pick.stock <= 0) {
       showToast(`${pick.product} is out of stock.`, 'error');
       setQuery('');
@@ -518,6 +539,7 @@ export function CashierPosPage() {
       playSound('tap');
       return;
     }
+    if (askWholeOrPiece(product, false)) return;
     if (!product.unregistered && product.stock <= 0) {
       showToast(`${product.product} is out of stock.`, 'error');
       return;
