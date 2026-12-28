@@ -1645,16 +1645,16 @@ export function CashierPosPage() {
                             <span>to this GCash number</span>
                           </div>
                           {gcashDetails.number ? (
-                            <p className="pos-pay__gcash-number" aria-label="Pharmacy GCash number">
+                            <p className="pos-pay__gcash-number" aria-label="Store GCash number">
                               {formatGcashNumber(gcashDetails.number)}
                             </p>
                           ) : (
                             <p className="pos-pay__gcash-missing">
-                              No GCash number is set yet. Add it in Owner → Pharmacy settings.
+                              No GCash number is set yet. Add it in Owner → Settings.
                             </p>
                           )}
                           {gcashDetails.qrUrl && (
-                            <img src={gcashDetails.qrUrl} alt="Pharmacy GCash QR code" />
+                            <img src={gcashDetails.qrUrl} alt="Store GCash QR code" />
                           )}
                         </div>
                         <label className="pos-pay__field">

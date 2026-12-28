@@ -182,7 +182,7 @@ export function CashierTransactionsPage() {
       count: groups.gcash.length,
       alert: groups.gcash.length > 0,
       about:
-        'GCash sales saved before the payment was confirmed. Check them in the pharmacy GCash app.',
+        'GCash sales saved before the payment was confirmed. Check them in the store GCash app.',
     },
     {
       key: 'voided',
@@ -470,7 +470,7 @@ export function CashierTransactionsPage() {
             )}
             {isPendingGcash(selected) && (
               <p className="receipt-view__note is-pending">
-                GCash not confirmed yet. Check the pharmacy GCash app for reference{' '}
+                GCash not confirmed yet. Check the store GCash app for reference{' '}
                 {selected.gcashReference ? `…${selected.gcashReference}` : '(none saved)'}.
               </p>
             )}
